@@ -203,9 +203,16 @@ def main():
             page_count = len(pdf)
         # Keep the first page at the front for readers that fetch one byte range at a time.
         web_copy = Path(tmp, "web.pdf")
+        # The English book has a large accessibility tree. Compress its structure
+        # objects so GitHub and mobile readers can fetch the full book quickly.
+        pack_structure = language == "en"
+        object_streams = pikepdf.ObjectStreamMode.disable
+        if pack_structure:
+            pikepdf.settings.set_flate_compression_level(9)
+            object_streams = pikepdf.ObjectStreamMode.generate
         with pikepdf.open(completed) as document:
             document.save(web_copy, linearize=True, deterministic_id=True,
-                          object_stream_mode=pikepdf.ObjectStreamMode.disable)
+                          recompress_flate=pack_structure, object_stream_mode=object_streams)
         with pikepdf.open(web_copy) as document:
             if len(document.pages) != page_count or not document.check_linearization():
                 raise RuntimeError("PDF page count or linearization check failed")
