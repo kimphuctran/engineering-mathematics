@@ -5,8 +5,10 @@ Install Pandoc, then: pip install "playwright>=1.42" "pymupdf>=1.24"
 For the original typography, install Noto Serif, Noto Sans and Latin Modern Math.
 Install the browser: python -m playwright install chromium
 Optional: set BOOK_CHROMIUM to a system Chromium executable.
-Run from any directory: python typesetting/build_book.py
+Vietnamese: python typesetting/build_book.py
+English: python typesetting/build_book.py --language en
 """
+import argparse
 from html import escape
 import os
 from pathlib import Path
@@ -18,17 +20,39 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "pdf" / "Engineering_Mathematics_VI.pdf"
 REPO = "https://github.com/kimphuctran/engineering-mathematics"
+EDITIONS = {
+    "vi": {
+        "title": "Engineering Mathematics — Toán kỹ thuật",
+        "kicker": "BÀI GIẢNG ĐẠI HỌC", "subtitle": "Toán kỹ thuật",
+        "topics": "Xác suất và thống kê<br>Toán rời rạc và tối ưu hóa",
+        "plot_alt": "Miền khả thi của bài toán sản xuất với nghiệm tối ưu x bằng 4 và y bằng 2.",
+        "caption": "Miền khả thi và phương án sản xuất tối ưu trong Bài 11.",
+        "history": "Biên soạn 2009 &nbsp;·&nbsp; Giảng dạy 2009–2012<br>Biên tập và hoàn thiện năm 2026",
+        "contents": "Mục lục",
+        "subject": "Xác suất và thống kê, toán rời rạc và tối ưu hóa",
+    },
+    "en": {
+        "title": "Engineering Mathematics",
+        "kicker": "UNDERGRADUATE ENGINEERING", "subtitle": "Lecture notes",
+        "topics": "Probability and statistics<br>Discrete mathematics and optimisation",
+        "plot_alt": "Feasible production plans with optimum x = 4 and y = 2.",
+        "caption": "The feasible region and optimal production plan from Lesson 11.",
+        "history": "First prepared in 2009 &nbsp;·&nbsp; Taught from 2009 to 2012<br>Edited and completed in 2026",
+        "contents": "Contents",
+        "subject": "Probability and statistics, discrete mathematics and optimisation",
+    },
+}
+
 COVER = """
 <section class="cover">
-<div class="cover-kicker">BÀI GIẢNG ĐẠI HỌC</div>
+<div class="cover-kicker">{kicker}</div>
 <div class="cover-title">Engineering Mathematics</div>
-<div class="cover-sub">Toán kỹ thuật</div>
-<div class="cover-description">Xác suất và thống kê<br>Toán rời rạc và tối ưu hóa</div>
+<div class="cover-sub">{subtitle}</div>
+<div class="cover-description">{topics}</div>
 <figure>
 <svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img"
-     aria-label="Miền khả thi của bài toán sản xuất với nghiệm tối ưu x bằng 4 và y bằng 2.">
+     aria-label="{plot_alt}">
  <g fill="none" stroke="#d1dfdd" stroke-dasharray="2 4">
    <path d="M37 24V142 M82 24V142 M127 24V142 M172 24V142 M217 24V142 M262 24V142"/>
    <path d="M37 118H308 M37 94H308 M37 70H308 M37 46H308"/>
@@ -43,11 +67,10 @@ COVER = """
    <text x="320" y="145" font-style="italic">x</text><text x="32" y="12" font-style="italic">y</text>
  </g>
 </svg>
-<figcaption>Miền khả thi và phương án sản xuất tối ưu trong Bài 11.</figcaption>
+<figcaption>{caption}</figcaption>
 </figure>
 <div class="cover-bottom"><div class="cover-author">Kim Phuc Tran</div>
-<div class="cover-history">Biên soạn 2009 &nbsp;·&nbsp; Giảng dạy 2009–2012<br>
-Biên tập và hoàn thiện năm 2026</div></div></section>
+<div class="cover-history">{history}</div></div></section>
 """
 
 
@@ -56,7 +79,7 @@ def convert_note(source):
     result = subprocess.run(args, capture_output=True, text=True, check=True)
     if result.stderr:
         raise RuntimeError(result.stderr)
-    return '<article data-file="' + escape(source.name) + '">' + result.stdout + '</article>'
+    return '<article data-file="' + escape(source.relative_to(ROOT).as_posix()) + '">' + result.stdout + '</article>'
 
 
 def add_navigation_and_links(page):
@@ -69,7 +92,7 @@ def add_navigation_and_links(page):
         const first = section.querySelector('h1');
         first.id = 'unit-'+i;
         const headings = [...section.querySelectorAll('h1,h2')].filter(
-          h => h.tagName === 'H1' || /^Bài\s+[0-9]+\./.test(h.textContent));
+          h => h.tagName === 'H1' || /^(?:Bài|Lesson)\s+[0-9]+\./.test(h.textContent));
         headings.forEach((h, j) => {
           if (j) h.id = 'unit-'+i+'-'+j;
           const label = h.textContent.trim().replace(/\s+/g, ' ');
@@ -89,8 +112,8 @@ def add_navigation_and_links(page):
         for (const a of section.querySelectorAll('a[href]')) {
           const value = a.getAttribute('href');
           if (value.startsWith('#') || /^[a-z]+:/i.test(value)) continue;
-          const target = new URL(value, base+'notes/'+section.dataset.file);
-          const name = decodeURIComponent(target.pathname.split('/').pop());
+          const target = new URL(value, base+section.dataset.file);
+          const name = decodeURIComponent(target.href.slice(base.length).split('#')[0]);
           a.href = byFile.has(name) && !target.hash ? '#'+byFile.get(name) : target.href;
         }
       }
@@ -99,23 +122,33 @@ def add_navigation_and_links(page):
 
 
 def main():
-    sources = sorted((ROOT / "notes").glob("*.md"))
-    if not sources or not sources[0].name.startswith("00-"):
-        raise ValueError("Missing front matter in notes/00-*.md")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--language", choices=EDITIONS, default="vi")
+    language = parser.parse_args().language
+    edition = EDITIONS[language]
+    notes = ROOT / "notes"
+    if language == "en":
+        notes = notes / "en"
+    sources = sorted(notes.glob("*.md"))
+    if [src.name[:3] for src in sources] != ["00-", "01-", "02-", "03-", "04-"]:
+        raise ValueError(f"Expected a foreword, three parts and capstone in {notes}")
     chapters = "\n".join(convert_note(src) for src in sources)
     css = (ROOT / "typesetting" / "book.css").read_text()
-    markup = ('<!doctype html><html lang="vi"><head><meta charset="UTF-8">'
-              '<title>Engineering Mathematics — Toán kỹ thuật</title><style>' + css +
-              '</style></head><body>' + COVER + '<nav><div class="toc-title">Mục lục</div></nav>'
-              '<main>' + chapters + '</main></body></html>')
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory() as tmp, sync_playwright() as pw:
+    markup = (f'<!doctype html><html lang="{language}"><head><meta charset="UTF-8">'
+              f'<title>{edition["title"]}</title><style>{css}</style></head><body>'
+              + COVER.format_map(edition) + f'<nav><div class="toc-title">{edition["contents"]}</div></nav>'
+              f'<main>{chapters}</main></body></html>')
+    output = ROOT / "pdf" / f"Engineering_Mathematics_{language.upper()}.pdf"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as tmp, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("BOOK_CHROMIUM"), args=["--no-sandbox"])
         page = browser.new_page()
         page.set_content(markup)
         page.emulate_media(media="print")
         page.evaluate("document.fonts.ready")
         labels = add_navigation_and_links(page)
+        heading_text = page.locator("main :is(h1,h2,h3,h4)").all_text_contents()
+        original_titles = {''.join(s.split()): ' '.join(s.split()) for s in heading_text}
         options = dict(print_background=True, prefer_css_page_size=True, outline=True, tagged=True)
         proof = Path(tmp, "proof.pdf")
         page.pdf(path=proof, **options)
@@ -133,12 +166,19 @@ def main():
             destinations = {''.join(title.split()): number for _, title, number in pdf.get_toc()}
             if pages != [destinations[key] for key in keys]:
                 raise RuntimeError("Contents pagination changed when setting page numbers")
+            # Chromium can omit a space where a bookmark title wraps on the printed page.
+            outline_xrefs = pdf.get_outline_xrefs()
+            for index, (_, title, _) in enumerate(pdf.get_toc()):
+                original = original_titles.get(''.join(title.split()))
+                if original and original != title:
+                    pdf.xref_set_key(outline_xrefs[index], "Title", fitz.get_pdf_str(original))
             metadata = pdf.metadata
-            metadata.update(title="Engineering Mathematics — Toán kỹ thuật", author="Kim Phuc Tran",
-                            subject="Xác suất và thống kê, toán rời rạc và tối ưu hóa")
+            metadata.update(title=edition["title"], author="Kim Phuc Tran", subject=edition["subject"])
             pdf.set_metadata(metadata)
-            pdf.save(OUTPUT, garbage=4, deflate=True, use_objstms=1)
-            print(f"{OUTPUT.name}: {len(pdf)} pages, {len(labels)} contents entries")
+            completed = Path(tmp, "completed.pdf")
+            pdf.save(completed, garbage=4, deflate=True, use_objstms=1)
+            completed.replace(output)
+            print(f"{output.name}: {len(pdf)} pages, {len(labels)} contents entries")
         browser.close()
 
 
