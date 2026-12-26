@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Numerical examples for Lessons 1–5. Uses only the Python 3 standard library."""
 
-from math import ceil, comb, exp, fsum, isclose, sqrt
+from math import ceil, comb, exp, fsum, inf, isclose, isfinite, log, log1p, sqrt
 from statistics import NormalDist, mean, stdev
 
 
@@ -78,6 +78,105 @@ def fit_line(x, y):
     return intercept, slope, sse, sqrt(sse / ((len(x) - 2) * sxx))
 
 
+def prior_shift_posterior(source_score, source_prior, target_prior):
+    """Transport a calibrated score when class-conditional score distributions are stable."""
+    check_probability(source_score)
+    if not 0 < source_prior < 1 or not 0 < target_prior < 1:
+        raise ValueError("Both populations must contain both classes.")
+    positive = source_score * target_prior / source_prior
+    negative = (1 - source_score) * (1 - target_prior) / (1 - source_prior)
+    return positive / (positive + negative)
+
+
+def bernoulli_log_loss(labels, probabilities):
+    """Mean negative Bernoulli log likelihood in nats, with the exact endpoint limits."""
+    if len(labels) != len(probabilities) or not labels:
+        raise ValueError("Supply the same nonzero number of labels and forecasts.")
+    losses = []
+    for label, probability in zip(labels, probabilities):
+        if label not in (0, 1):
+            raise ValueError("Use binary labels.")
+        check_probability(probability)
+        if label == 1:
+            losses.append(-log(probability) if probability > 0 else inf)
+        else:
+            losses.append(-log1p(-probability) if probability < 1 else inf)
+    return fsum(losses) / len(losses)
+
+
+def mixture_variance(weights, means, variances):
+    """Return the mixture mean and its within- and between-regime variance components."""
+    if not weights or not len(weights) == len(means) == len(variances):
+        raise ValueError("Supply one weight, mean and variance per regime.")
+    for weight in weights:
+        check_probability(weight)
+    if not isclose(fsum(weights), 1.0, rel_tol=0.0, abs_tol=1e-12):
+        raise ValueError("Regime weights must sum to one.")
+    if any(v < 0 or not isfinite(v) for v in variances) or not all(isfinite(m) for m in means):
+        raise ValueError("Means must be finite and variances finite and nonnegative.")
+    center = fsum(w * m for w, m in zip(weights, means))
+    within = fsum(w * v for w, v in zip(weights, variances))
+    between = fsum(w * (m - center)**2 for w, m in zip(weights, means))
+    return center, within, between
+
+
+def calibration_group(failures, n, forecast):
+    """Observed rate, Wilson interval and observed Brier score in a fixed score group."""
+    check_probability(forecast)
+    interval = wilson_interval(failures, n)
+    observed = failures / n
+    brier = observed * (1 - forecast)**2 + (1 - observed) * forecast**2
+    return observed, interval, brier
+
+
+def line_intervals(x, y, target, t_critical):
+    """Two-sided intervals for the mean and for one independent new observation."""
+    if t_critical <= 0 or not isfinite(t_critical):
+        raise ValueError("The Student critical value must be finite and positive.")
+    intercept, slope, sse, _ = fit_line(x, y)
+    center = intercept + slope * target
+    x_mean = mean(x)
+    sxx = fsum((xi - x_mean)**2 for xi in x)
+    leverage = 1 / len(x) + (target - x_mean)**2 / sxx
+    noise_variance = sse / (len(x) - 2)
+    mean_width = t_critical * sqrt(noise_variance * leverage)
+    prediction_width = t_critical * sqrt(noise_variance * (1 + leverage))
+    return (center - mean_width, center + mean_width), (center - prediction_width, center + prediction_width)
+
+
+def extended_examples():
+    """Calculate the second worked case and learning-model checks in each lesson."""
+    transported = prior_shift_posterior(0.8, 0.5, 0.02)
+    print("Deployment defect probability, diversion loss, release loss:",
+          *(round(v, 5) for v in (transported, 3 * (1 - transported), 50 * transported)))
+    print("No defects among 5 of 40 valves, finite lot / independent:",
+          round(comb(32, 5) / comb(40, 5), 6), round(0.8**5, 6))
+    labels = [1] * 3 + [0] * 9
+    losses = [bernoulli_log_loss(labels, [q] * len(labels)) for q in (0.1, 0.25, 0.5)]
+    print("Cross-entropy at forecasts 0.10, 0.25, 0.50:", *(round(v, 5) for v in losses))
+    center, within, between = mixture_variance([0.75, 0.25], [20, 24], [1, 9])
+    print("Regime mean, variance of a four-reading mean (shared regime / fresh regimes):",
+          center, within / 4 + between, (within + between) / 4)
+    for k, n in [(12, 40), (56, 200)]:
+        rate, (lower, upper), brier = calibration_group(k, n, 0.2)
+        print(f"Calibration audit ({k}/{n}): rate, interval, gap interval, Brier score:",
+              *(round(v, 5) for v in (rate, lower, upper, lower - 0.2, upper - 0.2, brier)))
+    x_train, y_train = [1, 2, 3, 4, 5], [4, 5, 7, 8, 11]
+    mean_ci, prediction_ci = line_intervals(x_train, y_train, 4, 3.182446)
+    intercept, slope, sse, _ = fit_line(x_train, y_train)
+    held_out = [(2, 6), (4, 9)]
+    test_mse = mean((y - intercept - slope * x)**2 for x, y in held_out)
+    print("4 V mean interval / prediction interval:",
+          tuple(round(v, 4) for v in mean_ci), tuple(round(v, 4) for v in prediction_ci))
+    print("Training MSE / test MSE:", round(sse / len(x_train), 4), round(test_mse, 4))
+    assert isclose(transported, 120/1590) and isclose(3 * (1-transported) + 1, 50 * transported)
+    assert losses[1] < min(losses[0], losses[2]) and isclose(losses[1], 0.5623351446)
+    assert isclose(within / 4 + between, 3.75) and isclose((within + between) / 4, 1.5)
+    assert isclose(calibration_group(12, 40, 0.2)[2], 0.22)
+    assert mean_ci[0] > prediction_ci[0] and mean_ci[1] < prediction_ci[1]
+    assert isclose(test_mse, 0.29)
+
+
 def main():
     positive = posterior_alarm(0.01, 0.95, 0.03)
     print("Lesson 1 | P(defect | alarm) =", round(positive, 6))
@@ -103,6 +202,7 @@ def main():
     assert isclose(var, 0.1456) and isclose(cov, 0.0165)
     assert isclose(sum(student)/2, 50) and 0 < wilson[0] < 0.1 < wilson[1] < 1
     assert 0.015 < pvalue < 0.017 and isclose(sse, 1.1) and isclose(slope, 1.7)
+    extended_examples()
 
 
 if __name__ == "__main__":

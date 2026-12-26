@@ -92,6 +92,78 @@ def maintenance_plan(items, budget):
     return table[-1][budget], list(reversed(chosen))
 
 
+def blending_plan(required_fraction):
+    """Minimum-cost continuous blend for a ten-kilogram batch in lesson 11."""
+    q = Fraction(required_fraction)
+    if not 0 <= q <= 1:
+        raise ValueError("A mass fraction must be between zero and one.")
+    rich = max(Fraction(0), (10 * q - 2) / Fraction(3, 5))
+    if rich > 5:
+        raise ValueError("The required concentration exceeds available stock.")
+    return 10 - rich, rich, 20 + 3 * rich
+
+
+def coupled_line_loss(step):
+    """Loss after one gradient step from the origin in the coupled calibration."""
+    return 10 - 136 * step + 520 * step ** 2
+
+
+def allocate_branches(targets, capacity):
+    """Project non-negative targets onto non-negative flows of bounded total."""
+    targets = list(map(Fraction, targets))
+    capacity = Fraction(capacity)
+    if capacity < 0 or any(t < 0 for t in targets):
+        raise ValueError("Targets and capacity must be non-negative.")
+    price = Fraction(0)
+    if sum(targets) > capacity:
+        active_sum = Fraction(0)
+        for count, target in enumerate(sorted(targets, reverse=True), start=1):
+            if target <= price:
+                break
+            active_sum += target
+            price = (active_sum - capacity) / count
+    flows = [max(Fraction(0), t - price) for t in targets]
+    lower_prices = [max(Fraction(0), price - t) for t in targets]
+    loss = sum((x - t) ** 2 for x, t in zip(flows, targets)) / 2
+    return flows, price, lower_prices, loss
+
+
+def two_resource_score(projects, budget, labour):
+    """Projects are (cost, labour, benefit); each may be selected at most once."""
+    if any(not isinstance(v, int) or v < 0 for v in (budget, labour)):
+        raise ValueError("Capacities must be non-negative integers.")
+    previous = [[0] * (labour + 1) for _ in range(budget + 1)]
+    for cost, shifts, value in projects:
+        if any(not isinstance(v, int) or v < 0 for v in (cost, shifts)):
+            raise ValueError("Project costs and shifts must be non-negative integers.")
+        current = [row.copy() for row in previous]
+        for b in range(cost, budget + 1):
+            for t in range(shifts, labour + 1):
+                current[b][t] = max(previous[b][t], value + previous[b - cost][t - shifts])
+        previous = current
+    return previous[budget][labour]
+
+
+def extended_examples():
+    low, rich, cost = blending_plan(Fraction(44, 100))
+    assert (low, rich, cost) == (6, 4, 32)
+    print(f"Blend: {low} kg L and {rich} kg H, cost {cost}")
+    for m in (3, 4, 9, 15, 16, 17):
+        _, optimum = production_plan(m, 8)
+        assert optimum == min(4 * m, 2 * m + 8, 40)
+        print(f"Machine-hours {m}, optimal contribution {optimum} million VND")
+    trials = [coupled_line_loss(Fraction(1, k)) for k in (2, 4, 8)]
+    assert trials == [72, Fraction(17, 2), Fraction(9, 8)]
+    print("Armijo trial losses:", ", ".join(map(str, trials)))
+    allocation = allocate_branches([5, 3, 1], 4)
+    assert allocation == ([3, 1, 0], 2, [0, 0, 1], Fraction(9, 2))
+    print("Three-branch flows:", ", ".join(map(str, allocation[0])))
+    projects = [(2, 2, 3), (3, 1, 4), (4, 3, 7), (5, 2, 8)]
+    scores = [two_resource_score(projects, 7, t) for t in (3, 4)]
+    assert scores == [8, 11]
+    print(f"Two-resource scores for 3 and 4 technician-shifts: {scores}")
+
+
 def main():
     point, optimum = production_plan()
     assert point == (4, 2) and optimum == 28
@@ -120,6 +192,8 @@ def main():
     assert (value, selected) == (11, ["B", "C"])
     assert maintenance_plan(items, 8) == (12, ["B", "D"])
     print(f"Lesson 15 | Budget 7, select {', '.join(selected)}, benefit = {value}")
+
+    extended_examples()
 
 
 if __name__ == "__main__":

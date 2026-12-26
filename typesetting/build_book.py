@@ -9,9 +9,11 @@ Vietnamese: python typesetting/build_book.py
 English: python typesetting/build_book.py --language en
 """
 import argparse
+import base64
 from html import escape
 import os
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -34,13 +36,13 @@ EDITIONS = {
     },
     "en": {
         "title": "Engineering Mathematics",
-        "kicker": "UNDERGRADUATE ENGINEERING", "subtitle": "Lecture notes",
-        "topics": "Probability and statistics<br>Discrete mathematics and optimisation",
+        "kicker": "UNDERGRADUATE ENGINEERING", "subtitle": "Lecture notes and worked problems",
+        "topics": "Probability, discrete mathematics and optimisation<br>Computer science, machine learning and digital signal processing",
         "plot_alt": "Feasible production plans with optimum x = 4 and y = 2.",
         "caption": "The feasible region and optimal production plan from Lesson 11.",
         "history": "First prepared in 2009 &nbsp;·&nbsp; Taught from 2009 to 2012<br>Edited and completed in 2026",
         "contents": "Contents",
-        "subject": "Probability and statistics, discrete mathematics and optimisation",
+        "subject": "Mathematics for engineering, computer science, machine learning and digital signal processing",
     },
 }
 
@@ -79,7 +81,14 @@ def convert_note(source):
     result = subprocess.run(args, capture_output=True, text=True, check=True)
     if result.stderr:
         raise RuntimeError(result.stderr)
-    return '<article data-file="' + escape(source.relative_to(ROOT).as_posix()) + '">' + result.stdout + '</article>'
+    def embed_figure(match):
+        local = (source.parent / match.group(1)).resolve()
+        local.relative_to(ROOT / "notes")
+        encoded = base64.b64encode(local.read_bytes()).decode("ascii")
+        return f'src="data:image/png;base64,{encoded}"'
+
+    html = re.sub(r'src="([^":]+\.png)"', embed_figure, result.stdout)
+    return '<article data-file="' + escape(source.relative_to(ROOT).as_posix()) + '">' + html + '</article>'
 
 
 def add_navigation_and_links(page):
@@ -98,6 +107,12 @@ def add_navigation_and_links(page):
           const label = h.textContent.trim().replace(/\s+/g, ' ');
           const item = document.createElement('a');
           item.className = 'toc-row ' + (j ? 'toc-minor' : 'toc-major');
+          if (!j && section.dataset.file === 'notes/en/05-discrete-structures.md') {
+            const nextPage = document.createElement('div');
+            nextPage.className = 'toc-continuation';
+            nextPage.textContent = 'Contents, continued';
+            nav.append(nextPage);
+          }
           item.href = '#'+h.id;
           const title = document.createElement('span');
           title.textContent = label;
@@ -129,9 +144,16 @@ def main():
     notes = ROOT / "notes"
     if language == "en":
         notes = notes / "en"
-    sources = sorted(notes.glob("*.md"))
-    if [src.name[:3] for src in sources] != ["00-", "01-", "02-", "03-", "04-"]:
-        raise ValueError(f"Expected a foreword, three parts and capstone in {notes}")
+    if language == "en":
+        order = ["00-foreword.md", "01-probability-and-statistics.md",
+                 "02-discrete-mathematics.md", "03-optimisation.md",
+                 "05-discrete-structures.md", "07-mathematics-for-computer-science.md",
+                 "09-linear-algebra-for-learning.md", "06-optimisation-for-learning.md",
+                 "08-digital-signal-processing.md", "10-signal-applications.md",
+                 "04-inspection-capstone.md"]
+        sources = [notes / name for name in order]
+    else:
+        sources = sorted(notes.glob("*.md"))
     chapters = "\n".join(convert_note(src) for src in sources)
     css = (ROOT / "typesetting" / "book.css").read_text()
     markup = (f'<!doctype html><html lang="{language}"><head><meta charset="UTF-8">'

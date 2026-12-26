@@ -3,6 +3,9 @@ from pathlib import Path
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
+from english_extensions import CASES
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
@@ -224,10 +227,17 @@ def data_table(slide, rows, accent, y=2.76):
 
 
 def lecture_pair(prs, n, data):
-    part, accent, source = PARTS[(n - 1) // 5]
-    source_note = f"notes/en/{source}, Lesson {n}."
+    if "part" in data:
+        part, accent, source = data["part"]
+        n = data["number"]
+    else:
+        part, accent, source = PARTS[(n - 1) // 5]
+    section = part.upper() if n is None else f"{part.upper()}     /     LESSON {n:02d}"
+    source_note = source.replace("../../", "") if source.startswith("../../") else f"notes/en/{source}"
+    if n is not None:
+        source_note += f", Lesson {n}."
     setup = base(prs, PAPER)
-    text(setup, "Section", f"{part.upper()}     /     LESSON {n:02d}", .78, .38, 12, .36, 14, accent, True)
+    text(setup, "Section", section, .78, .38, 12, .36, 14, accent, True)
     text(setup, "Title", data["title"], .76, .93, 12.0, .74, 32, INK, True)
     text(setup, "Subtitle", data["intro"], .78, 1.78, 11.8, .91, 20, MUTED)
     data_table(setup, data["rows"], accent)
@@ -236,15 +246,62 @@ def lecture_pair(prs, n, data):
     text(setup, "Question", data["question"], 1.02, 5.71, 11.35, 1.11, 23, INK)
     notes(setup, data["cue"], source_note)
     solve = base(prs, WHITE)
-    text(solve, "Section", f"{part.upper()}     /     LESSON {n:02d}     /     WORKED SOLUTION", .78, .38, 12, .36, 14, accent, True)
+    text(solve, "Section", section + "     /     WORKED SOLUTION", .78, .38, 12, .36, 14, accent, True)
     text(solve, "Title", data["answer"], .76, .93, 12.0, .74, 30, INK, True)
+    extended = "part" in data
     for k, line in enumerate(data["lines"], 1):
-        y = 2.04 + (k - 1) * .88
+        y = 2.04 + (k - 1) * (1.03 if extended else .88)
         text(solve, f"Step {k}", f"{k:02d}", .8, y + .04, .63, .49, 18, accent, True)
-        text(solve, f"Calculation {k}", line, 1.55, y, 10.97, .68, 23, INK)
-        bar(solve, .8, y + .64, 11.75, .012, "CBD4D1")
-    text(solve, "Interpretation", data["meaning"], .8, 5.22, 11.7, 1.36, 21, accent)
+        text(solve, f"Calculation {k}", line, 1.55, y, 10.97, .86 if extended else .68, 21 if extended else 23, INK)
+        bar(solve, .8, y + (.87 if extended else .64), 11.75, .012, "CBD4D1")
+    text(solve, "Interpretation", data["meaning"], .8, 5.58 if extended else 5.22, 11.7, 1.36, 21, accent)
     notes(solve, data["cue"], source_note)
+
+
+def signal_chart(prs, lesson):
+    slide = base(prs, WHITE)
+    accent = "734163"
+    text(slide, "Section", f"DIGITAL SIGNAL PROCESSING     /     LESSON {lesson}",
+         .78, .38, 12, .36, 14, accent, True)
+    chart_data = CategoryChartData()
+    if lesson == 25:
+        title = "The same off-grid tone under two windows"
+        subtitle = "One-sided amplitude estimates for a unit 10.5 Hz cosine sampled at 64 Hz."
+        chart_data.categories = ["9 Hz", "10 Hz", "11 Hz", "13 Hz", "16 Hz"]
+        chart_data.add_series("Rectangular", [0.20324, 0.62738, 0.64610, 0.13722, 0.06835])
+        chart_data.add_series("Periodic Hann", [0.16973, 0.84886, 0.84880, 0.02427, 0.00199])
+        axis_title, maximum, step = "Peak amplitude estimate", 1, 0.2
+        prompt = "At which bins does the Hann window increase the estimate? At which does it reduce it?"
+    else:
+        title = "Order tracking recovers 15 of 16 positive runs"
+        subtitle = "Held-out synthetic runs at 20 or 24 revolutions per second. Each class contains 16 runs."
+        chart_data.categories = ["True negative", "False positive", "False negative", "True positive"]
+        chart_data.add_series("Fixed 32 Hz", [16, 0, 16, 0])
+        chart_data.add_series("Twice shaft speed", [14, 2, 1, 15])
+        axis_title, maximum, step = "Number of runs", 16, 4
+        prompt = "Why do the two rules have different false-alarm costs on this common set of held-out runs?"
+    text(slide, "Title", title, .76, .93, 12.0, .74, 32, INK, True)
+    text(slide, "Subtitle", subtitle, .78, 1.78, 11.8, .70, 19, MUTED)
+    chart = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(.8), Inches(2.40),
+                                   Inches(11.7), Inches(4.10), chart_data).chart
+    chart.font.name = FONT
+    chart.font.size = Pt(16)
+    chart.has_title = False
+    chart.has_legend = True
+    chart.legend.position = XL_LEGEND_POSITION.TOP
+    chart.legend.include_in_layout = False
+    chart.value_axis.minimum_scale = 0
+    chart.value_axis.maximum_scale = maximum
+    chart.value_axis.major_unit = step
+    chart.value_axis.has_title = True
+    chart.value_axis.axis_title.text_frame.text = axis_title
+    chart.value_axis.axis_title.text_frame.paragraphs[0].font.name = FONT
+    chart.value_axis.axis_title.text_frame.paragraphs[0].font.size = Pt(15)
+    for series, ink in zip(chart.series, ("59738A", accent)):
+        series.format.fill.solid()
+        series.format.fill.fore_color.rgb = colour(ink)
+    text(slide, "Question", prompt, .83, 6.68, 11.7, .55, 17, accent, True)
+    notes(slide, prompt, "notes/en/08-digital-signal-processing.md, Lesson " + str(lesson))
 
 
 def build():
@@ -266,17 +323,27 @@ def build():
 
     contents = base(prs, PAPER)
     text(contents, "Title", "Course outline and teaching history", .76, .73, 12, .76, 35, INK, True)
-    for i, (name, shade, _) in enumerate(PARTS):
-        y = 2.02 + i * 1.11
-        text(contents, "Lesson range", f"LESSONS {5*i + 1:02d}–{5*i + 5:02d}",
-             .80, y+.1, 2.25, .48, 15, shade, True)
-        text(contents, "Subject", name, 3.14, y, 9.2, .75, 28, INK)
-        bar(contents, .81, y+.77, 11.64, .014, "BEC9C6")
+    outline = [("01–05", "Probability and statistics", "255E54"),
+               ("06–10", "Discrete mathematics", "354E85"),
+               ("11–15", "Optimisation", "91452E"),
+               ("16–18", "Mathematics for computer science", "485676"),
+               ("19–21", "Mathematics for machine learning", "24625B"),
+               ("22–26", "Digital signal processing", "734163")]
+    for i, (span, name, shade) in enumerate(outline):
+        y = 1.74 + i * .65
+        text(contents, "Lesson range", f"LESSONS {span}",
+             .80, y+.055, 2.25, .38, 14, shade, True)
+        text(contents, "Subject", name, 3.14, y, 9.2, .50, 21, INK)
+        bar(contents, .81, y+.50, 11.64, .014, "BEC9C6")
     text(contents, "History", "2009   First prepared       2009–2012   Taught       2026   Revised and finalised",
          .81, 6.05, 11.77, .8, 17, MUTED)
-    notes(contents, "Each lesson opens with a class problem and follows it with a worked solution. Keep the question slide on screen while students calculate.", "Course structure and teaching history supplied by the author.")
+    notes(contents, "The 2026 edition adds computer science, learning and signal processing to the original course. Cases on graph methods, learning objectives and inspection allocation follow the core lessons.", "Course structure and teaching history supplied by the author.")
     for number, lesson in enumerate(LESSONS, 1):
         lecture_pair(prs, number, lesson)
+    for data in CASES:
+        lecture_pair(prs, data["number"], data)
+        if data["number"] in (25, 26):
+            signal_chart(prs, data["number"])
     output = Path(__file__).with_name("Engineering_Mathematics_EN.pptx")
     prs.save(output)
     print(output)

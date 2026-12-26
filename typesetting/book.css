@@ -58,3 +58,7 @@ tr {break-inside: avoid;}
 math {font-family: "Latin Modern Math", "DejaVu Math TeX Gyre", math; color: #1c3541;}
 math[display=block] {margin: 3.3mm auto; break-inside: avoid; font-size: 1.03em;}
 p:has(> math[display=block]:only-child) {break-inside: avoid;}
+.toc-continuation {break-before: page; margin: 3mm 0 7mm; color: #163743; font: 600 24pt "Noto Serif", serif;}
+main figure {margin: 4mm auto; text-align: center; break-inside: avoid;}
+main figure img {display: block; max-width: 100%; max-height: 84mm; margin: auto;}
+main figcaption {color: #345b5a; font: 9pt/1.35 "Noto Sans", sans-serif; margin-top: 1.8mm;}

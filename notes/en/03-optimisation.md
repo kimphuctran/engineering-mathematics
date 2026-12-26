@@ -29,6 +29,27 @@ In the [lab](../../labs/en/03_optimisation.py), `production_vertices` computes i
 1. **A contract requires at least 3 tonnes of B.** Find the new plan. **Solution.** For $3\le y\le4$, the inspection constraint gives $x\le8-2y$, which is tighter than the machine constraint. For each $y$, choose $x=8-2y$ because the coefficient of $x$ is positive. The resulting margin $40-6y$ is largest at $y=3$. The plan $(2,3)$ earns 22 million VND and uses 7 machine-hours.
 2. **The margin on A rises to 8 million VND per tonne.** Find the entire optimal set. **Solution.** The objective is now $4(2x+y)$, bounded above by 40. Every feasible point on $2x+y=10$ attains this bound. These points form the segment from $(4,2)$ to $(5,0)$. To reserve the most inspection time for another order, the workshop could choose $(5,0)$.
 
+### Model structure, feasible directions and limits of the vertex argument
+
+A linear programme can be written $\max c^\top z$ subject to $Az\le b$ and $z\ge0$. Column $j$ of $A$ describes one unit of activity $j$. Row $i$ describes consumption of resource $i$. In the workshop, column A is $(2,1)^\top$ and row 1 is $(2,1)$ as well, but these have different meanings. Their entries happen to coincide. In a larger model it is useful to label columns by activity and rows by resource before entering any numbers. Scaling an entire row, including its right-hand side, by a positive constant changes its unit of measurement and leaves its feasible half-space unchanged. Scaling only part of the row describes a different physical process.
+
+An inequality is *active* at a plan when it holds with equality. At the intersection $(4,2)$ the two resource rows are linearly independent. There is no non-zero direction along which both equations remain equalities. By contrast, a feasible point in the interior can be moved a short distance in either direction of any line while staying feasible. If the objective increases in such a direction, an interior point cannot be optimal. If it stays constant along the line, the point may be optimal but another optimal point can be reached nearer the boundary. This geometric reasoning explains why a vertex search works on the bounded polygon above. Before applying it elsewhere, establish feasibility and the existence of a finite maximum. For instance, requiring six tonnes of A already needs twelve machine-hours and makes the original feasible set empty. Removing all capacity constraints lets the contribution margin grow without bound.
+
+### Second worked case: blend two feedstocks to a specification
+
+A blending vessel must contain exactly 10 kg of liquid. Feedstock L contains 20% active ingredient by mass and costs 2 currency units per kg. Feedstock H contains 80% active ingredient and costs 5 units per kg. There are at most 5 kg of H available. The final batch must contain at least 44% active ingredient by mass. Assume the material mixes uniformly, the stated concentrations are exact and there are no losses. These assumptions allow a linear mass balance even though the quality specification is stated as a percentage.
+
+Let $l,h$ be kg of the two feedstocks. The active ingredient requirement is $0.20l+0.80h\ge0.44(10)=4.4$ kg. The equality $l+h=10$ fixes the denominator of the concentration, so the percentage inequality becomes a linear inequality in the ingredient masses. Substituting $l=10-h$ gives $2+0.60h\ge4.4$, hence $h\ge4$. Cost reduces to $2(10-h)+5h=20+3h$. Since each extra kg of H raises cost by three units, the least expensive feasible choice is $h=4,l=6$. The total cost is 32 units, the active ingredient mass is $1.2+3.2=4.4$ kg and 1 kg of H remains. Enforcing the quality threshold at equality happened to give the right answer here because H is more expensive. If H were cheaper than L, a cost-minimising blend could exceed the threshold.
+
+It is easy to enter $0.20l+0.80h\ge0.44$ into software by copying a percentage straight into a table. That left-hand side is a mass in kg and the right-hand side is a fraction. The resulting plan would pass the programmed test even at the 20% concentration of pure L. A practical model review should take the recommended masses, reconstruct the physical batch and recompute its concentration before approving the plan.
+
+The [extended lab](../../labs/en/03_optimisation.py) function `blending_plan` recomputes the optimal blend using rational input, for example a mass fraction of 44/100.
+
+### Two further solved exercises
+
+3. **Vary the concentration specification.** Write $q$ for a required mass fraction between 0 and 1. For which $q$ is a 10 kg batch feasible, and what is its minimum cost? **Solution.** The largest attainable active mass is $0.2(5)+0.8(5)=5$ kg. Thus $q\le0.5$ is necessary and sufficient. The least feasible amount of H is $h^*=\max\{0,(10q-2)/0.6\}$ and the minimum cost is $20+3h^*$. At $q=0.50$, all 5 kg of H are needed and cost is 35 units. At $q=0.56$ even the richest available blend fails.
+4. **Recover a decision from a continuous solution.** Suppose H can be dispensed only in sealed 1 kg units, L remains divisible and the specification is 45%. What should the operator use? **Solution.** The continuous threshold is $h\ge(4.5-2)/0.6=25/6$ kg. Rounding to the nearest integer gives 4 kg, which produces only 44% active ingredient. The smallest feasible integer amount is 5 kg, with 5 kg of L and cost 35. Here rounding up works because there is one monotone scalar constraint after mass balance. General integer programmes need a search or another exact argument.
+
 ## Lesson 12. Duality, optimality certificates and shadow prices
 
 ### From production planning to resource pricing
@@ -45,6 +66,8 @@ To match the margin of the plan $(4,2)$, both product-pricing inequalities must 
 
 ### What is an extra machine-hour worth?
 
+![Feasible plans for one shift and the optimal margin as machine capacity changes.](figures/capacity.png)
+
 Set machine availability to $10+\delta$ and keep inspection time at 8 hours. If both resources are still fully used, solving their two equations gives
 
 $$
@@ -59,6 +82,37 @@ Use `shadow_certificate` to check a price pair and compare its bound with `produ
 
 1. **The workshop can rent an extra inspection-hour for 0.7 million VND.** Should it do so? **Solution.** Capacities become $(10,9)$ and the new plan $(11/3,8/3)$ earns 29 million VND before rent. Prices $(2,1)$ certify the bound of 29. After paying rent, the workshop retains 28.3 million VND, an improvement of 0.3 million.
 2. **The new product margins are $(7,3)$.** Find a plan and an optimality certificate. **Solution.** Five tonnes of A earn 35 million VND. Choose $(u,v)=(7/2,0)$. Then $2u+v=7$ and $u+2v=3.5\ge3$. The upper bound is 35, so $(5,0)$ is optimal. The three unused inspection-hours have no marginal value in this plan.
+
+### A gap certificate for any feasible plan
+
+In matrix notation, let $z\ge0$ satisfy $Az\le b$ and let $p\ge0$ satisfy $A^\top p\ge c$. The *duality gap* splits into two non-negative terms:
+
+$$
+b^\top p-c^\top z=p^\top(b-Az)+z^\top(A^\top p-c).
+$$
+
+The first term prices unused capacity. The second weights the excess resource valuation of each product by its production quantity. This identity follows simply by expanding both products and cancelling $p^\top Az=z^\top A^\top p$. It provides more information than the difference of two objective values: it identifies which row or column accounts for that difference. Since every summand is non-negative, a zero gap requires each product of a variable and its corresponding slack to vanish. These are the complementary slackness conditions. Conversely, if feasible vectors satisfy all these conditions, their objectives agree and both are optimal.
+
+For example, consider the proposed production plan $(3,2)$ at the original capacities, with the price pair $(2,1)$. Machine usage is $8$ hours, inspection usage is $7$ hours, and margin is 23 million VND. The unused hours are worth $2(10-8)+1(8-7)=5$ million VND. Both product inequalities are exact at these prices, so the entire gap of 5 comes from idle resources. The current plan is at most 5 million VND below the optimum. The feasible plan $(4,2)$ establishes that this particular bound is attained. If a team supplies a price vector violating even one product inequality, the decomposition can contain a negative term, and the purported upper bound needs to be discarded.
+
+### Second worked case: trace the entire value of machine capacity
+
+Fix inspection availability at eight hours and let machine time $M$ vary over all non-negative values. The optimal value $V(M)$ changes slope when the mix changes. For $0\le M\le4$, produce only B: $(x,y)=(0,M)$. It consumes $2M\le8$ inspection-hours, earns $4M$, and is certified by prices $(4,0)$. For $4\le M\le16$, both resources are binding. The solution $((2M-8)/3,(16-M)/3)$ is non-negative, earns $2M+8$ and has certificate $(2,1)$. For $M\ge16$, make $(8,0)$ and earn 40. Inspection alone limits the margin and $(0,5)$ is a matching certificate. Therefore
+
+$$
+V(M)=\min\{4M,\ 2M+8,\ 40\},\qquad M\ge0.
+$$
+
+Each affine function here comes from a distinct feasible price vector. Their pointwise minimum is concave. For an explicit proof, take any two capacities and mix their optimal production plans in proportions $\theta$ and $1-\theta$. The mixed plan fits the mixed capacities and produces the same weighted average of margins. The optimal margin at the mixed capacity must be at least that average. Thus marginal gains can fall as one resource becomes less scarce. With integer or indivisible activities the mixed plan may cease to be feasible, so this particular concavity argument no longer applies.
+
+At exactly $M=4$, one more machine-hour adds 2 million VND while losing one machine-hour costs 4 million. Both price vectors $(4,0)$ and $(2,1)$ certify the same margin of 16 at the breakpoint. Any convex combination also certifies it there. A report that quotes a single price at this capacity must specify whether it concerns an increase or a decrease. In practice the size of the intended capacity change matters as well: for a large change, calculate the entire difference $V(M+\Delta)-V(M)$ across all relevant segments.
+
+The [extended lab](../../labs/en/03_optimisation.py) function `production_plan` checks each regime of the piecewise capacity curve by an independent vertex calculation.
+
+### Two further solved exercises
+
+3. **Change two resources simultaneously.** Machine availability falls from 10 to 9 hours and inspection availability increases from 8 to 10 hours. Can the margin stay at 28? **Solution.** Solving $2x+y=9$ and $x+2y=10$ gives $(8/3,11/3)$. Both quantities are non-negative. The margin is $(40+44)/3=28$ million VND. The old prices still certify the plan, with bound $2(9)+10=28$. The two changes offset at the original prices because the same pair of resource constraints remains active.
+4. **Price a change at the second breakpoint.** At $M=16$, an external unit offers to buy one machine-hour for 1.5 million VND. Would the workshop sell? What if it could buy one extra hour for the same price? **Solution.** $V(15)=38$ while $V(16)=40$. Selling recovers 1.5 but sacrifices 2, leaving a net loss of 0.5 million. Buying raises capacity to 17, where $V(17)=40$ still. Paying 1.5 for that hour also reduces net margin. The left slope at 16 is 2 and the right slope is zero.
 
 ## Lesson 13. Smooth convex optimisation and gradient descent
 
@@ -92,6 +146,33 @@ In the [lab](../../labs/en/03_optimisation.py), `gradient_trace` reports the coo
 
 1. **Take $\alpha=0.4$.** How do the two channels approach their targets? **Solution.** The error factors are $0.6$ and $-0.6$. The Euclidean distance contracts by a factor of $0.6$ each step, while the second channel's error changes sign. Loss decreases by a factor of $0.36$ per step.
 2. **Take $\alpha=0.5$ and start at $(0,0)$.** Does the algorithm reach the solution? **Solution.** The first error halves each step. The second error is multiplied by $-1$, so $b$ alternates between $0$ and $-2$. Loss tends to 2 and the distance to the solution tends to 1. This is the limiting step size $2/L$.
+
+### Directional derivatives, curvature and a descent model
+
+For a differentiable objective, the directional derivative at $z$ along a unit vector $d$ is $\nabla f(z)^\top d$. The Cauchy–Schwarz inequality bounds this below by $-\|\nabla f(z)\|$. When the gradient is non-zero, choosing $d=-\nabla f(z)/\|\nabla f(z)\|$ attains the bound. Steepest descent is therefore steepest with respect to the chosen Euclidean units. Rescaling one coordinate changes the unit sphere and can change the physical direction of the update even if the underlying calibration task stays the same.
+
+For a quadratic $f(z)=\tfrac12(z-z^*)^\top H(z-z^*)$ with symmetric positive-definite $H$, the gradient is $H(z-z^*)$ and the gradient iteration satisfies $e_{k+1}=(I-\alpha H)e_k$ with $e_k=z_k-z^*$. Eigenvectors of $H$ form an orthonormal basis. In a direction with eigenvalue $\lambda$, an error coefficient is multiplied by $1-\alpha\lambda$. For eigenvalues between $\mu$ and $L$, the worst possible error factor is at most $\max\{|1-\alpha\mu|,|1-\alpha L|\}$. A large condition number $L/\mu$ creates a practical conflict: steps short enough for a sharply curved direction may advance the shallow direction very slowly. Strong convexity and smoothness play different roles in that statement. Without a positive lower bound $\mu$, there may be flat or even unidentifiable parameter directions.
+
+A *line search* tests a proposed step using a computed objective value. The Armijo decrease condition for the direction $-g$, where $g=\nabla f(z)$, is $f(z-\alpha g)\le f(z)-c\alpha\|g\|^2$ with $0<c<1$. Starting from a trial step, multiply it by a fixed factor between zero and one until the condition holds. For a smooth objective with non-zero gradient the first-order expansion guarantees acceptance of a sufficiently small step. The test costs extra function evaluations but avoids requiring an exact value of $L$. If trial values are evaluated on a different random sample each time, changes in the estimated objective can be dominated by sample variation.
+
+### Second worked case: a coupled calibration
+
+Two adjustment knobs now interact. Let $z^*=(2,0)$ and
+
+$$
+H=\begin{pmatrix}5&3\\3&5\end{pmatrix},\qquad f(z)=\tfrac12(z-z^*)^\top H(z-z^*).
+$$
+
+The unit directions proportional to $(1,1)$ and $(1,-1)$ have eigenvalues 8 and 2, respectively. Along the first direction the two adjustments reinforce each other. Along the second they partially cancel. At the origin, $f=10$ and $g=(-10,-6)$. A step $\alpha=1/8$ reaches $(1.25,0.75)$. The error $(-0.75,0.75)$ has no component in the eigenvalue-8 direction. Its loss is $\tfrac12(2)(0.75^2+0.75^2)=1.125$. Reading only the diagonal entries of $H$ would miss the coupling and would give the wrong curvature bound for a common step size.
+
+Here the objective along the negative gradient is exactly $10-136\alpha+520\alpha^2$, since $\|g\|^2=136$ and $g^\top Hg=1040$. An Armijo search using $c=1/2$, initial step $1/2$, and halving gives trial losses $72$, $8.5$ and $1.125$. The step $1/4$ lowers the loss from 10 to 8.5, yet fails the required decrease $10-(1/2)(1/4)(136)=-7$. At $1/8$ the right-hand side is 1.5, so the step passes. Requiring a fraction of the predicted linear decrease can rule out a weak improvement that consumes most of a long step in re-crossing a narrow valley.
+
+The [extended lab](../../labs/en/03_optimisation.py) function `coupled_line_loss` evaluates the exact quadratic along the first gradient direction, including rejected line-search trials.
+
+### Two further solved exercises
+
+3. **Choose the exact line minimiser.** Starting at the origin of the coupled calibration, minimise the one-dimensional loss over $\alpha$. Does one such step reach $z^*$? **Solution.** Differentiating $10-136\alpha+520\alpha^2$ gives $\alpha=136/1040=17/130$. The new point is $(17/13,51/65)$, with positive second coordinate, so it differs from $(2,0)$. Exact line search optimises only along the current line. The Hessian maps different error components to different scaled gradients.
+4. **Choose a fixed step for both eigenmodes.** Minimise the worst contraction factor for eigenvalues 2 and 8. **Solution.** Make the two extreme factors equal in magnitude with opposite signs: $1-2\alpha=-(1-8\alpha)$, so $\alpha=1/5$. The factors are $0.6$ and $-0.6$. A smaller step worsens the first factor, and a larger one worsens the magnitude of the second. For this quadratic, Euclidean error contracts by a factor $0.6$ per step. The fastest fixed worst-case step and the best first line-search step answer different questions.
 
 ## Lesson 14. Constrained optimisation and the Karush–Kuhn–Tucker conditions
 
@@ -130,6 +211,31 @@ The [lab](../../labs/en/03_optimisation.py) function `flow_allocation` returns t
 1. **Reduce $D$ to 1.** Find the full KKT solution. **Solution.** $x=1,y=0,\lambda=3,\mu_x=0,\mu_y=1$, giving $J=13/2$. For the second branch, $0-2+3-1=0$. The positive lower-bound multiplier reflects the binding physical limit on that branch.
 2. **Increase $D$ from 4 to 5.** Compare the actual reduction with the first-order approximation. **Solution.** At $D=5$, $(x,y)=(7/2,3/2)$ and $J=1/4$. The actual reduction is $3/4$. The shadow price at 4 predicts a reduction of $1$. As capacity increases by that unit, the multiplier falls linearly from $1$ to $1/2$, with average $3/4$.
 
+### Normal directions and feasibility at an optimum
+
+At an unconstrained smooth minimum the gradient vanishes. At a constrained minimum a non-zero gradient can point towards an infeasible improvement. For a differentiable convex $J$ over a convex set $C$, a point $z^*\in C$ minimises $J$ exactly when $\nabla J(z^*)^\top(z-z^*)\ge0$ for every $z\in C$. Necessity follows by moving from $z^*$ towards $z$ along the feasible segment and taking the right derivative at its starting point. For sufficiency, use the tangent inequality $J(z)\ge J(z^*)+\nabla J(z^*)^\top(z-z^*)$. In the flow example, at $(3,1)$ the gradient is $(-1,-1)$. Every feasible direction from this point has component sum at most zero. Their inner product with the gradient is therefore non-negative, as required. Testing for a zero unconstrained gradient would wrongly reject the optimal allocation.
+
+At a regular optimum, KKT represents the negative gradient as a non-negative combination of outward normals to the active inequality surfaces, together with a linear combination of equality normals. For differentiable convex inequalities and affine equalities, a strictly feasible point satisfying the equalities is a common sufficient condition for the existence of multipliers (Slater's condition). The sufficiency of a verified KKT certificate does not require the reader to establish that condition anew. What changes without an appropriate constraint qualification is whether a solution must admit a certificate in the stated form. For a non-convex objective, a feasible stationary KKT point can be a maximum or a saddle. One must examine the particular objective and constraints before interpreting a solver's stationarity message.
+
+### Second worked case: a third cooling branch reaches its lower bound
+
+A pump with four units of capacity supplies branches with targets $(5,3,1)$. Minimise half the sum of squared deviations subject to non-negative flows $x_i$ and $\sum_i x_i\le4$. When a branch is positive, stationarity gives $x_i=t_i-\lambda$, where $t_i$ is its target. When it is zero, its lower-bound multiplier must be $\mu_i=\lambda-t_i\ge0$. Both cases can be expressed by a common rule
+
+$$
+x_i=\max(0,t_i-\lambda).
+$$
+
+Setting all three flows positive would give $\lambda=(9-4)/3=5/3$, which makes the third flow negative. Set the third flow to zero and solve $(5-\lambda)+(3-\lambda)=4$ instead. This gives $\lambda=2$ and $x=(3,1,0)$. The lower-bound multipliers are $(0,0,1)$, all non-negative. The capacity constraint is active, and squared deviations of $4,4,1$ give total loss $9/2$. For the inactive third branch, increasing its flow by a small amount would require taking the same amount from one of the first two. Its immediate gain per unit is only 1, whereas the branch donating that unit would incur marginal loss 2. That one-unit difference is the lower-bound multiplier.
+
+For a larger system, sort targets or solve the scalar equation $\sum_i\max(0,t_i-\lambda)=D$. Its left-hand side is continuous, non-increasing and piecewise linear in $\lambda$. At any fixed set of positive branches its slope equals minus the number of such branches. This observation gives an efficient way to recompute the allocation when the target or pump rating changes. If $D=7$ in the three-branch case, all branches are positive and $\lambda=2/3$. The flows $(13/3,7/3,1/3)$ sum to 7, and all lower-bound multipliers vanish. An active-set calculation must recheck the signs following every proposed change of regime.
+
+The [extended lab](../../labs/en/03_optimisation.py) function `allocate_branches` finds the common capacity price for any list of non-negative target flows and returns the lower-bound multipliers.
+
+### Two further solved exercises
+
+3. **Examine a degenerate capacity.** In the original two-branch problem set $D=0$. Is the allocation unique? Are the multipliers unique? **Solution.** Feasibility forces $x=y=0$. For any $\lambda\ge4$, choose $\mu_x=\lambda-4$ and $\mu_y=\lambda-2$. These values satisfy stationarity, dual feasibility and complementary slackness. Thus the allocation is unique while the multipliers are not. The right-hand derivative of the optimal loss at zero is $-4$, obtained from the positive-capacity regime, so only the smallest possible $\lambda$ describes that one-sided rate.
+4. **Certify the loss of a near-optimal plan.** For $D=4$ the operator proposes $(2.5,1.5)$. Bound its loss above the minimum using $\lambda=1$ and zero lower-bound multipliers. **Solution.** The feasible plan has $J=(1.5^2+0.5^2)/2=1.25$. The Lagrangian $J+x+y-4$ is minimised over all $x,y$ at $(3,1)$, with value 1. This gives a lower bound of 1 on every feasible objective, so the proposed plan's excess loss is at most $0.25$. Since $(3,1)$ is feasible, the bound is exact. Checking the resource limit alone would have missed the opportunity to rebalance the flows.
+
 ## Lesson 15. Integer decisions and dynamic programming for the knapsack problem
 
 ### Select maintenance projects
@@ -160,3 +266,28 @@ In the [lab](../../labs/en/03_optimisation.py), `maintenance_plan` returns the o
 
 1. **Increase the budget to 8.** Select a plan and prove optimality. **Solution.** Omitting D gives $F_3(8)=11$ because all three of A, B and C cost 9. Selecting D gives $8+F_3(3)=8+4=12$, so choose B and D. Raising the budget from 7 to 8 adds one benefit point, whereas raising it from 8 to 9 allows C and D, worth 15. The gain from each budget unit depends on the combinations it makes feasible.
 2. **Allow fractional projects as a relaxation.** Use it to certify the optimum at $B=7$. **Solution.** In the fractional problem, reallocating budget from a lower-ratio project to a higher-ratio project that has not been fully selected increases benefit. Take all of C and use the remaining 3 units to buy $3/5$ of D. The fractional optimum is $7+24/5=11.8$. Every integer plan is feasible in the relaxation and has an integer score, so it earns at most 11. B and C together attain 11, completing the certificate.
+
+### State design and the meaning of the cache
+
+A dynamic programme replaces many histories with a smaller set of states. This replacement is valid only when future choices and rewards depend on a history through its stored state. In the one-budget model, two different selections from the first $i$ projects can be compared at the same remaining budget because all later project costs are fixed and there are no prerequisites. Keeping just the more valuable feasible prefix loses nothing. If a later project requires a particular earlier repair, two prefixes using the same budget can have different sets of permitted next actions. The state must then record whether the prerequisite has been completed, or the model must represent the dependency in another way.
+
+Three details matter in implementing the one-budget recurrence. First, the initial values are zero for *at most* $b$ spent: doing nothing is feasible for every capacity. An exact-spend problem has a different initial row, with only budget zero reachable initially. Second, starting from the last cell, an equal value in the previous row means that at least one optimal solution omits the latest item. To enumerate every optimal solution one must branch on ties and retain both choices. Third, replacing the full table by a single array preserves optimal values if the budget loop runs downwards. It generally discards the information needed to reconstruct a chosen subset unless extra predecessor data or a recomputation strategy is provided. Representation decisions can determine what evidence is available when the recommended plan is audited.
+
+### Second worked case: budget and skilled-labour constraints
+
+Suppose the original maintenance projects require $(2,1,3,2)$ technician-shifts as well as costing $(2,3,4,5)$ budget units. Only 3 technician-shifts and 7 budget units are available. Both former optimal solutions now require four shifts: B with C uses $1+3$, and A with D uses $2+2$. A budget-only plan is therefore insufficient. Let $F_i(b,t)$ be the largest benefit obtainable from the first $i$ projects with at most $b$ budget units and $t$ technician-shifts. For project $i$ with cost $c_i$, labour $a_i$ and benefit $v_i$, the select branch is available only when both resources suffice. In that case the recurrence is
+
+$$
+F_i(b,t)=\max\{F_{i-1}(b,t),\,v_i+F_{i-1}(b-c_i,t-a_i)\}.
+$$
+
+With D omitted, C needs all three shifts and can earn 7 points alone. Omitting C leaves A with B, which uses 5 budget units and 3 shifts and also earns 7. Selecting D leaves 2 budget units and 1 shift. A needs two shifts, B costs three units and C needs both more money and more labour, so D must stand alone. It earns 8, hence D alone is optimal. Raising labour availability from 3 to 4 shifts restores both 11-point plans. The example illustrates why pricing one extra unit of an indivisible resource by a smooth derivative can be misleading.
+
+The two-resource table contains $(n+1)(B+1)(T+1)$ cells when costs and labour are non-negative integers. Rounding measured durations to fit that integer grid can change which plans are feasible. If a nominal 1.1-hour job must reserve whole-hour slots, rounding its requirement down can create a schedule that cannot be executed. Rounding up gives a conservative plan but might forgo useful work. State the interpretation of a unit and compare the resulting schedule with actual resource requirements. For a small number of jobs, enumeration gives a convenient independent check on the recurrence even when it would be too expensive for a production instance.
+
+The [extended lab](../../labs/en/03_optimisation.py) function `two_resource_score` builds the budget-by-labour table and reproduces the increase from 8 to 11 points.
+
+### Two further solved exercises
+
+3. **Identify a subtle loop-order error.** There is only one item with cost 2 and benefit 3. Show what happens to a zero-initialised one-dimensional table of capacities 0 through 4 if the update runs upwards. **Solution.** At budget 2 the table stores 3. At budget 4 the algorithm reads this already updated entry and stores $3+3=6$, although only one item exists. Running downwards reads the old zero at budget 2 before that cell is updated, so the best value at budget 4 stays 3.
+4. **Plan against score uncertainty.** Return to the single-budget instance. Each selected project's actual score may differ by up to one point from its listed value, independently of the others. What is the greatest guaranteed score at budget 7? **Solution.** For any fixed plan, the worst case subtracts one point per selected project. Use benefits $(2,3,6,7)$ in the same recurrence. B with C gives $3+6=9$, and A with D gives $2+7=9$. No three-item plan fits. The other feasible pair A with C earns 8 in the worst case, A with B earns 5, and the best single project earns 7. Thus 9 is the largest guaranteed score. This guarantee depends on the specified uncertainty set allowing all selected benefits to take their lower endpoints simultaneously.

@@ -1,6 +1,8 @@
 # Foreword
 
-An inspection station flags a component. How likely is it that the component is actually faulty? The shift ends in six minutes. Which batches should the inspection team recheck before dispatch? The first question calls for the underlying defect rate and the characteristics of the measurement. The second also depends on the time and materials available and on the cost of missing a defect in each batch. Problems like these connect the three parts of this course: probability and statistics, discrete mathematics and optimisation.
+An inspection station flags a component. How likely is it that the component is faulty? The shift ends in six minutes. Which batches should the inspection team recheck before dispatch? The first question calls for probabilities and measurements. The second requires a choice among feasible actions. If the alarm itself was triggered by a vibration signal, a third question arises: what information about the machine actually survived sampling and filtering?
+
+This course follows that chain from measurement to inference, computation and decision. It starts with probability and statistics, discrete mathematics and optimisation. It then develops the mathematics of algorithms and machine learning and applies those ideas to digital signals. The worked examples are small enough to reproduce by hand. The accompanying Python programs extend the calculations to larger sets of inputs and show what changes when an assumption fails.
 
 ### Course history
 
@@ -8,16 +10,25 @@ An inspection station flags a component. How likely is it that the component is 
 |---|---|
 | 2009 | Kim Phuc Tran first prepared the *Engineering Mathematics* lectures. |
 | 2009–2012 | Kim Phuc Tran taught the course. |
-| 2026 | Kim Phuc Tran revised and completed the course materials. The English edition includes lecture notes, slides, exercises with worked solutions and Python practicals. |
+| 2026 | Kim Phuc Tran revised and completed the teaching materials. This expanded English edition develops computer science, machine learning and digital signal processing with worked cases and reproducible practicals. |
 
-### How to use these notes
+### How to study the book
 
-The course assumes familiarity with algebra, functions and derivatives. Before running a program, write down the quantity you need, its units and a plausible range for the answer. In a probability problem, identify which event has already been observed. In a scheduling problem, draw the precedence relations before calculating the completion time. When proposing an optimal plan, explain why no other feasible plan can do better.
+The prerequisites are school algebra, elementary differentiation and familiarity with functions. Matrix, graph and Fourier notation are introduced where used. Before running a program, write the quantity to be computed, its units, the underlying assumptions and a range of plausible answers. For a probability, identify which event was observed. For an algorithm, state what remains true after an iteration. For an optimum, find a certificate or a bound. For a sampled signal, write down the sampling rate and record length before interpreting a spectral peak.
 
-The fifteen lessons are organised into three parts. Each lesson includes a worked example and two exercises with solutions. The Python practicals use illustrative data and run with the standard library. The final case asks you to turn inspection signals into a resource allocation decision, then find how far one input would have to change to reverse that decision.
+| Learning path | Start with | Then use the mathematics to |
+|---|---|---|
+| Inference and decision | Lessons 1–5, 11–12 and 15 | Combine inspection evidence with time and reagent constraints in the closing case. |
+| Discrete structures and computing | Lessons 6–10 and 16–18, plus the graph chapter | Certify an allocation, prove a search routine and account for time, memory and rounding. |
+| Machine learning | Lessons 3–5, 13–14 and 19–21, plus the chapter on optimisation for learning | Diagnose unstable regression, derive a gradient and evaluate performance on genuinely new runs. |
+| Digital signal processing | Lessons 17–20 and 22–26, plus the signal applications | Design a sampling scheme, explain filtering delay, detect spectral leakage and track a rotating machine across speeds. |
+
+In each path, first solve a worked problem with its solution covered. Then change one quantity with physical meaning, such as a prior defect probability, a machine-hour budget or a shaft speed. Predict the direction of change before calculating. Finally, compare two methods on the same input. A primal and a dual value, a direct and a fast transform, or a hand calculation and an exact program make a stronger check than two displays of the same output.
 
 ### Further reading
 
-- **Probability and statistics.** *Introductory Statistics 2e* (OpenStax) offers additional exercises on random variables, confidence intervals, hypothesis tests and regression. [Book](https://openstax.org/details/books/introductory-statistics-2e)
-- **Discrete mathematics.** *Mathematics for Computer Science*, MIT OpenCourseWare, 6.042J, Spring 2015. The material on proofs, partial orders, counting and graphs extends Part II. [Course materials](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/)
-- **Optimisation.** Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge University Press. Chapters 4 and 5 develop convex optimisation problems and duality in greater depth. [Authors’ book page](https://web.stanford.edu/~boyd/cvxbook/)
+- *Introductory Statistics 2e* (OpenStax) offers additional exercises on random variables, confidence intervals, hypothesis tests and regression. [Book](https://openstax.org/details/books/introductory-statistics-2e)
+- *Mathematics for Computer Science*, MIT OpenCourseWare, 6.042J, Spring 2015. The material on proofs, partial orders, counting and graphs extends the discrete and algorithmic lessons. [Course materials](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/)
+- Stephen Boyd and Lieven Vandenberghe, *Convex Optimization*, Cambridge University Press. Chapters 4 and 5 develop convex optimisation problems and duality in greater depth. [Authors’ book page](https://web.stanford.edu/~boyd/cvxbook/)
+- Marc Peter Deisenroth, A. Aldo Faisal and Cheng Soon Ong, *Mathematics for Machine Learning*. The matrix and learning chapters complement the treatments of least squares and principal components. [Authors’ book page](https://mml-book.github.io/)
+- MIT OpenCourseWare, *Signals and Systems*, 6.003. Use the Fourier and sampling lectures alongside the vibration and sensor acquisition examples. [Course materials](https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/)

@@ -4,13 +4,16 @@
 
 **Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide deze editie in **2026**.
 
-Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De vijftien lessen bevatten dertig oefeningen met uitwerkingen. In de afsluitende casus combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
+Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De uitgebreide Engelse editie bevat 26 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de afsluitende casus combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
 
 | Onderdeel | Cursusmateriaal | Practicum |
 |---|---|---|
 | I | [Kansrekening en statistiek](notes/en/01-probability-and-statistics.md) | [Python](labs/en/01_probability_and_statistics.py) |
 | II | [Discrete wiskunde](notes/en/02-discrete-mathematics.md) | [Python](labs/en/02_discrete_mathematics.py) |
 | III | [Optimalisatie](notes/en/03-optimisation.md) | [Python](labs/en/03_optimisation.py) |
+| 16–18 | [Wiskunde voor informatica](notes/en/07-mathematics-for-computer-science.md) | [Python](labs/en/07_computer_science.py) |
+| 19–21 | [Wiskunde voor machinaal leren](notes/en/09-linear-algebra-for-learning.md) | [Python](labs/en/09_linear_algebra_for_learning.py) |
+| 22–26 | [Digitale signaalverwerking](notes/en/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
 [Volledige cursus (PDF)](pdf/Engineering_Mathematics_EN.pdf) · [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)

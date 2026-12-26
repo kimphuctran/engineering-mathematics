@@ -6,7 +6,9 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 [Read the lecture book (PDF)](pdf/Engineering_Mathematics_EN.pdf) · [Download the teaching slides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
 
-The 2026 English edition includes 15 lessons, 30 exercises with worked solutions, 32 editable teaching slides and an integrated inspection-planning problem. The book moves from interpreting a sensor alarm to choosing which batches to inspect under a time limit. Students derive the results by hand and use the Python programs to test how their answers change with the assumptions.
+The expanded English edition has 26 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and a final inspection-planning problem. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
+
+To study vibration monitoring, work through sampling, filters, Fourier transforms and feature extraction in Lessons 22–26. The synthetic motor experiment compares a fixed 32 Hz feature with one that tracks twice the shaft frequency. For implementation and inference, use the computer science, matrix geometry and optimisation chapters alongside the signal practicals.
 
 ## Course history
 
@@ -25,19 +27,30 @@ The foreword records the course history and includes further reading. [Read the 
 | 1–5 | Conditional probability, distributions, dependence, sampling, confidence intervals, tests and regression | Interpret alarms and estimate measurement uncertainty | [Notes](notes/en/01-probability-and-statistics.md) · [Python](labs/en/01_probability_and_statistics.py) |
 | 6–10 | Logic, partial orders, counting, induction, recurrences and graphs | Check acceptance rules, schedule dependent tasks and route a shipment | [Notes](notes/en/02-discrete-mathematics.md) · [Python](labs/en/02_discrete_mathematics.py) |
 | 11–15 | Linear and integer programming, duality, gradient descent, constrained optimisation and dynamic programming | Allocate machine hours, calibrate equipment and select maintenance jobs | [Notes](notes/en/03-optimisation.md) · [Python](labs/en/03_optimisation.py) |
+| Graph models | Matching and vertex-cover certificates, maximum flow and minimum cut, graph Laplacian | Assign inspectors and infer scores on a similarity graph | [Notes](notes/en/05-discrete-structures.md) · [Python](labs/en/02_discrete_mathematics.py) |
+| 16–18 | Specifications, invariants, divide and conquer, streaming and floating-point arithmetic | Prove a search routine and audit numerical sensor variance | [Notes](notes/en/07-mathematics-for-computer-science.md) · [Python](labs/en/07_computer_science.py) |
+| 19–21 | Linear algebra, least squares, PCA, empirical risk and grouped evaluation | Identify sensor disagreement and evaluate predictions on new runs | [Notes](notes/en/09-linear-algebra-for-learning.md) · [Python](labs/en/09_linear_algebra_for_learning.py) |
+| Optimisation for learning | Conditioning, ridge, cross-entropy, stochastic gradients and proximal steps | Fit, regularise and diagnose calibration and classification models | [Notes](notes/en/06-optimisation-for-learning.md) · [Python](labs/en/06_optimisation_for_learning.py) |
+| 22–26 | Sampling and aliasing, FIR and IIR filters, DFT/FFT, spectral leakage and order tracking | Classify synthetic motor vibration under a change in shaft speed | [Notes](notes/en/08-digital-signal-processing.md) · [Python](labs/en/08_digital_signal_processing.py) |
+| Industrial signal processing | Matched filtering, time-delay estimation, anti-aliasing and decimation | Locate a textile registration mark and select a filter before reducing a sampling rate | [Notes](notes/en/10-signal-applications.md) · [Python](labs/en/10_signal_applications.py) |
 | Capstone | Bayesian updating and discrete resource allocation | Choose which of four batches to inspect in six minutes with one reagent vial | [Problem and solution](notes/en/04-inspection-capstone.md) · [Python](labs/en/04_inspection_capstone.py) |
 
 ## Run the labs
 
-Run the following commands from the repository root with Python 3.8 or later. Each program uses the standard library and prints its worked examples. Numbers in the labs are teaching data.
+Run the following commands from the repository root with Python 3.9 or later. All nine labs have been tested with Python 3.12 and 3.13. Each program uses the standard library and prints its worked examples. Numbers in the labs are teaching data.
 
 ```sh
 python3 labs/en/01_probability_and_statistics.py
 python3 labs/en/02_discrete_mathematics.py
 python3 labs/en/03_optimisation.py
+python3 labs/en/06_optimisation_for_learning.py
+python3 labs/en/07_computer_science.py
+python3 labs/en/09_linear_algebra_for_learning.py
+python3 labs/en/08_digital_signal_processing.py
+python3 labs/en/10_signal_applications.py
 python3 labs/en/04_inspection_capstone.py
 ```
 
-Each classroom problem is followed by a slide with a worked answer. To rebuild the English PowerPoint, install `python-pptx` and run `python3 slides/build_slides_en.py`. To rebuild the book, run `python3 typesetting/build_book.py --language en` with the dependencies listed in the [build script](typesetting/build_book.py).
+The slide deck includes classroom questions, worked answers and teaching notes. The [figure generator](typesetting/build_figures.py) recreates the book illustrations with Matplotlib. To rebuild the English PowerPoint, install `python-pptx` and run `python3 slides/build_slides_en.py`. To rebuild the book, run `python3 typesetting/build_book.py --language en` with the dependencies listed in the [build script](typesetting/build_book.py).
 
 [Browse the Vietnamese edition](README.vi.md)
