@@ -16,4 +16,4 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | 22–26 | [Digitale signaalverwerking](notes/en/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Volledige cursus (PDF)](pdf/Engineering_Mathematics_EN.pdf) · [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
+[Engels cursusboek (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Vietnamees cursusboek (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)

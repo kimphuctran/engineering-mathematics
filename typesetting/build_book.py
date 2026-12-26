@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the course book from notes/*.md with Pandoc, Chromium and PyMuPDF.
+"""Build the course book from notes/*.md with Pandoc, Chromium, PyMuPDF and pikepdf.
 
-Install Pandoc, then: pip install "playwright>=1.42" "pymupdf>=1.24"
+Install Pandoc, then: pip install "playwright>=1.42" "pymupdf>=1.24" "pikepdf>=9"
 For the original typography, install Noto Serif, Noto Sans and Latin Modern Math.
 Install the browser: python -m playwright install chromium
 Optional: set BOOK_CHROMIUM to a system Chromium executable.
@@ -18,6 +18,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 import fitz
+import pikepdf
 from playwright.sync_api import sync_playwright
 
 
@@ -198,9 +199,18 @@ def main():
             metadata.update(title=edition["title"], author="Kim Phuc Tran", subject=edition["subject"])
             pdf.set_metadata(metadata)
             completed = Path(tmp, "completed.pdf")
-            pdf.save(completed, garbage=4, deflate=True, use_objstms=1)
-            completed.replace(output)
-            print(f"{output.name}: {len(pdf)} pages, {len(labels)} contents entries")
+            pdf.save(completed, garbage=4, deflate=True)
+            page_count = len(pdf)
+        # Keep the first page at the front for readers that fetch one byte range at a time.
+        web_copy = Path(tmp, "web.pdf")
+        with pikepdf.open(completed) as document:
+            document.save(web_copy, linearize=True, deterministic_id=True,
+                          object_stream_mode=pikepdf.ObjectStreamMode.disable)
+        with pikepdf.open(web_copy) as document:
+            if len(document.pages) != page_count or not document.check_linearization():
+                raise RuntimeError("PDF page count or linearization check failed")
+        web_copy.replace(output)
+        print(f"{output.name}: {page_count} pages, {len(labels)} contents entries")
         browser.close()
 
 

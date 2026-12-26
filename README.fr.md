@@ -16,4 +16,4 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | 22–26 | [Traitement numérique du signal](notes/en/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Cours complet (PDF)](pdf/Engineering_Mathematics_EN.pdf) · [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
+[Cours en anglais (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Cours en vietnamien (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)

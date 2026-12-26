@@ -4,7 +4,11 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-[Read the lecture book (PDF)](pdf/Engineering_Mathematics_EN.pdf) · [Download the teaching slides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
+[Read the English textbook (80 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf)
+
+[Read the Vietnamese textbook (21 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Download the Vietnamese PDF](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+
+[Download the teaching slides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
 
 The expanded English edition has 26 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and a final inspection-planning problem. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
 

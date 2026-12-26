@@ -4,7 +4,11 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
 
-[Đọc bài giảng PDF](pdf/Engineering_Mathematics_VI.pdf) · [Tải 32 slide PowerPoint](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+[Đọc giáo trình tiếng Việt (21 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+
+[Đọc giáo trình tiếng Anh (80 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf)
+
+[Tải 32 slide PowerPoint](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
 
 ## Lịch sử biên soạn, giảng dạy và biên tập
 
