@@ -6,7 +6,7 @@
 
 [Đọc giáo trình tiếng Việt (21 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
 
-[Đọc giáo trình tiếng Anh (80 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/releases/download/en-textbook-2026/Engineering_Mathematics_EN.pdf)
+[Đọc giáo trình tiếng Anh (80 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
 
 [Tải 32 slide PowerPoint](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
 
