@@ -1,0 +1,60 @@
+@page {
+  size: A4;
+  margin: 20mm 23mm 20mm 23mm;
+  @top-left {content: "ENGINEERING MATHEMATICS"; font: 8pt "Noto Sans", sans-serif; color: #546872; letter-spacing: 1.4px;}
+  @top-right {content: "KIM PHUC TRAN"; font: 8pt "Noto Sans", sans-serif; color: #546872; letter-spacing: 1.4px;}
+  @bottom-right {content: counter(page); font: 9pt "Noto Sans", sans-serif; color: #344b55;}
+}
+@page:first {
+  margin: 20mm 23mm;
+  @top-left {content: none;}
+  @top-right {content: none;}
+  @bottom-right {content: none;}
+}
+* {box-sizing: border-box;}
+html {color: #192e39; font: 10.5pt/1.46 "Noto Serif", "DejaVu Serif", serif;}
+body {width: 164mm; margin: 0;}
+.cover {break-after: page; position: relative; height: 254mm; padding: 6mm 0 0;}
+.cover-kicker {border-top: 2.5pt solid #14766c; padding-top: 4mm; color: #275b5b;
+  font: 600 10.5pt "Noto Sans", sans-serif; letter-spacing: 2px;}
+.cover-title {margin: 17mm 0 2mm; font: 600 40pt/1.09 "Noto Serif", serif; letter-spacing: -1.8px; color: #163743;}
+.cover-sub {margin-bottom: 5mm; color: #175f5c; font: 500 21pt "Noto Sans", sans-serif;}
+.cover-description {max-width: 154mm; font: 14.5pt/1.5 "Noto Serif", serif;}
+.cover figure {padding: 0; margin: 12mm 0 0; width: 103mm;}
+.cover svg {display: block; width: 100%; height: auto;}
+.cover figcaption {color: #345b5a; font: 8pt/1.5 "Noto Sans", sans-serif; margin-top: 1.5mm;}
+.cover-bottom {position: absolute; bottom: 1mm; width: 100%; border-top: 1pt solid #789793; padding-top: 4mm;}
+.cover-author {font: 600 17pt/1.25 "Noto Sans", sans-serif;}
+.cover-history {font: 10pt/1.6 "Noto Sans", sans-serif; color: #34545d; margin-top: 1.5mm;}
+nav {break-after: page;}
+.toc-title {margin: 3mm 0 7mm; color: #163743; font: 600 28pt "Noto Serif", serif;}
+nav a {text-decoration: none; color: #192e39;}
+.toc-row {display: flex; align-items: baseline; gap: 1.5mm; break-inside: avoid; line-height: 1.35;}
+.toc-row .number {min-width: 5.5mm; text-align: right; font-variant-numeric: tabular-nums;}
+.toc-row .leader {flex: 1 1 4mm; border-bottom: .5pt dotted #92a3a6;}
+.toc-major {color: #125950; margin: 4.3mm 0 1.2mm; font: 700 11.6pt/1.25 "Noto Sans", sans-serif;}
+.toc-minor {margin: 1.2mm 0 1.2mm 5mm; font: 9.5pt/1.3 "Noto Sans", sans-serif;}
+article + article {break-before: page;}
+h1,h2,h3,h4 {break-after: avoid; page-break-after: avoid; color: #183e47; text-align: left;}
+h1 {color: #0e655d; border-top: 1.8pt solid #137268; padding: 3.2mm 0 0; margin: 1mm 0 4mm; font: 650 22pt/1.21 "Noto Serif", serif;}
+h2 {border-top: .6pt solid #adc1bc; padding: 3.2mm 0 0; margin: 7mm 0 3mm; font: 650 16.3pt/1.23 "Noto Sans", sans-serif;}
+h3 {color: #1b5957; margin: 4.5mm 0 1.5mm; font: 650 11.4pt/1.31 "Noto Sans", sans-serif;}
+h4 {margin: 3mm 0 1mm; font: 650 10.5pt/1.4 "Noto Sans", sans-serif;}
+p {margin: 0 0 2.8mm; orphans: 3; widows: 3;}
+a {color: #175e67; text-decoration-color: #9db6b4; text-underline-offset: 2px;}
+ol,ul {padding-left: 6.5mm; margin: 1.5mm 0 3mm;}
+li {margin: .9mm 0; padding-left: 1.1mm;}
+li p {margin: 0 0 1.3mm;}
+li::marker {color: #14665e; font-weight: bold;}
+strong {font-weight: 700;}
+code {font: 9.1pt "DejaVu Sans Mono", monospace; color: #144a58; overflow-wrap: anywhere;}
+pre {white-space: pre-wrap; overflow-wrap: anywhere; background: #edf2f2; padding: 3mm; font: 9.2pt/1.5 "DejaVu Sans Mono", monospace;}
+blockquote {margin: 3mm 0 3mm 4mm; border-left: 2pt solid #bad0c9; padding-left: 3mm;}
+table {width: 100%; border-collapse: collapse; margin: 2.5mm 0 4mm; font: 9.4pt/1.4 "Noto Sans", sans-serif;}
+thead {display: table-header-group;}
+th {background: #e7f0ed; color: #123d40; border-top: .8pt solid #558d88; text-align: left;}
+td,th {padding: 1.4mm 2mm; border-bottom: .45pt solid #c8d6d3;}
+tr {break-inside: avoid;}
+math {font-family: "Latin Modern Math", "DejaVu Math TeX Gyre", math; color: #1c3541;}
+math[display=block] {margin: 3.3mm auto; break-inside: avoid; font-size: 1.03em;}
+p:has(> math[display=block]:only-child) {break-inside: avoid;}

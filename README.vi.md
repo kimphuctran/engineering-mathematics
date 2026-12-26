@@ -1,0 +1,28 @@
+# Toán kỹ thuật · Engineering Mathematics
+
+[English](README.md) · Tiếng Việt · [Français](README.fr.md) · [Nederlands](README.nl.md)
+
+**Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
+
+[Đọc bài giảng PDF](pdf/Engineering_Mathematics_VI.pdf) · [Tải 32 slide PowerPoint](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+
+## Lịch sử biên soạn, giảng dạy và biên tập
+
+| Thời gian | Công việc |
+|---|---|
+| 2009 | Kim Phuc Tran biên soạn bài giảng *Engineering Mathematics* lần đầu. |
+| 2009–2012 | Kim Phuc Tran giảng dạy học phần. |
+| 2026 | Kim Phuc Tran biên tập và hoàn thiện bài giảng. |
+
+## Chọn nội dung học
+
+| Phần | Bài giảng | Thực hành |
+|---|---|---|
+| Bài 1–5 | [Xác suất và thống kê kỹ thuật](notes/01-xac-suat-thong-ke.md) | [Kiểm tra lỗi, ước lượng, kiểm định và hồi quy](labs/01_xac_suat_thong_ke.py) |
+| Bài 6–10 | [Toán rời rạc](notes/02-toan-roi-rac.md) | [Logic, lịch công việc, đếm và đường đi ngắn nhất](labs/02_toan_roi_rac.py) |
+| Bài 11–15 | [Tối ưu hóa trong kỹ thuật](notes/03-toi-uu-hoa.md) | [Kế hoạch sản xuất, đối ngẫu, gradient, KKT và ba lô](labs/03_toi_uu_hoa.py) |
+| Cuối học phần | [Dành sáu phút kiểm tra cho lô nào?](notes/04-bai-tap-tong-hop.md) | [Đối chiếu phép liệt kê với quy hoạch động](labs/04_bai_tap_tong_hop.py) |
+
+Mỗi bài có hai bài tập kèm lời giải. Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình thực hành dùng Python 3.8 trở lên và thư viện chuẩn.
+
+[Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)
