@@ -2,7 +2,7 @@
 
 **Kim Phuc Tran** · Ấn bản biên tập năm 2026
 
-[Đọc PDF tiếng Việt (39 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=e6ddbd03) · [Tải PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf?download=1) · [Mục lục tiếng Anh](../en/README.md)
+[Đọc PDF tiếng Việt (39 trang)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/) · [Mục lục tiếng Anh](../en/README.md)
 
 | Phần | Nội dung |
 |---|---|

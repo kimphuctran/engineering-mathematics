@@ -4,9 +4,9 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
 
-**[Đọc từng chương tiếng Việt trên GitHub](notes/vi/README.md)** · [Mở PDF tiếng Việt (39 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=e6ddbd03) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+[Đọc PDF tiếng Việt (39 trang)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Đọc giáo trình tiếng Anh (98 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=e6ddbd03) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
+[Đọc PDF tiếng Anh (98 trang)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
 [Tải bài giảng PowerPoint (38 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
 
@@ -37,4 +37,4 @@ Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựn
 
 Mỗi bài có hai bài tập kèm lời giải. Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình đi kèm phần cơ sở dùng Python 3.8 trở lên và thư viện chuẩn. Để tính lại toàn bộ tình huống dệt, chạy `python3 labs/en/13_hclm_decision_lab.py` với Python 3.9 trở lên.
 
-[Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)
+[Mục lục tiếng Việt trên GitHub](notes/vi/README.md) · [Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)

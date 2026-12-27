@@ -18,7 +18,11 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | 22–26 | [Traitement numérique du signal](notes/en/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Cours en anglais (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=e6ddbd03) · [Cours en vietnamien (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=e6ddbd03) · [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
+[Lire le PDF en anglais (98 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+
+[Lire le PDF en vietnamien (39 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+
+[Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 
 ## Du contrôle statistique des procédés à HCLM
 
