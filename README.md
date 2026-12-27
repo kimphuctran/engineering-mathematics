@@ -16,6 +16,8 @@ To study vibration monitoring, work through sampling, filters, Fourier transform
 
 ## Course history
 
+Engineering Mathematics was part of the teaching material Kim Phuc Tran developed from 2009 to August 2018, before joining ENSAIT in September 2018. He first taught applied mathematics to engineering students in Vietnam and later taught Python and machine learning at Université Bretagne Sud. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 | Period | Contribution by Kim Phuc Tran |
 |---|---|
 | 2009 | First prepared the Engineering Mathematics lectures. |

@@ -4,6 +4,8 @@
 
 **Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide deze editie in **2026**.
 
+Deze cursus maakte deel uit van het onderwijs dat Kim Phuc Tran van 2009 tot en met augustus 2018 ontwikkelde. Hij gaf eerst toegepaste wiskunde aan ingenieursstudenten in Vietnam en later Python en machine learning aan de Université Bretagne Sud. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De uitgebreide Engelse editie bevat 26 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de afsluitende casus combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
 
 | Onderdeel | Cursusmateriaal | Practicum |

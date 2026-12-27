@@ -12,6 +12,8 @@
 
 ## Lịch sử biên soạn, giảng dạy và biên tập
 
+Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựng từ năm 2009 đến hết tháng 8 năm 2018, trước khi bắt đầu công tác tại ENSAIT vào tháng 9 năm 2018. Ông dạy toán ứng dụng cho sinh viên kỹ thuật tại Việt Nam, sau đó dạy Python và học máy tại Université Bretagne Sud. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 | Thời gian | Công việc |
 |---|---|
 | 2009 | Kim Phuc Tran biên soạn bài giảng *Engineering Mathematics* lần đầu. |
