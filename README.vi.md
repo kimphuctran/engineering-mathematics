@@ -2,13 +2,13 @@
 
 [English](README.md) · Tiếng Việt · [Français](README.fr.md) · [Nederlands](README.nl.md)
 
-**Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
+**Kim Phuc Tran** · Bài giảng tiếng Việt, ấn bản công bố năm 2026.
 
-[Đọc PDF tiếng Việt (108 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Đọc PDF tiếng Việt (113 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Đọc PDF tiếng Anh (116 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Đọc PDF tiếng Anh (121 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Tải bài giảng PowerPoint (38 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+[Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
 
 Hai bản có cùng 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp. Mỗi chủ đề dùng cùng dữ liệu và quy ước ký hiệu để người đọc có thể đổi ngôn ngữ khi học.
 
@@ -18,6 +18,10 @@ Ba chương chuyên đề năm 2026 phát triển từ các nghiên cứu của 
 
 [Khi biểu đồ kiểm soát phát tín hiệu, điều gì đã thay đổi?](notes/vi/11-monitoring-and-feedback.md) · [Cơ sở toán học của Human-Centered Learning Mechanics](notes/vi/12-hclm-mathematical-foundations.md) · [Từ tín hiệu rung đến quyết định kiểm tra có thể kiểm chứng](notes/vi/13-hclm-decision-lab.md) · [Mã Python của tình huống dệt](labs/en/13_hclm_decision_lab.py)
 
+[Chuyên đề mạng bậc bốn ghép cặp](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#quartic-networks) trình bày một bài toán bốn biến có thể chứng minh cực tiểu toàn cục bằng tay. Kim Phuc Tran phát triển hướng nghiên cứu này trong giai đoạn 2009–2018, hoàn thiện bản thảo và [công bố trên arXiv](https://arxiv.org/abs/2612.26112v1) tháng 12 năm 2026.
+
+[Quá trình nghiên cứu tối ưu hóa từ năm 2009](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#optimisation-history) nối các công bố về thiết kế thống kê, vận hành công nghiệp và học có ràng buộc. [Bảng dữ liệu lịch sử (CSV)](data/optimisation-publications.csv)
+
 ## Lịch sử biên soạn, giảng dạy và biên tập
 
 Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựng từ năm 2009 đến hết tháng 8 năm 2018, trước khi bắt đầu công tác tại ENSAIT vào tháng 9 năm 2018. Ông dạy toán ứng dụng cho sinh viên kỹ thuật tại Việt Nam, sau đó dạy Python và học máy tại Université Bretagne Sud. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
@@ -26,7 +30,8 @@ Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựn
 |---|---|
 | 2009 | Kim Phuc Tran biên soạn bài giảng *Engineering Mathematics* lần đầu. |
 | 2009–2012 | Kim Phuc Tran giảng dạy học phần. |
-| 2026 | Kim Phuc Tran biên tập và hoàn thiện bài giảng. |
+| 2014–2018 | Kim Phuc Tran biên tập và hoàn thiện giáo trình trước khi gia nhập ENSAIT. |
+| 2026 | Kim Phuc Tran trau chuốt bản thảo, cập nhật một số nội dung theo thực tiễn đương thời và công bố giáo trình bằng tiếng Anh và tiếng Việt. |
 
 ## Chọn nội dung học
 

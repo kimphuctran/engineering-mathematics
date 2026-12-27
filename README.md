@@ -4,11 +4,11 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-[Read the English PDF (116 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Read the English PDF (121 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Read the Vietnamese PDF (108 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Read the Vietnamese PDF (113 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Download the teaching slides (84 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
+[Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
 
 The parallel English and Vietnamese textbooks each have 39 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and two inspection-planning problems. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
 
@@ -20,6 +20,10 @@ Kim Phuc Tran's research on measurement error in control charts and observable c
 
 [What changes when a control chart signals?](notes/en/11-monitoring-and-feedback.md) · [The mathematics of Human-Centered Learning Mechanics](notes/en/12-hclm-mathematical-foundations.md) · [From a vibration trace to an auditable inspection decision](notes/en/13-hclm-decision-lab.md)
 
+The [paired quartic network study](https://kimphuctran.github.io/engineering-mathematics/notes/en/#quartic-networks) gives a four-variable energy whose global minimum students can prove by hand. Tran developed this research direction in 2009–2018 and completed the [research manuscript](https://arxiv.org/abs/2612.26112v1) for its December 2026 release.
+
+[Optimisation research from 2009 onwards](https://kimphuctran.github.io/engineering-mathematics/notes/en/#optimisation-history) connects published research on statistical design, industrial optimisation and constrained learning. [Publication data (CSV)](data/optimisation-publications.csv)
+
 ## Course history
 
 Engineering Mathematics was part of the teaching material Kim Phuc Tran developed from 2009 to August 2018, before joining ENSAIT in September 2018. He first taught applied mathematics to engineering students in Vietnam and later taught Python and machine learning at Université Bretagne Sud. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
@@ -28,7 +32,8 @@ Engineering Mathematics was part of the teaching material Kim Phuc Tran develope
 |---|---|
 | 2009 | First prepared the Engineering Mathematics lectures. |
 | 2009–2012 | Taught the course. |
-| 2026 | Edited and completed the present teaching edition. |
+| 2014–2018 | Kim Phuc Tran edited the manuscript and brought the textbook to completion before joining ENSAIT. |
+| 2026 | Kim Phuc Tran polished the text, updated selected topics to reflect current practice and published the English and Vietnamese editions. |
 
 The foreword records the course history and includes further reading. [Read the foreword](notes/en/00-foreword.md)
 
@@ -74,6 +79,7 @@ python3 labs/en/13_hclm_decision_lab.py
 python3 labs/en/14_planning_methods.py
 python3 labs/en/16_ml_foundations.py
 python3 labs/en/17_applied_statistics.py
+python3 labs/en/18_quartic_networks.py
 ```
 
 The slide deck includes classroom questions, worked answers and teaching notes. The [figure generator](typesetting/build_figures.py) recreates the book illustrations with Matplotlib. To rebuild the English PowerPoint, install `python-pptx` and run `python3 slides/build_slides_en.py`. To rebuild the book, run `python3 typesetting/build_book.py --language en` with the dependencies listed in the [build script](typesetting/build_book.py).

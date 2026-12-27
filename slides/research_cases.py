@@ -48,6 +48,20 @@ ENGLISH = [
         meaning="The mill requires both risk bounds to pass. Two one-sided exact binomial bounds give at least 95% simultaneous coverage.",
         cue="Each fresh independent audit period contains one marked focal run and its two ordinary companions. Allocate 0.025 tail probability per regime. Bounds before rounding are 0.318575 and 0.200746. The audit does not establish that the fast risk exceeds its limit. After changing the rule, collect fresh audit evidence. Reproduce the results in labs/en/13_hclm_decision_lab.py.",
     ),
+    dict(
+        part=("Global optimisation", "91452E", "18-quartic-networks.md"),
+        number=None,
+        title="Does a full Newton step lower the energy?",
+        intro="Fix the common displacement at zero in the paired-strip model. The site energy is f(t) = t⁴/2 + t² − 4t. Start with t = 0.",
+        rows=[["Current t", "First derivative", "Second derivative"], ["0", "−4", "2"]],
+        question="Compute a full Newton step and a half step. Which gives a lower energy? Can you certify that value globally on this slice?",
+        answer="The half step reaches the certified minimum",
+        lines=["Full step: t = 2 and f(2) = 4, above the starting energy f(0) = 0.",
+               "Half step: t = 1 and f(1) = −5/2.",
+               "For every t, f(t) + 5/2 = (t² − 1)²/2 + 2(t − 1)² ≥ 0."],
+        meaning="Compare the value at the candidate with the lower bound. The two coincide at t = 1.",
+        cue="Use the two-site energy in the textbook to extend the certificate to four variables. Research direction developed in 2009–2018. Preprint completed and publicly circulated in 2026: https://arxiv.org/abs/2612.26112v1",
+    ),
 ]
 
 VIETNAMESE = [
@@ -97,5 +111,18 @@ VIETNAMESE = [
                "Tốc độ cao: bỏ sót 22/160 (13,75%). Cận trên 20,07% vượt mức 15%."],
         meaning="Cả hai cận phải đạt yêu cầu. Hai cận trên nhị thức chính xác một phía cho xác suất bao phủ đồng thời ít nhất 95%.",
         cue="Mỗi kỳ kiểm chứng mới, độc lập gồm một lượt dệt có lỗi và hai lượt đi kèm theo phân bố thông thường. Chia xác suất sai số đuôi 0,025 cho mỗi chế độ. Hai cận trước khi làm tròn là 0,318575 và 0,200746. Dữ liệu chưa chứng minh nguy cơ thật ở tốc độ cao vượt ngưỡng. Nếu thay đổi quy tắc, phải dùng dữ liệu mới để kiểm chứng. Mã tính lại nằm ở labs/en/13_hclm_decision_lab.py.",
+    ),
+    dict(
+        part=("Tối ưu toàn cục", "91452E", "18-quartic-networks.md"),
+        title="Bước Newton đầy đủ có làm năng lượng giảm?",
+        intro="Cố định chuyển vị chung bằng không trong mô hình hai dải vật liệu. Năng lượng của một nút là f(t) = t⁴/2 + t² − 4t. Bắt đầu tại t = 0.",
+        rows=[["Giá trị t", "Đạo hàm bậc nhất", "Đạo hàm bậc hai"], ["0", "−4", "2"]],
+        question="Tính bước Newton đầy đủ và một nửa bước. Phương án nào có năng lượng thấp hơn? Hãy chứng minh giá trị đó là cực tiểu trên lát cắt này.",
+        answer="Nửa bước đưa ta đến đúng cực tiểu",
+        lines=["Bước đầy đủ: t = 2 và f(2) = 4, cao hơn năng lượng ban đầu f(0) = 0.",
+               "Nửa bước: t = 1 và f(1) = −5/2.",
+               "Với mọi t, f(t) + 5/2 = (t² − 1)²/2 + 2(t − 1)² ≥ 0."],
+        meaning="So sánh giá trị của phương án với cận dưới. Hai giá trị trùng nhau tại t = 1.",
+        cue="Dùng năng lượng hai nút trong giáo trình để mở rộng chứng chỉ sang bốn biến. Hướng nghiên cứu phát triển trong giai đoạn 2009–2018. Bản thảo được hoàn thiện và công bố năm 2026: https://arxiv.org/abs/2612.26112v1",
     ),
 ]

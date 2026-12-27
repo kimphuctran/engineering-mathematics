@@ -2,7 +2,7 @@
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · Nederlands
 
-**Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide deze editie in **2026**.
+**Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide het leerboek tussen **2014 en 2018**, voordat hij bij ENSAIT in dienst trad. In **2026** verfijnde hij de tekst, actualiseerde hij enkele onderwerpen in het licht van de huidige praktijk en publiceerde hij de Engelse en Vietnamese edities.
 
 Deze cursus maakte deel uit van het onderwijs dat Kim Phuc Tran van 2009 tot en met augustus 2018 ontwikkelde. Hij gaf eerst toegepaste wiskunde aan ingenieursstudenten in Vietnam en later Python en machine learning aan de Université Bretagne Sud. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
@@ -22,9 +22,9 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | 37–39 | [Toegepaste kansrekening en statistiek](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lees de Engelse pdf (116 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lees de Engelse pdf (121 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lees de Vietnamese pdf (108 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lees de Vietnamese pdf (113 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 
@@ -33,3 +33,5 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 Drie hoofdstukken uit 2026 verbinden het onderzoek van Kim Phuc Tran naar meetfouten en regelkaarten met waarneembare veranderingen, begrensde modelupdates en inspectiebeslissingen op basis van eindige steekproeven.
 
 [Meting en terugkoppeling](notes/en/11-monitoring-and-feedback.md) · [Wiskundige grondslagen van HCLM](notes/en/12-hclm-mathematical-foundations.md) · [Weefinspectie](notes/en/13-hclm-decision-lab.md)
+
+Een [uitgewerkte studie van gekoppelde vierdegraadsnetwerken](https://kimphuctran.github.io/engineering-mathematics/notes/en/#quartic-networks) verbindt Newton-iteraties met certificaten van globale optimaliteit.

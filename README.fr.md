@@ -2,7 +2,7 @@
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · Français · [Nederlands](README.nl.md)
 
-**Kim Phuc Tran** a rédigé la première version du cours en **2009**, l’a enseigné de **2009 à 2012**, puis a révisé et finalisé cette édition en **2026**.
+**Kim Phuc Tran** a rédigé la première version du cours en **2009**, l’a enseigné de **2009 à 2012**, puis a remanié et achevé le manuscrit entre **2014 et 2018**, avant de rejoindre l’ENSAIT. En **2026**, il en a affiné la rédaction, actualisé certains enseignements au regard des pratiques contemporaines et publié les éditions anglaise et vietnamienne.
 
 Ce cours fait partie des enseignements que Kim Phuc Tran a élaborés entre 2009 et août 2018, avant de rejoindre l’ENSAIT en septembre 2018. Il a d’abord enseigné les mathématiques appliquées à des élèves ingénieurs au Vietnam, puis Python et l’apprentissage automatique à l’Université Bretagne Sud. [Bilan des enseignements, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
@@ -22,9 +22,9 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | 37–39 | [Probabilités et statistique appliquées](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lire le PDF en anglais (116 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lire le PDF en anglais (121 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lire le PDF en vietnamien (108 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lire le PDF en vietnamien (113 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 
@@ -33,3 +33,5 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 Les trois chapitres ajoutés en 2026 relient les travaux de Kim Phuc Tran sur les erreurs de mesure et les cartes de contrôle aux représentations observables, aux mises à jour sous contraintes et à la décision d’inspection en présence de données limitées.
 
 [Mesure et rétroaction](notes/en/11-monitoring-and-feedback.md) · [Fondements mathématiques de HCLM](notes/en/12-hclm-mathematical-foundations.md) · [Étude de cas en tissage](notes/en/13-hclm-decision-lab.md)
+
+Une [étude de réseaux quartiques](https://kimphuctran.github.io/engineering-mathematics/notes/en/#quartic-networks) relie les itérations de Newton aux certificats d’optimalité globale.

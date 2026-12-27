@@ -10,9 +10,12 @@ This course follows that chain from measurement to inference, computation and de
 |---|---|
 | 2009 | Kim Phuc Tran first prepared the *Engineering Mathematics* lectures. |
 | 2009–2012 | Kim Phuc Tran taught the course. |
-| 2026 | Kim Phuc Tran revised and completed the teaching materials. Both editions now share 39 numbered lessons and the same sequence of worked cases. The new treatments of optimisation, learning systems and statistical experiments belong to the 2026 revision. |
+| 2014–2018 | Kim Phuc Tran edited the manuscript and brought the textbook to completion before joining ENSAIT. |
+| 2026 | Kim Phuc Tran polished the text, updated selected topics to reflect current practice and published the English and Vietnamese editions. |
 
 ### How to study the book
+
+The English and Vietnamese texts share 39 numbered lessons and the same worked cases. The examples on checking a neural-network update and designing a batch experiment, together with the connections to HCLM, illustrate the topics refreshed for the 2026 public edition.
 
 The prerequisites are school algebra, elementary differentiation and familiarity with functions. Matrix, graph and Fourier notation are introduced where used. Before running a program, write the quantity to be computed, its units, the underlying assumptions and a range of plausible answers. For a probability, identify which event was observed. For an algorithm, state what remains true after an iteration. For an optimum, find a certificate or a bound. For a sampled signal, write down the sampling rate and record length before interpreting a spectral peak.
 
@@ -34,7 +37,7 @@ For a quick experiment, vary the learning rate in the [interactive gradient desc
 
 Two of my research problems began with a measurement whose meaning was easy to overstate. In work on process monitoring, a larger coefficient of variation could indicate a more variable production process or a less repeatable measuring instrument. In Human-Centered Learning Mechanics (HCLM), a smaller covariance determinant can occur while every predicted score stays the same. In the first problem we can take two readings of the same specimen to separate two sources of variance. In the second we can hold the readout fixed and calculate which directions it cannot see. These are different models, but the habit of asking for a discriminating observation is the same. [Measurement-error study](https://doi.org/10.1007/s00170-019-03987-6) · [HCLM preprint, version 4](https://arxiv.org/abs/2605.22940v4)
 
-The final three chapters were written for the 2026 edition. They revisit ideas from the original course in the order an engineer might need them. Each tradition below answers a different question.
+The three chapters on monitoring and HCLM were written for the 2026 edition. They revisit ideas from the original course in the order an engineer might need them. Each tradition below answers a different question.
 
 | Mathematical tradition | A question to solve |
 |---|---|
@@ -46,6 +49,8 @@ The final three chapters were written for the 2026 edition. They revisit ideas f
 | Statistical decision theory and discrete optimisation | How does a posterior probability become the value of an inspection when several jobs compete for the same twelve minutes? |
 
 On a first reading, work the [yarn measurement example](11-monitoring-and-feedback.md), then the [two-coordinate representation](12-hclm-mathematical-foundations.md), then the [weaving inspection problem](13-hclm-decision-lab.md). For each, change one assumption that the proof uses. Correlate the repeated measurements, rotate the readout, or reduce the evidence available in one operating regime. Identify the first conclusion that no longer follows.
+
+The [quartic network study](18-quartic-networks.md) revisits my work on nonconvex optimisation. I developed this research direction in 2009–2018 and completed the manuscript for its public arXiv release in December 2026. A two-site calculation shows how to certify a global minimum and why a full Newton step may increase the energy.
 
 ### Further reading
 

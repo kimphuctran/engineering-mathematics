@@ -319,7 +319,7 @@ def build():
          .84, 3.29, 11.6, 1.08, 26, WHITE)
     bar(cover, .84, 4.77, 1.04, .06, "D4AE71")
     text(cover, "Author", "Kim Phuc Tran", .84, 5.09, 11.7, .66, 26, WHITE, True)
-    text(cover, "Edition", "Revised and finalised in 2026", .84, 5.96, 11.7, .55, 17, "C8D9D5")
+    text(cover, "Edition", "2026 public edition", .84, 5.96, 11.7, .55, 17, "C8D9D5")
     notes(cover, "Ask when an engineer needs inference from data, when a proof is required and when the task calls for an optimal plan.", "Course history supplied by Kim Phuc Tran.")
 
     contents = base(prs, PAPER)
@@ -336,7 +336,7 @@ def build():
              .80, y+.055, 2.25, .38, 14, shade, True)
         text(contents, "Subject", name, 3.14, y, 9.2, .50, 21, INK)
         bar(contents, .81, y+.50, 11.64, .014, "BEC9C6")
-    text(contents, "History", "2009   First prepared       2009–2012   Taught       2026   Revised and finalised",
+    text(contents, "History", "2009  First prepared  ·  2009–2012  Taught  ·  2014–2018  Edited and completed\n2026  Polished, selectively updated and published",
          .81, 6.05, 11.77, .8, 17, MUTED)
     notes(contents, "The 2026 edition adds computer science, learning and signal processing to the original course. Cases on graph methods, learning objectives and inspection allocation follow the core lessons.", "Course structure and teaching history supplied by the author.")
     for number, lesson in enumerate(LESSONS, 1):

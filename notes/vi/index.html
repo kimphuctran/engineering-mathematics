@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="UTF-8"><title>Engineering Mathematics — Toán kỹ thuật</title><link rel="stylesheet" href="../../typesetting/reader.css"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
-<header><h1>Toán kỹ thuật</h1><p>Kim Phuc Tran · Ấn bản 2026</p><p><a href="../../pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07">Đọc bản PDF</a> · <a href="../en/" hreflang="en">English</a> · <a href="https://github.com/kimphuctran/engineering-mathematics">GitHub</a></p></header>
-<nav id="contents" aria-label="Mục lục"><div class="toc-title">Mục lục</div><a class="toc-row toc-major" href="#unit-0"><span>Lời nói đầu</span></a><a class="toc-row toc-major" href="#unit-1"><span>Phần I. Xác suất và thống kê kỹ thuật</span></a><a class="toc-row toc-minor" href="#lesson-1"><span>Bài 1. Xác suất có điều kiện và chẩn đoán bằng công thức Bayes</span></a><a class="toc-row toc-minor" href="#lesson-2"><span>Bài 2. Biến ngẫu nhiên và lựa chọn phân phối</span></a><a class="toc-row toc-minor" href="#lesson-3"><span>Bài 3. Sự phụ thuộc, trung bình mẫu và định lý giới hạn trung tâm</span></a><a class="toc-row toc-minor" href="#lesson-4"><span>Bài 4. Ước lượng và độ chính xác của phép đo</span></a><a class="toc-row toc-minor" href="#lesson-5"><span>Bài 5. Kiểm định tỷ lệ lỗi và hồi quy tuyến tính</span></a><a class="toc-row toc-major" href="#unit-2"><span>Phần II. Toán rời rạc</span></a><a class="toc-row toc-minor" href="#lesson-6"><span>Bài 6. Mệnh đề, tập hợp và đặc tả một quyết định</span></a><a class="toc-row toc-minor" href="#lesson-7"><span>Bài 7. Quan hệ thứ tự và lịch công việc</span></a><a class="toc-row toc-minor" href="#lesson-8"><span>Bài 8. Phép đếm và nguyên lý bao hàm – loại trừ</span></a><a class="toc-row toc-minor" href="#lesson-9"><span>Bài 9. Quy nạp và hệ thức truy hồi</span></a><a class="toc-row toc-minor" href="#lesson-10"><span>Bài 10. Đồ thị có trọng số và đường đi ngắn nhất</span></a><a class="toc-row toc-major" href="#unit-3"><span>Phần III. Tối ưu hóa trong kỹ thuật</span></a><a class="toc-row toc-minor" href="#lesson-11"><span>Bài 11. Từ mô tả xưởng đến quy hoạch tuyến tính</span></a><a class="toc-row toc-minor" href="#lesson-12"><span>Bài 12. Đối ngẫu, chứng nhận tối ưu và giá cận biên</span></a><a class="toc-row toc-minor" href="#lesson-13"><span>Bài 13. Tối ưu lồi trơn và phương pháp hạ gradient</span></a><a class="toc-row toc-minor" href="#lesson-14"><span>Bài 14. Tối ưu có ràng buộc và điều kiện Karush–Kuhn–Tucker</span></a><a class="toc-row toc-minor" href="#lesson-15"><span>Bài 15. Quyết định nguyên và quy hoạch động cho bài toán ba lô</span></a><a class="toc-row toc-major" href="#unit-4"><span>Cấu trúc rời rạc cho bài toán phân công, vận chuyển và học máy</span></a><a class="toc-row toc-major" href="#unit-5"><span>Toán học cho khoa học máy tính</span></a><a class="toc-row toc-minor" href="#lesson-16"><span>Bài 16. Đặc tả, bất biến và tính dừng</span></a><a class="toc-row toc-minor" href="#lesson-17"><span>Bài 17. Mô hình chi phí, chia để trị và tính toán trên luồng dữ liệu</span></a><a class="toc-row toc-minor" href="#lesson-18"><span>Bài 18. Sai số dấu phẩy động, điều kiện số và tính toán ổn định</span></a><a class="toc-row toc-major" href="#unit-6"><span>Cơ sở toán học của học máy</span></a><a class="toc-row toc-minor" href="#lesson-19"><span>Bài 19. Vectơ, phép chiếu và khả năng xác định hệ số hồi quy</span></a><a class="toc-row toc-minor" href="#lesson-20"><span>Bài 20. Hình học hiệp phương sai và thành phần chính</span></a><a class="toc-row toc-minor" href="#lesson-21"><span>Bài 21. Rủi ro thực nghiệm, đơn vị thẩm định và tổn thất quyết định</span></a><a class="toc-row toc-major" href="#unit-7"><span>Tối ưu hóa cho học máy</span></a><a class="toc-row toc-major" href="#unit-8"><span>Xử lý tín hiệu số cho máy quay</span></a><a class="toc-row toc-minor" href="#lesson-22"><span>Bài 22. Lấy mẫu, chồng phổ và lượng tử hóa</span></a><a class="toc-row toc-minor" href="#lesson-23"><span>Bài 23. Tích chập, bộ lọc và độ trễ</span></a><a class="toc-row toc-minor" href="#lesson-24"><span>Bài 24. Hệ số Fourier và thuật toán FFT</span></a><a class="toc-row toc-minor" href="#lesson-25"><span>Bài 25. Rò rỉ phổ, hàm cửa sổ và thiết kế đặc trưng</span></a><a class="toc-row toc-minor" href="#lesson-26"><span>Bài 26. Phân loại rung động theo lượt chạy khi tốc độ trục thay đổi</span></a><a class="toc-row toc-major" href="#unit-9"><span>Xử lý tín hiệu công nghiệp: định vị dấu căn chỉnh trên băng vải và giảm tốc độ dữ liệu cảm biến</span></a><a class="toc-row toc-major" href="#unit-10"><span>Quy hoạch tuyến tính và quy hoạch nguyên trong xưởng dệt</span></a><a class="toc-row toc-minor" href="#lesson-27"><span>Bài 27. Phương pháp đơn hình, từ nguồn lực đến chứng chỉ tối ưu</span></a><a class="toc-row toc-minor" href="#lesson-28"><span>Bài 28. Phân tích độ nhạy, tính khả thi và phương pháp điểm trong</span></a><a class="toc-row toc-minor" href="#lesson-29"><span>Bài 29. Bài toán vận tải và chứng chỉ trên mạng</span></a><a class="toc-row toc-minor" href="#lesson-30"><span>Bài 30. Lô nguyên, bài toán thư giãn và phương pháp nhánh cận</span></a><a class="toc-row toc-major" href="#unit-11"><span>Chọn mô hình tối ưu khi dữ liệu có thể thay đổi</span></a><a class="toc-row toc-minor" href="#lesson-31"><span>Bài 31. Quy hoạch toàn phương, phép chiếu và mô hình phi tuyến cục bộ</span></a><a class="toc-row toc-minor" href="#lesson-32"><span>Bài 32. Tối ưu hóa vững và ngân sách bất định</span></a><a class="toc-row toc-minor" href="#lesson-33"><span>Bài 33. Quy hoạch hai giai đoạn, tổn thất kỳ vọng và rủi ro đuôi</span></a><a class="toc-row toc-major" href="#unit-12"><span>Có thể học được gì từ hai kênh cảm biến?</span></a><a class="toc-row toc-minor" href="#lesson-34"><span>Bài 34. Giá trị suy biến, hướng nhận dạng được và phép nghịch đảo có chính quy hóa</span></a><a class="toc-row toc-minor" href="#lesson-35"><span>Bài 35. Đạo hàm ma trận qua bộ phân loại hai lớp</span></a><a class="toc-row toc-minor" href="#lesson-36"><span>Bài 36. Hiệu chuẩn xác suất, quyết định có điều kiện và đánh giá theo lô</span></a><a class="toc-row toc-major" href="#unit-13"><span>Xác suất và thống kê ứng dụng trên dây chuyền cuộn</span></a><a class="toc-row toc-minor" href="#lesson-37"><span>Bài 37. Xác định phép đo và đơn vị lấy mẫu</span></a><a class="toc-row toc-minor" href="#lesson-38"><span>Bài 38. Kiểm tra lô hàng, đường đặc tính hoạt động và định lý Bayes</span></a><a class="toc-row toc-minor" href="#lesson-39"><span>Bài 39. Ước lượng hiệu ứng, kiểm định giả thuyết không trên từng đơn vị và lập kế hoạch lặp lại</span></a><a class="toc-row toc-major" href="#unit-14"><span>Bài tập tổng hợp. Dành sáu phút kiểm tra cho lô nào?</span></a><a class="toc-row toc-major" href="#unit-15"><span>Khi biểu đồ kiểm soát phát tín hiệu, điều gì đã thay đổi?</span></a><a class="toc-row toc-major" href="#unit-16"><span>Cơ sở toán học của Human-Centered Learning Mechanics</span></a><a class="toc-row toc-major" href="#unit-17"><span>Từ tín hiệu rung đến quyết định kiểm tra có thể kiểm chứng</span></a></nav><main><article data-file="notes/00-loi-noi-dau.md"><h1 id="unit-0">Lời nói đầu</h1>
+<header><h1>Toán kỹ thuật</h1><p>Kim Phuc Tran · Ấn bản 2026</p><p><a href="../../pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb">Đọc bản PDF</a> · <a href="../en/" hreflang="en">English</a> · <a href="https://github.com/kimphuctran/engineering-mathematics">GitHub</a></p></header>
+<nav id="contents" aria-label="Mục lục"><div class="toc-title">Mục lục</div><a class="toc-row toc-major" href="#unit-0"><span>Lời nói đầu</span></a><a class="toc-row toc-major" href="#unit-1"><span>Phần I. Xác suất và thống kê kỹ thuật</span></a><a class="toc-row toc-minor" href="#lesson-1"><span>Bài 1. Xác suất có điều kiện và chẩn đoán bằng công thức Bayes</span></a><a class="toc-row toc-minor" href="#lesson-2"><span>Bài 2. Biến ngẫu nhiên và lựa chọn phân phối</span></a><a class="toc-row toc-minor" href="#lesson-3"><span>Bài 3. Sự phụ thuộc, trung bình mẫu và định lý giới hạn trung tâm</span></a><a class="toc-row toc-minor" href="#lesson-4"><span>Bài 4. Ước lượng và độ chính xác của phép đo</span></a><a class="toc-row toc-minor" href="#lesson-5"><span>Bài 5. Kiểm định tỷ lệ lỗi và hồi quy tuyến tính</span></a><a class="toc-row toc-major" href="#unit-2"><span>Phần II. Toán rời rạc</span></a><a class="toc-row toc-minor" href="#lesson-6"><span>Bài 6. Mệnh đề, tập hợp và đặc tả một quyết định</span></a><a class="toc-row toc-minor" href="#lesson-7"><span>Bài 7. Quan hệ thứ tự và lịch công việc</span></a><a class="toc-row toc-minor" href="#lesson-8"><span>Bài 8. Phép đếm và nguyên lý bao hàm – loại trừ</span></a><a class="toc-row toc-minor" href="#lesson-9"><span>Bài 9. Quy nạp và hệ thức truy hồi</span></a><a class="toc-row toc-minor" href="#lesson-10"><span>Bài 10. Đồ thị có trọng số và đường đi ngắn nhất</span></a><a class="toc-row toc-major" href="#unit-3"><span>Phần III. Tối ưu hóa trong kỹ thuật</span></a><a class="toc-row toc-minor" href="#lesson-11"><span>Bài 11. Từ mô tả xưởng đến quy hoạch tuyến tính</span></a><a class="toc-row toc-minor" href="#lesson-12"><span>Bài 12. Đối ngẫu, chứng nhận tối ưu và giá cận biên</span></a><a class="toc-row toc-minor" href="#lesson-13"><span>Bài 13. Tối ưu lồi trơn và phương pháp hạ gradient</span></a><a class="toc-row toc-minor" href="#lesson-14"><span>Bài 14. Tối ưu có ràng buộc và điều kiện Karush–Kuhn–Tucker</span></a><a class="toc-row toc-minor" href="#lesson-15"><span>Bài 15. Quyết định nguyên và quy hoạch động cho bài toán ba lô</span></a><a class="toc-row toc-major" href="#unit-4"><span>Cấu trúc rời rạc cho bài toán phân công, vận chuyển và học máy</span></a><a class="toc-row toc-major" href="#unit-5"><span>Toán học cho khoa học máy tính</span></a><a class="toc-row toc-minor" href="#lesson-16"><span>Bài 16. Đặc tả, bất biến và tính dừng</span></a><a class="toc-row toc-minor" href="#lesson-17"><span>Bài 17. Mô hình chi phí, chia để trị và tính toán trên luồng dữ liệu</span></a><a class="toc-row toc-minor" href="#lesson-18"><span>Bài 18. Sai số dấu phẩy động, điều kiện số và tính toán ổn định</span></a><a class="toc-row toc-major" href="#unit-6"><span>Cơ sở toán học của học máy</span></a><a class="toc-row toc-minor" href="#lesson-19"><span>Bài 19. Vectơ, phép chiếu và khả năng xác định hệ số hồi quy</span></a><a class="toc-row toc-minor" href="#lesson-20"><span>Bài 20. Hình học hiệp phương sai và thành phần chính</span></a><a class="toc-row toc-minor" href="#lesson-21"><span>Bài 21. Rủi ro thực nghiệm, đơn vị thẩm định và tổn thất quyết định</span></a><a class="toc-row toc-major" href="#unit-7"><span>Tối ưu hóa cho học máy</span></a><a class="toc-row toc-major" href="#unit-8"><span>Xử lý tín hiệu số cho máy quay</span></a><a class="toc-row toc-minor" href="#lesson-22"><span>Bài 22. Lấy mẫu, chồng phổ và lượng tử hóa</span></a><a class="toc-row toc-minor" href="#lesson-23"><span>Bài 23. Tích chập, bộ lọc và độ trễ</span></a><a class="toc-row toc-minor" href="#lesson-24"><span>Bài 24. Hệ số Fourier và thuật toán FFT</span></a><a class="toc-row toc-minor" href="#lesson-25"><span>Bài 25. Rò rỉ phổ, hàm cửa sổ và thiết kế đặc trưng</span></a><a class="toc-row toc-minor" href="#lesson-26"><span>Bài 26. Phân loại rung động theo lượt chạy khi tốc độ trục thay đổi</span></a><a class="toc-row toc-major" href="#unit-9"><span>Xử lý tín hiệu công nghiệp: định vị dấu căn chỉnh trên băng vải và giảm tốc độ dữ liệu cảm biến</span></a><a class="toc-row toc-major" href="#unit-10"><span>Quy hoạch tuyến tính và quy hoạch nguyên trong xưởng dệt</span></a><a class="toc-row toc-minor" href="#lesson-27"><span>Bài 27. Phương pháp đơn hình, từ nguồn lực đến chứng chỉ tối ưu</span></a><a class="toc-row toc-minor" href="#lesson-28"><span>Bài 28. Phân tích độ nhạy, tính khả thi và phương pháp điểm trong</span></a><a class="toc-row toc-minor" href="#lesson-29"><span>Bài 29. Bài toán vận tải và chứng chỉ trên mạng</span></a><a class="toc-row toc-minor" href="#lesson-30"><span>Bài 30. Lô nguyên, bài toán thư giãn và phương pháp nhánh cận</span></a><a class="toc-row toc-major" href="#unit-11"><span>Chọn mô hình tối ưu khi dữ liệu có thể thay đổi</span></a><a class="toc-row toc-minor" href="#lesson-31"><span>Bài 31. Quy hoạch toàn phương, phép chiếu và mô hình phi tuyến cục bộ</span></a><a class="toc-row toc-minor" href="#lesson-32"><span>Bài 32. Tối ưu hóa vững và ngân sách bất định</span></a><a class="toc-row toc-minor" href="#lesson-33"><span>Bài 33. Quy hoạch hai giai đoạn, tổn thất kỳ vọng và rủi ro đuôi</span></a><a class="toc-row toc-major" href="#unit-12"><span>Có thể học được gì từ hai kênh cảm biến?</span></a><a class="toc-row toc-minor" href="#lesson-34"><span>Bài 34. Giá trị suy biến, hướng nhận dạng được và phép nghịch đảo có chính quy hóa</span></a><a class="toc-row toc-minor" href="#lesson-35"><span>Bài 35. Đạo hàm ma trận qua bộ phân loại hai lớp</span></a><a class="toc-row toc-minor" href="#lesson-36"><span>Bài 36. Hiệu chuẩn xác suất, quyết định có điều kiện và đánh giá theo lô</span></a><a class="toc-row toc-major" href="#unit-13"><span>Xác suất và thống kê ứng dụng trên dây chuyền cuộn</span></a><a class="toc-row toc-minor" href="#lesson-37"><span>Bài 37. Xác định phép đo và đơn vị lấy mẫu</span></a><a class="toc-row toc-minor" href="#lesson-38"><span>Bài 38. Kiểm tra lô hàng, đường đặc tính hoạt động và định lý Bayes</span></a><a class="toc-row toc-minor" href="#lesson-39"><span>Bài 39. Ước lượng hiệu ứng, kiểm định giả thuyết không trên từng đơn vị và lập kế hoạch lặp lại</span></a><a class="toc-row toc-major" href="#unit-14"><span>Bài tập tổng hợp. Dành sáu phút kiểm tra cho lô nào?</span></a><a class="toc-row toc-major" href="#unit-15"><span>Khi biểu đồ kiểm soát phát tín hiệu, điều gì đã thay đổi?</span></a><a class="toc-row toc-major" href="#unit-16"><span>Cơ sở toán học của Human-Centered Learning Mechanics</span></a><a class="toc-row toc-major" href="#unit-17"><span>Từ tín hiệu rung đến quyết định kiểm tra có thể kiểm chứng</span></a><a class="toc-row toc-major" href="#quartic-networks"><span>Chuyên đề nghiên cứu. Làm sao chứng minh một mạng bậc bốn ghép cặp đã đạt cực tiểu toàn cục?</span></a><a class="toc-row toc-major" href="#optimisation-history"><span>Quá trình nghiên cứu tối ưu hóa từ năm 2009</span></a></nav><main><article data-file="notes/00-loi-noi-dau.md"><h1 id="unit-0">Lời nói đầu</h1>
 <p>Một máy kiểm tra vừa báo lỗi. Xác suất sản phẩm thực sự hỏng là bao
 nhiêu? Nếu tổ kiểm định chỉ còn sáu phút trong ca, nên kiểm tra lại
 những lô nào? Câu hỏi đầu đòi hỏi thông tin về tần suất lỗi và đặc tính
@@ -33,9 +33,15 @@ lần đầu.</td>
 <td>Kim Phuc Tran giảng dạy học phần.</td>
 </tr>
 <tr class="odd">
+<td>2014–2018</td>
+<td>Kim Phuc Tran biên tập và hoàn thiện giáo trình trước khi gia nhập
+ENSAIT.</td>
+</tr>
+<tr class="even">
 <td>2026</td>
-<td>Kim Phuc Tran biên tập và hoàn thiện bài giảng. Ấn bản này gồm bản
-đọc, slide, bài tập có lời giải và mã Python thực hành.</td>
+<td>Kim Phuc Tran trau chuốt bản thảo, cập nhật một số nội dung theo
+thực tiễn đương thời và công bố giáo trình bằng tiếng Anh và tiếng
+Việt.</td>
 </tr>
 </tbody>
 </table></div>
@@ -48,10 +54,11 @@ trước–sau trước khi tính thời điểm hoàn thành. Với một phư�
 hãy tìm một lập luận giải thích vì sao không còn phương án khả thi nào
 tốt hơn.</p>
 <p>Hai bản tiếng Việt và tiếng Anh có 39 bài đánh số cùng các chuyên đề
-và bài tập tổng hợp tương ứng. Mười lăm bài đầu đặt nền tảng. Phần mở
-rộng về tối ưu hóa, hệ học và thiết kế thực nghiệm thuộc lần biên tập
-năm 2026. Các thí nghiệm dùng dữ liệu minh họa và có thể chạy bằng thư
-viện chuẩn của Python.</p>
+và bài tập tổng hợp tương ứng. Mười lăm bài đầu đặt nền tảng. Những ví
+dụ về kiểm chứng một bước cập nhật mạng học, thiết kế thí nghiệm theo lô
+và các liên hệ với HCLM minh họa phần kiến thức được cập nhật cho ấn bản
+công bố năm 2026. Các thí nghiệm dùng dữ liệu minh họa và có thể chạy
+bằng thư viện chuẩn của Python.</p>
 <div class="table-scroll"><table>
 <colgroup>
 <col style="width: 33%">
@@ -131,8 +138,9 @@ câu hỏi nên thực hiện phép quan sát nào để phân biệt các cách
 thích. <a href="https://doi.org/10.1007/s00170-019-03987-6">Nghiên cứu
 về sai số đo</a> · <a href="https://arxiv.org/abs/2605.22940v4">Bản thảo
 HCLM, phiên bản 4</a></p>
-<p>Ba chương cuối được viết cho ấn bản năm 2026. Mỗi truyền thống toán
-học dưới đây giải quyết một khâu cụ thể của bài toán kỹ thuật.</p>
+<p>Ba chương về giám sát và HCLM được viết cho ấn bản năm 2026. Mỗi
+truyền thống toán học dưới đây giải quyết một khâu cụ thể của bài toán
+kỹ thuật.</p>
 <div class="table-scroll"><table>
 <colgroup>
 <col style="width: 50%">
@@ -186,6 +194,12 @@ Với mỗi ví dụ, thay một giả thiết ngay trong chứng minh: cho sai 
 phép đo có tương quan, đổi hướng ánh xạ đầu ra, hoặc giảm cỡ mẫu ở một
 chế độ vận hành. Hãy xác định chính xác kết luận đầu tiên không còn suy
 ra được.</p>
+<p>Trong <a href="#quartic-networks">chuyên đề mạng bậc bốn ghép
+cặp</a>, tôi trở lại hướng tối ưu không lồi mà tôi phát triển trong giai
+đoạn 2009–2018. Tôi hoàn thiện bản thảo và công bố trên arXiv vào tháng
+12 năm 2026. Qua ví dụ hai nút, người học có thể tự chứng minh cực tiểu
+toàn cục và thấy vì sao một bước Newton đầy đủ có thể làm năng lượng
+tăng.</p>
 <h3 id="part-0-tài-liệu-đọc-thêm">Tài liệu đọc thêm</h3>
 <ul>
 <li><strong>Xác suất và thống kê.</strong> <em>Introductory Statistics
@@ -10171,4 +10185,360 @@ phương án khả thi, tính lại hai xác suất bỏ sót chính xác từ t
 cảnh báo, rồi thực hiện hai phép kiểm chứng và phân tích khi tăng thời
 gian lên mười ba phút. <a href="https://github.com/kimphuctran/engineering-mathematics/blob/master/labs/en/13_hclm_decision_lab.py">Mã Python của bài thực
 hành</a>.</p>
+<p class="back"><a href="#contents">Về mục lục</a></p></article>
+<article data-file="notes/vi/18-quartic-networks.md"><h1 id="quartic-networks">Chuyên
+đề nghiên cứu. Làm sao chứng minh một mạng bậc bốn ghép cặp đã đạt cực
+tiểu toàn cục?</h1>
+<p><strong>Ghi chú của tác giả.</strong> Tôi phát triển hướng nghiên cứu
+này trong giai đoạn 2009–2018. Tôi hoàn thiện bản thảo nghiên cứu trong
+năm 2026. Phiên bản đầu tiên được gửi lên arXiv ngày 16 tháng 12 năm
+2026. Câu hỏi của công trình nối hai nội dung trong giáo trình. Phương
+pháp Newton cho ta một trạng thái cân bằng ứng viên. Một cận dưới toàn
+cục cho biết còn có thể tìm được trạng thái tốt hơn bao nhiêu. Ví dụ hai
+nút dưới đây được xây dựng riêng cho ấn bản này. <a href="https://arxiv.org/abs/2612.26112v1">Kim Phuc Tran,
+arXiv:2612.26112v1</a></p>
+<h3 id="part-18-hai-chuyển-vị-tại-một-nút">Hai chuyển vị tại một nút</h3>
+<p>Xét hai dải vật liệu lắp đối nhau với chuyển vị có dấu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>x</mi><mi>i</mi><mo>+</mo></msubsup><annotation encoding="application/x-tex">x_i^+</annotation></semantics></math>
+và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>x</mi><mi>i</mi><mo>−</mo></msubsup><annotation encoding="application/x-tex">x_i^-</annotation></semantics></math>.
+Đặt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mo>+</mo></msubsup><mo>+</mo><msubsup><mi>x</mi><mi>i</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">h_i=(x_i^++x_i^-)/2</annotation></semantics></math>
+là chuyển vị chung và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mo>+</mo></msubsup><mo>−</mo><msubsup><mi>x</mi><mi>i</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t_i=(x_i^+-x_i^-)/2</annotation></semantics></math>
+là nửa chênh lệch chuyển vị. Nếu cả hai số đo cùng tăng một lượng, chỉ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>i</mi></msub><annotation encoding="application/x-tex">h_i</annotation></semantics></math>
+thay đổi. Lực đối hướng tác động lên
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>i</mi></msub><annotation encoding="application/x-tex">t_i</annotation></semantics></math>,
+còn liên kết với nút lân cận truyền chuyển vị
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>i</mi></msub><annotation encoding="application/x-tex">h_i</annotation></semantics></math>.
+Từ cách phân chia này nảy sinh câu hỏi cần giữ những biến nào trong một
+chứng chỉ thưa.</p>
+<p>Chọn hai nút giống nhau với hệ số
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=d=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b=2</annotation></semantics></math>
+trong phương trình (1) của bản thảo. Chọn ma trận tương tác có cả bốn
+phần tử bằng một phần hai. Trong hệ tọa độ đã chuẩn hóa, năng lượng của
+một nút và năng lượng toàn mạng lần lượt là</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>h</mi><mn>4</mn></msup><mo>+</mo><mn>3</mn><msup><mi>h</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>t</mi><mn>4</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+P(h,t)=\tfrac12 h^4+3h^2t^2+\tfrac12 t^4+h^2+t^2-4t,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E=P(h_1,t_1)+P(h_2,t_2)-\tfrac12(h_1+h_2)^2.
+</annotation></semantics></math></p>
+<h3 id="part-18-một-trạng-thái-cân-bằng-có-thể-chứng-minh-được">Một trạng thái
+cân bằng có thể chứng minh được</h3>
+<p>Khi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo>=</mo><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_1=h_2=0</annotation></semantics></math>,
+cả hai nút đều có chuyển vị chung bằng không. Trên lát cắt đó, năng
+lượng tại mỗi nút là
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>4</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">f(t)=t^4/2+t^2-4t</annotation></semantics></math>.
+Đạo hàm bằng
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>3</mn></msup><mo>+</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(t^3+t-2)</annotation></semantics></math>
+nên
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>
+là điểm dừng. Cho cả hai nút ở trạng thái này, ta được
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">E=-5</annotation></semantics></math>.
+Giá trị tại một điểm khả thi là <strong>cận trên</strong> của cực tiểu.
+Để chứng minh bài toán bốn biến thực sự đạt giá trị ấy, trước hết phân
+tích</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac displaystyle="false"><mn>5</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f(t)+\tfrac52=\tfrac12(t^2-1)^2+2(t-1)^2.
+</annotation></semantics></math></p>
+<p>Gom các hạng theo hai chuyển vị chung, ta được một đồng nhất thức
+đúng trên toàn không gian:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>+</mo><mn>5</mn><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>i</mi></msub><mo>,</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E+5=\tfrac12(h_1-h_2)^2+\sum_{i=1}^{2} S(h_i,t_i),
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S(h,t)=\tfrac12(h^2)^2+3(ht)^2+\tfrac12(t^2-1)^2+2(t-1)^2.
+</annotation></semantics></math></p>
+<p>Mọi hệ số ở vế phải đều dương. Do đó
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≥</mo><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">E\geq-5</annotation></semantics></math>
+với mọi chuyển vị thực. Muốn có dấu bằng, các bình phương của
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">h_i^2</annotation></semantics></math>
+buộc
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_i=0</annotation></semantics></math>
+và bình phương cuối buộc
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t_i=1</annotation></semantics></math>.
+Như vậy ta có cả cận dưới toàn cục lẫn một điểm khả thi duy nhất đạt
+cận. Chứng chỉ của mỗi nút dùng hai biến. Hạng trên cạnh chỉ dùng hai
+chuyển vị chung. Nếu phương án tốt nhất ta tìm được mới có năng lượng
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+khoảng
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>5</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-5,-1]</annotation></semantics></math>
+sẽ cho biết còn có thể cải thiện tối đa bao nhiêu.</p>
+<h3 id="part-18-khi-cận-dưới-thưa-còn-cách-giá-trị-tối-ưu">Khi cận dưới thưa còn
+cách giá trị tối ưu</h3>
+<p>Trên mạng lớn hơn, các nút có thể có năng lượng khác nhau. Trong lớp
+mạng liên thông mà bản thảo xét, có thể đổi dấu nhất quán các chuyển vị
+chung để đưa tương tác về dạng hút. Sau khi khử nửa chênh lệch chuyển vị
+tại từng nút, ta được một hàm theo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>h</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">p_i=h_i^2</annotation></semantics></math>.
+Thay hàm này bằng bao lồi dưới cho một cận có thể tính được. Nếu nghiệm
+thư giãn rơi vào đoạn mà bao lồi thấp hơn hẳn năng lượng tại nút, cận
+dưới có thể còn cách cực tiểu thực.</p>
+<p>Mục 3 của bản thảo đặt câu hỏi nên dùng ba biến nào trên một cạnh.
+Gọi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\theta_i</annotation></semantics></math>
+là độ dốc của bao lồi dưới tại điểm không và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>
+là ma trận tương tác sau khi đổi dấu. Nếu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\theta)-J</annotation></semantics></math>
+nửa xác định dương, cận cơ sở đã đạt giá trị tối ưu. Trong trường hợp
+còn lại, ma trận có ít nhất một trị riêng âm và Định lý 2 cho một nghiệm
+thư giãn duy nhất, dương ở mọi thành phần. Xét trường hợp này và gọi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat p_i&gt;0</annotation></semantics></math>
+là bình phương biên độ của nghiệm thư giãn và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+là điểm đoạn thẳng của bao lồi tại nút gặp nhánh cong. Tính
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>q</mi><mi>i</mi></msub><mi>/</mi><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_i=\max(1,q_i/\hat p_i)-1</annotation></semantics></math>.
+Khối ứng với cạnh có hướng
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\to j</annotation></semantics></math>
+giữ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>i</mi></msub><mo>,</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h_i,h_j,t_j)</annotation></semantics></math>.
+Với các giả thiết của định lý, riêng khối này làm cận dưới tăng nghiêm
+ngặt khi và chỉ khi
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>v</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v_i&lt;v_j</annotation></semantics></math>.
+Chiều của cạnh trong chứng chỉ xác định đầu nào cung cấp nửa chênh lệch
+chuyển vị. Nó không quy định chiều của lực vật lý. Sau khi cận tăng, vẫn
+có thể còn một khoảng cách tới cực tiểu. <a href="https://arxiv.org/html/2612.26112v1#S3">Mục 3, Định lý 4</a></p>
+<h3 id="part-18-bước-newton-và-giá-trị-hàm-mục-tiêu">Bước Newton và giá trị hàm
+mục tiêu</h3>
+<p>Trở lại một nút với
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math>.
+Để tìm điểm dừng, áp dụng Newton cho
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>+</mo><mi>t</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r(t)=t^3+t-2</annotation></semantics></math>.
+Công thức cập nhật là
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mi>t</mi><mo>−</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t_{\mathrm{new}}=t-r(t)/(3t^2+1)</annotation></semantics></math>.
+Từ điểm
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+bước đầy đủ đưa
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+đến
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+Dù độ cong dương ở mọi điểm, năng lượng lại tăng từ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(0)=0</annotation></semantics></math>
+lên
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">f(2)=4</annotation></semantics></math>.
+Đi nửa bước thì đến
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>
+và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>5</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f(1)=-5/2</annotation></semantics></math>.
+Tính hướng Newton, chọn độ dài bước và chứng minh tối ưu toàn cục là ba
+phép tính riêng. Mục 5 của bản thảo so sánh một phép lặp Newton ghép cặp
+với một phép lặp dựa trên phân rã hiệu hai hàm lồi, dưới các giả thiết
+cụ thể về hệ số và điểm khởi tạo. Ví dụ một biến cho thấy tại sao phải
+nêu các giả thiết ấy khi so sánh thuật toán.</p>
+<h3 id="part-18-bài-tập-có-lời-giải">Bài tập có lời giải</h3>
+<ol type="1">
+<li>Chỉ làm dịch chuyển thành phần chung ở nút 1. Đặt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(h_1,h_2,t_1,t_2)=(1,0,1,1)</annotation></semantics></math>.
+Còn có thể giảm bao nhiêu năng lượng? <strong>Lời giải.</strong> Bình
+phương trên cạnh đóng góp
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+nút 1 đóng góp
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1/2+3</annotation></semantics></math>
+và các hạng ở nút 2 bằng không. Do đó
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>+</mo><mn>5</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">E+5=4</annotation></semantics></math>,
+tức
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">E=-1</annotation></semantics></math>.
+Đưa hệ về nghiệm tối ưu đã chứng minh giúp giảm đúng bốn đơn vị năng
+lượng.</li>
+<li>Giả sử bài toán thư giãn của một trường hợp khác thỏa giả thiết định
+lý cho
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>,</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(q_i,\hat p_i)=(1,2)</annotation></semantics></math>
+và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>j</mi></msub><mo>,</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(q_j,\hat p_j)=(3,2)</annotation></semantics></math>.
+Nên giữ biến chênh lệch của đầu nào? <strong>Lời giải.</strong> Hai chỉ
+số lần lượt bằng
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+và
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+Giữ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>j</mi></msub><annotation encoding="application/x-tex">t_j</annotation></semantics></math>
+cùng hai chuyển vị chung. Định lý bảo đảm khối
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\to j</annotation></semantics></math>
+làm cận tăng nghiêm ngặt. Chỉ hai tỉ số này chưa cho biết cận tăng bao
+nhiêu.</li>
+<li>Tại
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
+phương pháp hạ gradient đối với năng lượng của một nút cho
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>−</mo><mi>η</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mi>η</mi></mrow><annotation encoding="application/x-tex">t_{\mathrm{new}}=0-\eta f'(0)=4\eta</annotation></semantics></math>.
+Chọn tốc độ học nào để đến cực tiểu sau một bước? <strong>Lời
+giải.</strong> Chọn
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\eta=1/4</annotation></semantics></math>.
+Nếu lấy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\eta=1/2</annotation></semantics></math>,
+bước đi đến
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+và năng lượng tăng. Với hàm năng lượng khác, cần tính lại gradient rồi
+kiểm tra bước đã chọn.</li>
+</ol>
+<p><a href="https://github.com/kimphuctran/engineering-mathematics/blob/master/labs/en/18_quartic_networks.py">Bài thực hành
+Python</a> tính riêng năng lượng và chứng chỉ bằng số hữu tỉ chính xác.
+Đồng nhất thức ở trên chứng minh kết quả cho mọi đầu vào thực. Phép thử
+trên hữu hạn điểm giúp phát hiện lỗi dấu hoặc lỗi chép công thức khi lập
+trình.</p>
+<p class="back"><a href="#contents">Về mục lục</a></p></article>
+<article data-file="notes/vi/19-optimisation-research-record.md"><h1 id="optimisation-history">Quá trình nghiên
+cứu tối ưu hóa từ năm 2009</h1>
+<p><strong>Ghi chú của tác giả.</strong> Tôi bắt đầu hướng nghiên cứu
+này vào năm 2009, khi biên soạn bài giảng Toán kỹ thuật. Trong giai đoạn
+2014–2018, tôi biên tập và hoàn thiện giáo trình. Tôi xem những công bố
+sau này được trình bày ở đây là kết quả của quá trình theo đuổi các câu
+hỏi nghiên cứu từ năm 2009. Trong đó có công trình cá nhân và công trình
+hợp tác với các đồng tác giả được ghi trong từng tài liệu. Các mốc dưới
+đây là ngày công bố của từng công trình hoặc từng phiên bản. Khi trau
+chuốt và cập nhật chọn lọc giáo trình để công bố năm 2026, tôi bổ sung
+phần nhìn lại này.</p>
+<p>Xuyên suốt các ví dụ là câu hỏi: phép tính thực sự chứng minh được
+điều gì? Một biểu đồ kiểm soát có thể đạt yêu cầu về báo động giả dưới
+mô hình đã chọn. Một thuật toán tìm kiếm có thể cho lịch sản xuất tốt
+với một ngân sách tính toán nhất định. Một đồng nhất thức đa thức có thể
+chứng minh cận dưới trên toàn miền. Khi đọc kết quả tối ưu hóa, sinh
+viên cần đọc cả tiêu chuẩn đánh giá lẫn loại bằng chứng đi kèm.</p>
+<h3 id="part-19-từ-số-đo-tới-quyết-định-vận-hành">Từ số đo tới quyết định vận
+hành</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mốc công khai</th>
+<th>Đại lượng được tối ưu và cách nhận diện trong bài toán</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tháng 10/2017 · bài hội nghị IEEE ATC</td>
+<td>Trinh, Tran và Huong chọn tham số hàm nhân cho máy véc-tơ hỗ trợ một
+lớp dùng trên dữ liệu cảm biến. Khoảng cách giữa các quan sát cung cấp
+tiêu chí lựa chọn khi có ít mẫu lỗi đã gán nhãn. Sinh viên có thể so
+sánh tiêu chí hình học này với cách đánh giá trực tiếp trên các lỗi đã
+biết. <a href="https://doi.org/10.1109/ATC.2017.8167642">Hồ sơ
+IEEE</a></td>
+</tr>
+<tr class="even">
+<td>23/01/2018 · bài tạp chí công bố trực tuyến</td>
+<td>Tran, Castagliola, Celano và Khoo nghiên cứu biểu đồ giám sát dữ
+liệu thành phần. Xấp xỉ chuỗi Markov cho phép tính độ dài loạt, chọn hệ
+số làm trơn và giới hạn kiểm soát theo yêu cầu khi quá trình ổn định,
+rồi so sánh độ trễ phát hiện khi quá trình dịch chuyển. <a href="https://doi.org/10.1002/qre.2260">Quality and Reliability
+Engineering International</a></td>
+</tr>
+<tr class="odd">
+<td>02/12/2020 · gửi arXiv; tháng 01/2022 · số tạp chí</td>
+<td>He, Tran và cộng sự mô hình hóa việc chọn thông số công nghệ dệt
+thành quyết định trong trò chơi ngẫu nhiên. Các mạng Q sâu ước lượng giá
+trị hành động. Khi chọn tổ hợp hành động, phải xét đồng thời chất lượng,
+năng suất và chi phí. Ví dụ xử lý bằng ozone nối bài toán công nghệ với
+quyết định rời rạc và tuần tự trong giáo trình. <a href="https://arxiv.org/abs/2012.01101">Bản tiền ấn phẩm</a> · <a href="https://doi.org/10.1016/j.jmsy.2021.03.017">Journal of
+Manufacturing Systems</a></td>
+</tr>
+<tr class="even">
+<td>13/07/2022 · chương sách, theo dữ liệu nhà xuất bản</td>
+<td>Nguyen và Tran dùng tối ưu Bayes để chọn siêu tham số cho mô hình
+LSTM dự báo tuổi thọ sử dụng còn lại của thiết bị. Mỗi lần huấn luyện
+đều tốn thời gian. Thuật toán phải quyết định nên dành lần đánh giá tiếp
+theo cho bộ siêu tham số nào. <a href="https://doi.org/10.1201/9781003189886-5">Chương sách CRC
+Press</a></td>
+</tr>
+<tr class="odd">
+<td>02/06/2023 · chương sách công bố trực tuyến</td>
+<td>Zhang, He, Man, Li, Hong và Tran nghiên cứu lập lịch cho xưởng sản
+xuất linh hoạt hai công đoạn. Phương pháp kết hợp sắp hạng không bị trội
+(NSGA-II) và tìm kiếm lân cận biến đổi. Một lịch sản xuất là đối tượng
+rời rạc có thể sửa cục bộ rồi so sánh theo nhiều mục tiêu. <a href="https://link.springer.com/chapter/10.1007/978-3-031-30510-8_6">Chương
+sách Springer</a></td>
+</tr>
+<tr class="even">
+<td>29/09/2024 · chương sách công bố trực tuyến</td>
+<td>Vu, K. D. Tran, V. H. Tran và K. P. Tran dùng thuật toán di truyền
+để lựa chọn kế hoạch bảo trì khi các bộ phận của hệ thống phụ thuộc lẫn
+nhau. Ví dụ so sánh một hệ 16 bộ phận trước và sau khi thay đổi cấu
+hình. <a href="https://doi.org/10.1007/978-3-031-71495-5_3">Chương sách
+Springer</a></td>
+</tr>
+<tr class="odd">
+<td>Tháng 03/2025 · số tạp chí</td>
+<td>Nguyen, Heuchenne, K. D. Tran, Tartare và K. P. Tran nghiên cứu biên
+của miền vận hành bình thường đối với dữ liệu thành phần. Phương pháp mô
+tả dữ liệu bằng véc-tơ hỗ trợ học đường biên, còn phép làm trơn mũ đa
+biến tích lũy thông tin qua các quan sát. Từ đó có thể so sánh độ trễ
+phát hiện ở một điều kiện vận hành đã chọn. <a href="https://doi.org/10.1016/j.cie.2025.110865">Computers &amp;
+Industrial Engineering</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong bản tổng kết nghiên cứu để nhận văn bằng hướng dẫn nghiên cứu
+(HDR), bảo vệ tại Université de Lille ngày <strong>24/02/2022</strong>,
+tôi trình bày mối liên hệ giữa giám sát, phát hiện bất thường và tối ưu
+hóa hệ thống công nghiệp. Đây là một mốc có tài liệu lưu trữ để người
+đọc đối chiếu cách các câu hỏi nghiên cứu được đặt ra vào thời điểm ấy.
+<a href="https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf">Bản
+lưu của trường, trang nhan đề và các chương nghiên cứu</a></p>
+<h3 id="part-19-bốn-kết-quả-công-khai-trong-năm-2026">Bốn kết quả công khai
+trong năm 2026</h3>
+<p><strong>Thiết kế khoảng dự báo theo nhiều mục tiêu.</strong> Trong
+nghiên cứu của Di Sha và cộng sự có Kim Phuc Tran tham gia, hai hệ số
+riêng điều chỉnh độ mở về phía cận dưới và cận trên của khoảng dự báo.
+Một biến thể NSGA-II tìm các hệ số thích hợp. Mở rộng khoảng có thể làm
+tỷ lệ bao phủ tăng mà dự báo kém hữu ích vì quá rộng. Vì vậy phải đọc độ
+bao phủ và độ rộng cùng nhau. Bài được công bố trực tuyến ngày 10/01 và
+đăng trong số tháng 06/2026. <a href="https://doi.org/10.1016/j.egyr.2025.108989">Energy Reports, bài
+108989</a></p>
+<p><strong>Cập nhật có ràng buộc trong HCLM.</strong> Tôi gửi phiên bản
+đầu của bản tiền ấn phẩm HCLM ngày 21/05/2026. Phiên bản 4, gửi ngày
+22/12, đặt bài toán cập nhật tham số theo tiến bộ của nhiệm vụ, thay đổi
+biểu diễn có thể quan sát và các giới hạn rủi ro cần bảo vệ. Sau khi
+tính một gradient, câu hỏi thực hành là phần nào của hướng đó vẫn thực
+hiện được khi áp đặt các ràng buộc. Phần hình học được trình bày trong
+chương HCLM của giáo trình. <a href="#unit-16">Chương về HCLM</a> · <a href="https://arxiv.org/abs/2605.22940v4">Lịch sử các phiên bản
+arXiv</a></p>
+<p><strong>Tìm kiếm khi mỗi lần tính hàm chi phí đều tốn kém.</strong>
+Bài của Shojaee và cộng sự có Kim Phuc Tran tham gia, công bố trực tuyến
+ngày 03/07/2026 và đăng trong số tháng 10. Bài toán thiết kế gộp chi phí
+giám sát, bảo trì và sản xuất. Một mạng nơ-ron xấp xỉ chi phí của phương
+án ứng viên, sau đó tối ưu bầy đàn dùng các giá trị xấp xỉ để tìm kiếm.
+Khi so sánh hai cách thiết kế, cần tính cả chi phí xây dựng mô hình thay
+thế và chi phí đánh giá phương án cuối. <a href="https://doi.org/10.1016/j.cie.2026.112237">Computers &amp;
+Industrial Engineering, bài 112237</a></p>
+<p><strong>Chứng minh cực tiểu toàn cục cho mạng không lồi.</strong> Tôi
+gửi bản tiền ấn phẩm về mạng bậc bốn ghép cặp lên arXiv ngày 16/12/2026.
+Phương pháp Newton cho nghiệm ứng viên. Việc giữ những biến nào trong
+các khối đa thức quyết định cận dưới mà chứng chỉ thưa có thể xác lập.
+<a href="#quartic-networks">Bài toán hai nút</a> ngay trước phần
+này cho thấy cách ghép một phương án khả thi với một chứng chỉ đạt cùng
+giá trị. <a href="https://arxiv.org/abs/2612.26112v1">Phiên bản đầu trên
+arXiv</a></p>
+<h3 id="part-19-hai-ví-dụ-có-mã-nguồn-công-khai-trong-tháng-122026">Hai ví dụ có
+mã nguồn công khai trong tháng 12/2026</h3>
+<p>Hai bộ mã nguồn ngày 24/12 giúp sinh viên khảo sát thêm hai câu hỏi
+tối ưu trong chương trình nghiên cứu của tôi. Trong điều khiển dự báo có
+ràng buộc, đôi khi một bước lặp trung gian của bài toán toàn phương đã
+đủ để xác nhận lệnh chấp hành đầu tiên sau lượng tử hóa, trong khi cả
+dãy đầu vào vẫn đang hội tụ. Trong bài toán điều khiển phi tập trung của
+Witsenhausen, bộ mã phân biệt một cực tiểu địa phương nghiêm ngặt đã
+được kiểm chứng trên một phân hoạch cố định với kết luận cho mọi chính
+sách khả thi. Hai liên kết trỏ tới đúng phiên bản phần mềm có ngày lưu
+trữ. <a href="https://github.com/kimphuctran/directional-mpc/tree/75c9625bd4f018cd13e05288745e67160a080907">MPC
+với chứng chỉ theo hướng</a> · <a href="https://github.com/kimphuctran/witsenhausen-projected-proximal/tree/651f569571d60da526e5bb037289ee9e2d48ccd2">Tối
+ưu proximal có phép chiếu</a></p>
+<h3 id="part-19-đọc-kết-quả-dưới-góc-nhìn-kỹ-sư">Đọc kết quả dưới góc nhìn kỹ
+sư</h3>
+<p>Giả sử hai cách lập khoảng dự báo bao phủ lần lượt 90 và 94 trong
+cùng 100 quan sát kiểm tra, với độ rộng trung bình là 2 và 3. Nếu yêu
+cầu bao phủ thực nghiệm ít nhất 92% rồi mới cực tiểu hóa độ rộng, chỉ
+cách thứ hai đủ điều kiện. Nếu coi độ bao phủ và độ rộng là hai mục tiêu
+và bỏ ngưỡng trên, hai cách không trội nhau. Số liệu giữ nguyên, cách
+phát biểu bài toán làm đáp án thay đổi. Đây là số liệu minh họa. Độ bất
+định của tỷ lệ bao phủ trong tương lai là một câu hỏi thống kê tiếp
+theo.</p>
+<p><a href="https://kimphuctran.github.io/engineering-mathematics/data/optimisation-publications.csv">Bảng
+dữ liệu lịch sử dạng CSV</a> ghi tên đầy đủ của công trình, thứ tự tác
+giả, loại công bố, mốc thời gian kèm ý nghĩa và liên kết nguồn của các
+tài liệu trong chương này.</p>
 <p class="back"><a href="#contents">Về mục lục</a></p></article></main></body></html>

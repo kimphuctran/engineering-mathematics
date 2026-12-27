@@ -32,7 +32,7 @@ EDITIONS = {
         "topics": "Xác suất, thống kê, toán rời rạc và tối ưu hóa<br>Từ giám sát quá trình đến cơ sở toán học của HCLM",
         "plot_alt": "Miền khả thi của bài toán sản xuất với nghiệm tối ưu x bằng 4 và y bằng 2.",
         "caption": "Miền khả thi và phương án sản xuất tối ưu trong Bài 11.",
-        "history": "Biên soạn 2009 &nbsp;·&nbsp; Giảng dạy 2009–2012<br>Biên tập và hoàn thiện năm 2026",
+        "history": "Biên soạn 2009 &nbsp;·&nbsp; Giảng dạy 2009–2012<br>Biên tập và hoàn thiện 2014–2018<br>Trau chuốt, cập nhật một số nội dung và công bố năm 2026",
         "contents": "Mục lục",
         "subject": "Xác suất và thống kê, toán rời rạc và tối ưu hóa",
     },
@@ -42,7 +42,7 @@ EDITIONS = {
         "topics": "Probability, discrete mathematics and optimisation<br>Computing, learning and signals<br>From process monitoring to the mathematics of HCLM",
         "plot_alt": "Feasible production plans with optimum x = 4 and y = 2.",
         "caption": "The feasible region and optimal production plan from Lesson 11.",
-        "history": "First prepared in 2009 &nbsp;·&nbsp; Taught from 2009 to 2012<br>Edited and completed in 2026",
+        "history": "First prepared in 2009 &nbsp;·&nbsp; Taught from 2009 to 2012<br>Edited and completed in 2014–2018<br>Polished, selectively updated and published in 2026",
         "contents": "Contents",
         "subject": "Mathematics for engineering, computer science, machine learning and digital signal processing",
     },
@@ -98,10 +98,13 @@ def add_navigation_and_links(page):
       const nav = document.querySelector('nav');
       const entries = [];
       const sections = [...document.querySelectorAll('article')];
-      const byFile = new Map(sections.map((s, i) => [s.dataset.file, 'unit-'+i]));
+      const namedUnits = {'18-quartic-networks.md':'quartic-networks',
+                          '19-optimisation-research-record.md':'optimisation-history'};
+      const byFile = new Map(sections.map((s, i) => [s.dataset.file,
+        namedUnits[s.dataset.file.split('/').pop()] || 'unit-'+i]));
       for (const [i, section] of sections.entries()) {
         const first = section.querySelector('h1');
-        first.id = 'unit-'+i;
+        first.id = byFile.get(section.dataset.file);
         const headings = [...section.querySelectorAll('h1,h2')].filter(
           h => h.tagName === 'H1' || /^(?:Bài|Lesson)\s+[0-9]+\./.test(h.textContent));
         headings.forEach((h, j) => {
@@ -159,7 +162,8 @@ def main():
              "14-linear-and-integer-programming", "15-optimisation-under-uncertainty",
              "16-mathematical-foundations-of-ml", "17-applied-probability-and-statistics",
              "04-inspection-capstone", "11-monitoring-and-feedback",
-             "12-hclm-mathematical-foundations", "13-hclm-decision-lab"]
+             "12-hclm-mathematical-foundations", "13-hclm-decision-lab", "18-quartic-networks",
+             "19-optimisation-research-record"]
     vietnamese_core = {"00": "00-loi-noi-dau", "01": "01-xac-suat-thong-ke",
                        "02": "02-toan-roi-rac", "03": "03-toi-uu-hoa",
                        "04": "04-bai-tap-tong-hop"}

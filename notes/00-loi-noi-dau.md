@@ -8,13 +8,14 @@ Một máy kiểm tra vừa báo lỗi. Xác suất sản phẩm thực sự h�
 |---|---|
 | 2009 | Kim Phuc Tran biên soạn bài giảng *Engineering Mathematics* lần đầu. |
 | 2009–2012 | Kim Phuc Tran giảng dạy học phần. |
-| 2026 | Kim Phuc Tran biên tập và hoàn thiện bài giảng. Ấn bản này gồm bản đọc, slide, bài tập có lời giải và mã Python thực hành. |
+| 2014–2018 | Kim Phuc Tran biên tập và hoàn thiện giáo trình trước khi gia nhập ENSAIT. |
+| 2026 | Kim Phuc Tran trau chuốt bản thảo, cập nhật một số nội dung theo thực tiễn đương thời và công bố giáo trình bằng tiếng Anh và tiếng Việt. |
 
 ### Cách học với bộ tài liệu
 
 Học phần dành cho sinh viên kỹ thuật đã biết đại số, đạo hàm và cách đọc một hàm số. Trước khi chạy một ví dụ, hãy viết xuống đại lượng cần tính, đơn vị và một khoảng giá trị hợp lý. Khi làm bài xác suất, chỉ rõ biến cố nào đã được quan sát. Với một lịch sản xuất, hãy vẽ các quan hệ trước–sau trước khi tính thời điểm hoàn thành. Với một phương án tối ưu, hãy tìm một lập luận giải thích vì sao không còn phương án khả thi nào tốt hơn.
 
-Hai bản tiếng Việt và tiếng Anh có 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp tương ứng. Mười lăm bài đầu đặt nền tảng. Phần mở rộng về tối ưu hóa, hệ học và thiết kế thực nghiệm thuộc lần biên tập năm 2026. Các thí nghiệm dùng dữ liệu minh họa và có thể chạy bằng thư viện chuẩn của Python.
+Hai bản tiếng Việt và tiếng Anh có 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp tương ứng. Mười lăm bài đầu đặt nền tảng. Những ví dụ về kiểm chứng một bước cập nhật mạng học, thiết kế thí nghiệm theo lô và các liên hệ với HCLM minh họa phần kiến thức được cập nhật cho ấn bản công bố năm 2026. Các thí nghiệm dùng dữ liệu minh họa và có thể chạy bằng thư viện chuẩn của Python.
 
 | Lộ trình | Bài nên đọc | Việc người học có thể làm |
 |---|---|---|
@@ -32,7 +33,7 @@ Hai bản tiếng Việt và tiếng Anh có 39 bài đánh số cùng các chuy
 
 Hai bài toán nghiên cứu của tôi đều bắt đầu từ một phép đo dễ bị diễn giải quá mức. Trong giám sát quá trình, hệ số biến thiên tăng có thể do sản xuất biến động hơn, cũng có thể do phép đo kém lặp lại. Trong Human-Centered Learning Mechanics (HCLM), định thức ma trận hiệp phương sai có thể giảm dù mọi điểm dự đoán đều giữ nguyên. Với bài toán thứ nhất, đo hai lần trên cùng một mẫu giúp tách hai nguồn phương sai. Với bài toán thứ hai, có thể cố định ánh xạ đầu ra và tính những hướng biến thiên mà ánh xạ ấy không nhìn thấy. Hai mô hình khác nhau cùng dẫn đến câu hỏi nên thực hiện phép quan sát nào để phân biệt các cách giải thích. [Nghiên cứu về sai số đo](https://doi.org/10.1007/s00170-019-03987-6) · [Bản thảo HCLM, phiên bản 4](https://arxiv.org/abs/2605.22940v4)
 
-Ba chương cuối được viết cho ấn bản năm 2026. Mỗi truyền thống toán học dưới đây giải quyết một khâu cụ thể của bài toán kỹ thuật.
+Ba chương về giám sát và HCLM được viết cho ấn bản năm 2026. Mỗi truyền thống toán học dưới đây giải quyết một khâu cụ thể của bài toán kỹ thuật.
 
 | Truyền thống toán học | Câu hỏi có thể giải bằng công cụ ấy |
 |---|---|
@@ -44,6 +45,8 @@ Ba chương cuối được viết cho ấn bản năm 2026. Mỗi truyền th�
 | Lý thuyết quyết định thống kê và tối ưu rời rạc | Khi nhiều lượt sản xuất tranh nhau mười hai phút kiểm tra, xác suất hậu nghiệm được quy thành giá trị của một lượt kiểm tra như thế nào? |
 
 Hãy bắt đầu ở [ví dụ đo sợi](vi/11-monitoring-and-feedback.md), chuyển sang [biểu diễn hai tọa độ](vi/12-hclm-mathematical-foundations.md), rồi giải [bài toán kiểm tra vải](vi/13-hclm-decision-lab.md). Với mỗi ví dụ, thay một giả thiết ngay trong chứng minh: cho sai số hai phép đo có tương quan, đổi hướng ánh xạ đầu ra, hoặc giảm cỡ mẫu ở một chế độ vận hành. Hãy xác định chính xác kết luận đầu tiên không còn suy ra được.
+
+Trong [chuyên đề mạng bậc bốn ghép cặp](vi/18-quartic-networks.md), tôi trở lại hướng tối ưu không lồi mà tôi phát triển trong giai đoạn 2009–2018. Tôi hoàn thiện bản thảo và công bố trên arXiv vào tháng 12 năm 2026. Qua ví dụ hai nút, người học có thể tự chứng minh cực tiểu toàn cục và thấy vì sao một bước Newton đầy đủ có thể làm năng lượng tăng.
 
 ### Tài liệu đọc thêm
 

@@ -253,7 +253,7 @@ def build():
     text(cover, "Subtitle", "Xác suất và thống kê, toán rời rạc và tối ưu hóa", .84, 3.40, 11.6, .86, 27, WHITE)
     bar(cover, .84, 4.77, 1.04, .06, "D4AE71")
     text(cover, "Tác giả", "Kim Phuc Tran", .84, 5.09, 11.7, .66, 26, WHITE, True)
-    text(cover, "Ngày", "Bản biên tập và hoàn thiện năm 2026", .84, 5.96, 11.7, .55, 17, "C8D9D5")
+    text(cover, "Ngày", "Ấn bản công bố năm 2026", .84, 5.96, 11.7, .55, 17, "C8D9D5")
     notes(cover, "Mở đầu bằng câu hỏi: trong công việc kỹ thuật, khi nào cần suy luận từ số liệu, khi nào cần chứng minh và khi nào cần tìm phương án tốt nhất?", "Lịch sử học phần do Kim Phuc Tran cung cấp.")
     contents = base(prs, PAPER)
     text(contents, "Title", "Nội dung và lịch sử học phần", .76, .73, 12, .76, 35, INK, True)
@@ -262,7 +262,7 @@ def build():
         text(contents, "Phạm vi bài", f"BÀI {5*i + 1:02d}–{5*i + 5:02d}", .8, y+.1, 1.92, .48, 16, shade, True)
         text(contents, "Phần", name, 2.76, y, 9.6, .75, 28, INK)
         bar(contents, .81, y+.77, 11.64, .014, "BEC9C6")
-    text(contents, "Lịch sử", "2009  Biên soạn lần đầu       2009–2012  Giảng dạy       2026  Biên tập và hoàn thiện",
+    text(contents, "Lịch sử", "2009  Biên soạn  ·  2009–2012  Giảng dạy  ·  2014–2018  Biên tập và hoàn thiện\n2026  Trau chuốt, cập nhật một số nội dung và công bố",
          .81, 6.05, 11.77, .8, 17, MUTED)
     notes(contents, "Mỗi bài có một bài toán để thảo luận và một slide lời giải. Có thể chiếu riêng slide đầu trong khi sinh viên tính.", "Ba phần của bài giảng và lịch sử học phần do tác giả cung cấp.")
     for n, data in enumerate(LESSONS, 1):

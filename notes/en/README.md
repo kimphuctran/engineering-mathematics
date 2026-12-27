@@ -1,8 +1,8 @@
 # Engineering Mathematics — English textbook
 
-**Kim Phuc Tran** · 2026 edition
+**Kim Phuc Tran** · Edited and completed in 2014–2018. Polished, selectively updated and published in 2026.
 
-[Read the English PDF (116 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
+[Read the English PDF (121 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
 
 ## Contents
 
@@ -26,3 +26,5 @@
 | [What changes when a control chart signals?](11-monitoring-and-feedback.md) | Separate measurement noise from process variability and calculate the distribution of a stopping time. |
 | [The mathematics of Human-Centered Learning Mechanics](12-hclm-mathematical-foundations.md) | Calculate a fixed-readout information floor, a constrained update and a finite-sample risk limit. |
 | [From a vibration trace to an auditable inspection decision](13-hclm-decision-lab.md) | Allocate limited inspection time and audit the frozen rule in each speed regime. [Python lab](../../labs/en/13_hclm_decision_lab.py) |
+| [Paired quartic networks](18-quartic-networks.md) | Certify the minimum of a two-site system, compare full and damped Newton steps, and select the variables of a directed sum-of-squares block. [Python](../../labs/en/18_quartic_networks.py) |
+| [Optimisation research from 2009 onwards](19-optimisation-research-record.md) | Dated publications, research questions and methods. [Historical data (CSV)](../../data/optimisation-publications.csv) |
