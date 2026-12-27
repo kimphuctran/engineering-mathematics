@@ -22,9 +22,9 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | 37–39 | [Toegepaste kansrekening en statistiek](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lees de Engelse pdf (121 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lees de Engelse pdf (152 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lees de Vietnamese pdf (113 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lees de Vietnamese pdf (140 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 

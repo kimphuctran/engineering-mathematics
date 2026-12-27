@@ -1,0 +1,53 @@
+% Author's teaching edition. Requires the Springer Nature monograph class (SNmono).
+\documentclass[graybox,envcountchap,openany]{SNmono}
+\usepackage[paperwidth=170mm,paperheight=244mm,textwidth=124mm,textheight=191mm,centering]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont[Scale=MatchLowercase]{Liberation Mono}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz,graphicx,adjustbox,booktabs,longtable,array,calc,etoolbox,fvextra,xurl}
+\usepackage[unicode,hidelinks,bookmarksnumbered,pdfpagelabels]{hyperref}
+\usepackage{bookmark}\bookmarksetup{depth=3}
+\hypersetup{pdftitle={@@TITLE@@},pdfauthor={Kim Phuc Tran},pdfsubject={@@SUBTITLE@@},pdflang={@@LANG@@}}
+\makeatletter
+\patchcmd{\@maketitle}{{\Large Springer Nature\par}}{}{}{\PackageError{monograph}{Unexpected title-page layout}{}}
+\makeatother
+\renewcommand{\clearemptydoublepage}{\clearpage}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\setlength{\emergencystretch}{4em}
+\raggedbottom
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\small}
+\newcommand{\boundedmath}[1]{\adjustbox{max width=.995\linewidth}{$\displaystyle #1$}}
+
+\setlength{\LTpre}{.6\baselineskip}
+\setlength{\LTpost}{.6\baselineskip}
+\setlength{\tabcolsep}{3.5pt}
+\AtBeginEnvironment{longtable}{\small}
+@@LOCALISE@@
+\newcommand{\coverfigure}{\par\vspace{9mm}
+\begin{tikzpicture}[x=8mm,y=5mm,font=\small]
+  \draw[step=1,gray!25,very thin] (0,0) grid (5,4);
+  \filldraw[fill=black!9,draw=black] (0,0)--(5,0)--(4,2)--(0,4)--cycle;
+  \draw[->] (0,0)--(5.8,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,4.7) node[above] {$y$};
+  \fill (4,2) circle (1.3pt) node[above right] {$(4,2)$};
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (5,0) {$5$}; \node[left] at (0,4) {$4$};
+\end{tikzpicture}\par{\footnotesize @@CAPTION@@}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\author{Kim Phuc Tran}
+\title{@@TITLE@@}
+\subtitle{@@SUBTITLE@@}
+\date{@@EDITION@@\\[1.2em]\normalsize @@HISTORY@@\coverfigure}
+\maketitle
+\frontmatter\setcounter{page}{2}
+\hypersetup{pageanchor=true}
+\input{unit00}
+\tableofcontents
+\mainmatter
+@@UNITS@@
+\end{document}

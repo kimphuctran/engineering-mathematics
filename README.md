@@ -4,11 +4,13 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-[Read the English PDF (121 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Read the English PDF (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Read the Vietnamese PDF (113 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Read the Vietnamese PDF (140 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs/en)
+[Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [View the slides (PDF)](slides/Engineering_Mathematics_EN.pdf) · [Browse the English Python labs](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs/en)
+
+[LaTeX source (English)](pdf/Engineering_Mathematics_EN_LaTeX.zip) · [LaTeX source (Tiếng Việt)](pdf/Engineering_Mathematics_VI_LaTeX.zip)
 
 The parallel English and Vietnamese textbooks each have 39 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and two inspection-planning problems. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
 

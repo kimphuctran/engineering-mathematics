@@ -4,11 +4,13 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, ấn bản công bố năm 2026.
 
-[Đọc PDF tiếng Việt (113 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Đọc PDF tiếng Việt (140 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Đọc PDF tiếng Anh (121 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Đọc PDF tiếng Anh (152 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs)
+[Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Xem slide (PDF)](slides/Engineering_Mathematics_VI.pdf) · [Mở mã Python](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs)
+
+[Mã nguồn LaTeX (tiếng Việt)](pdf/Engineering_Mathematics_VI_LaTeX.zip) · [Mã nguồn LaTeX (tiếng Anh)](pdf/Engineering_Mathematics_EN_LaTeX.zip)
 
 Hai bản có cùng 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp. Mỗi chủ đề dùng cùng dữ liệu và quy ước ký hiệu để người đọc có thể đổi ngôn ngữ khi học.
 

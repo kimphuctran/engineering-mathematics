@@ -141,11 +141,13 @@ PARTS = [
     ("Optimisation", "91452E", "03-optimisation.md"),
 ]
 
-FONT = "DejaVu Sans"
-INK = "182B34"
-PAPER = "FAF9F5"
+FONT = "Liberation Sans"
+TITLE_FONT = "Liberation Serif"
+ACCENT = "374C59"
+INK = "1C1C1C"
+PAPER = "FFFFFF"
 WHITE = "FFFFFF"
-MUTED = "485A61"
+MUTED = "40464B"
 W = 13.333333
 H = 7.5
 
@@ -163,7 +165,7 @@ def text(slide, name, value, x, y, w, h, size, ink=INK, bold=False):
     frame.margin_left = frame.margin_top = frame.margin_right = frame.margin_bottom = 0
     p = frame.paragraphs[0]
     p.text = value
-    p.font.name = FONT
+    p.font.name = TITLE_FONT if name in {"Title", "Phần", "Subject"} else FONT
     p.font.size = Pt(size)
     p.font.bold = bold
     p.font.color.rgb = colour(ink)
@@ -213,7 +215,7 @@ def data_table(slide, rows, accent, y=2.76):
         for j, value in enumerate(row):
             cell = table.cell(i, j)
             cell.fill.solid()
-            cell.fill.fore_color.rgb = colour(accent if i == 0 else ("FFFFFF" if i % 2 else "EAEDEA"))
+            cell.fill.fore_color.rgb = colour(accent if i == 0 else ("FFFFFF" if i % 2 else "EDEFF0"))
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.margin_left = Inches(0.12)
             cell.margin_right = Inches(0.08)
@@ -237,6 +239,7 @@ def lecture_pair(prs, n, data):
     source_note = source.replace("../../", "") if source.startswith("../../") else f"notes/en/{source}"
     if n is not None:
         source_note += f", Lesson {n}."
+    accent = ACCENT
     setup = base(prs, PAPER)
     text(setup, "Section", section, .78, .38, 12, .36, 14, accent, True)
     text(setup, "Title", data["title"], .76, .93, 12.0, .74, 32, INK, True)
@@ -261,7 +264,7 @@ def lecture_pair(prs, n, data):
 
 def signal_chart(prs, lesson):
     slide = base(prs, WHITE)
-    accent = "734163"
+    accent = ACCENT
     text(slide, "Section", f"DIGITAL SIGNAL PROCESSING     /     LESSON {lesson}",
          .78, .38, 12, .36, 14, accent, True)
     chart_data = CategoryChartData()
@@ -298,7 +301,7 @@ def signal_chart(prs, lesson):
     chart.value_axis.axis_title.text_frame.text = axis_title
     chart.value_axis.axis_title.text_frame.paragraphs[0].font.name = FONT
     chart.value_axis.axis_title.text_frame.paragraphs[0].font.size = Pt(15)
-    for series, ink in zip(chart.series, ("59738A", accent)):
+    for series, ink in zip(chart.series, ("9DAEB8", accent)):
         series.format.fill.solid()
         series.format.fill.fore_color.rgb = colour(ink)
     text(slide, "Question", prompt, .83, 6.68, 11.7, .55, 17, accent, True)
@@ -312,14 +315,14 @@ def build():
     prs.core_properties.author = "Kim Phuc Tran"
     prs.core_properties.subject = "Probability and Statistics, Discrete Mathematics and Optimisation"
 
-    cover = base(prs, "183C3D")
-    text(cover, "Section", "LECTURE SLIDES", .84, .71, 11.6, .48, 17, "C8D9D5", True)
-    text(cover, "Title", "Engineering Mathematics", .77, 1.94, 12, 1.25, 45, WHITE, True)
+    cover = base(prs, WHITE)
+    text(cover, "Section", "LECTURE SLIDES", .84, .71, 11.6, .48, 17, MUTED, True)
+    text(cover, "Title", "Engineering Mathematics", .77, 1.94, 12, 1.25, 45, INK, True)
     text(cover, "Subtitle", "Probability and Statistics\nDiscrete Mathematics and Optimisation",
-         .84, 3.29, 11.6, 1.08, 26, WHITE)
-    bar(cover, .84, 4.77, 1.04, .06, "D4AE71")
-    text(cover, "Author", "Kim Phuc Tran", .84, 5.09, 11.7, .66, 26, WHITE, True)
-    text(cover, "Edition", "2026 public edition", .84, 5.96, 11.7, .55, 17, "C8D9D5")
+         .84, 3.29, 11.6, 1.08, 26, INK)
+    bar(cover, .84, 4.77, 1.04, .06, ACCENT)
+    text(cover, "Author", "Kim Phuc Tran", .84, 5.09, 11.7, .66, 26, INK, True)
+    text(cover, "Edition", "2026 public edition", .84, 5.96, 11.7, .55, 17, MUTED)
     notes(cover, "Ask when an engineer needs inference from data, when a proof is required and when the task calls for an optimal plan.", "Course history supplied by Kim Phuc Tran.")
 
     contents = base(prs, PAPER)
@@ -333,7 +336,7 @@ def build():
     for i, (span, name, shade) in enumerate(outline):
         y = 1.74 + i * .65
         text(contents, "Lesson range", f"LESSONS {span}",
-             .80, y+.055, 2.25, .38, 14, shade, True)
+             .80, y+.055, 2.25, .38, 14, ACCENT, True)
         text(contents, "Subject", name, 3.14, y, 9.2, .50, 21, INK)
         bar(contents, .81, y+.50, 11.64, .014, "BEC9C6")
     text(contents, "History", "2009  First prepared  ·  2009–2012  Taught  ·  2014–2018  Edited and completed\n2026  Polished, selectively updated and published",

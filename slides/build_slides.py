@@ -124,11 +124,13 @@ PARTS = [
     ("Tối ưu hóa trong kỹ thuật", "91452E", "03-toi-uu-hoa.md"),
 ]
 
-FONT = "DejaVu Sans"
-INK = "182B34"
-PAPER = "FAF9F5"
+FONT = "Liberation Sans"
+TITLE_FONT = "Liberation Serif"
+ACCENT = "374C59"
+INK = "1C1C1C"
+PAPER = "FFFFFF"
 WHITE = "FFFFFF"
-MUTED = "485A61"
+MUTED = "40464B"
 W = 13.333333
 H = 7.5
 
@@ -146,7 +148,7 @@ def text(slide, name, value, x, y, w, h, size, ink=INK, bold=False):
     frame.margin_left = frame.margin_top = frame.margin_right = frame.margin_bottom = 0
     p = frame.paragraphs[0]
     p.text = value
-    p.font.name = FONT
+    p.font.name = TITLE_FONT if name in {"Title", "Phần", "Subject"} else FONT
     p.font.size = Pt(size)
     p.font.bold = bold
     p.font.color.rgb = colour(ink)
@@ -196,7 +198,7 @@ def data_table(slide, rows, accent, y=2.76):
         for j, value in enumerate(row):
             cell = table.cell(i, j)
             cell.fill.solid()
-            cell.fill.fore_color.rgb = colour(accent if i == 0 else ("FFFFFF" if i % 2 else "EAEDEA"))
+            cell.fill.fore_color.rgb = colour(accent if i == 0 else ("FFFFFF" if i % 2 else "EDEFF0"))
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.margin_left = Inches(0.12)
             cell.margin_right = Inches(0.08)
@@ -220,6 +222,7 @@ def lecture_pair(prs, n, data):
         part, accent, source = PARTS[(n - 1) // 5]
         section = f"{part.upper()}     /     BÀI {n:02d}"
         source_note = f"notes/{source}, Bài {n}."
+    accent = ACCENT
     setup = base(prs, PAPER)
     text(setup, "Section", section, .78, .38, 12, .36, 14, accent, True)
     text(setup, "Title", data["title"], .76, .93, 12.0, .74, 32, INK, True)
@@ -247,19 +250,19 @@ def build():
     prs.core_properties.title = "Engineering Mathematics — Toán học kỹ thuật"
     prs.core_properties.author = "Kim Phuc Tran"
     prs.core_properties.subject = "Xác suất và thống kê, toán rời rạc và tối ưu hóa"
-    cover = base(prs, "183C3D")
-    text(cover, "Section", "ENGINEERING MATHEMATICS", .84, .71, 11.6, .48, 17, "C8D9D5", True)
-    text(cover, "Title", "Toán học kỹ thuật", .77, 1.94, 12, 1.25, 55, WHITE, True)
-    text(cover, "Subtitle", "Xác suất và thống kê, toán rời rạc và tối ưu hóa", .84, 3.40, 11.6, .86, 27, WHITE)
-    bar(cover, .84, 4.77, 1.04, .06, "D4AE71")
-    text(cover, "Tác giả", "Kim Phuc Tran", .84, 5.09, 11.7, .66, 26, WHITE, True)
-    text(cover, "Ngày", "Ấn bản công bố năm 2026", .84, 5.96, 11.7, .55, 17, "C8D9D5")
+    cover = base(prs, WHITE)
+    text(cover, "Section", "ENGINEERING MATHEMATICS", .84, .71, 11.6, .48, 17, MUTED, True)
+    text(cover, "Title", "Toán học kỹ thuật", .77, 1.94, 12, 1.25, 55, INK, True)
+    text(cover, "Subtitle", "Xác suất và thống kê, toán rời rạc và tối ưu hóa", .84, 3.40, 11.6, .86, 27, INK)
+    bar(cover, .84, 4.77, 1.04, .06, ACCENT)
+    text(cover, "Tác giả", "Kim Phuc Tran", .84, 5.09, 11.7, .66, 26, INK, True)
+    text(cover, "Ngày", "Ấn bản công bố năm 2026", .84, 5.96, 11.7, .55, 17, MUTED)
     notes(cover, "Mở đầu bằng câu hỏi: trong công việc kỹ thuật, khi nào cần suy luận từ số liệu, khi nào cần chứng minh và khi nào cần tìm phương án tốt nhất?", "Lịch sử học phần do Kim Phuc Tran cung cấp.")
     contents = base(prs, PAPER)
     text(contents, "Title", "Nội dung và lịch sử học phần", .76, .73, 12, .76, 35, INK, True)
     for i, (name, shade, _) in enumerate(PARTS):
         y = 2.02 + i*1.11
-        text(contents, "Phạm vi bài", f"BÀI {5*i + 1:02d}–{5*i + 5:02d}", .8, y+.1, 1.92, .48, 16, shade, True)
+        text(contents, "Phạm vi bài", f"BÀI {5*i + 1:02d}–{5*i + 5:02d}", .8, y+.1, 1.92, .48, 16, ACCENT, True)
         text(contents, "Phần", name, 2.76, y, 9.6, .75, 28, INK)
         bar(contents, .81, y+.77, 11.64, .014, "BEC9C6")
     text(contents, "Lịch sử", "2009  Biên soạn  ·  2009–2012  Giảng dạy  ·  2014–2018  Biên tập và hoàn thiện\n2026  Trau chuốt, cập nhật một số nội dung và công bố",

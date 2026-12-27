@@ -22,9 +22,9 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | 37–39 | [Probabilités et statistique appliquées](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lire le PDF en anglais (121 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lire le PDF en anglais (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lire le PDF en vietnamien (113 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lire le PDF en vietnamien (140 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 

@@ -2,7 +2,7 @@
 
 **Kim Phuc Tran** · Edited and completed in 2014–2018. Polished, selectively updated and published in 2026.
 
-[Read the English PDF (121 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
+[Read the English PDF (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
 
 ## Contents
 

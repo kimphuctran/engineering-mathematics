@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the course book from notes/*.md with Pandoc, Chromium, PyMuPDF and pikepdf.
+"""Build the course book from notes/*.md with SNmono, XeLaTeX, Pandoc and Chromium.
 
-Install Pandoc, then: pip install "playwright>=1.42" "pymupdf>=1.24" "pikepdf==9.11.0"
-For the original typography, install Noto Serif, Noto Sans and Latin Modern Math.
+Install Pandoc, XeLaTeX, the SNmono class and Liberation fonts.
+Python requirements: playwright and pikepdf. See typesetting/README.md.
 Install the browser: python -m playwright install chromium
 Optional: set BOOK_CHROMIUM to a system Chromium executable.
 Vietnamese: python typesetting/build_book.py
@@ -18,8 +18,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-import fitz
-import pikepdf
+from monograph import build as build_monograph
 from playwright.sync_api import sync_playwright
 
 
@@ -188,48 +187,7 @@ def main():
         page.emulate_media(media="print")
         page.evaluate("document.fonts.ready")
         labels = add_navigation_and_links(page)
-        heading_text = page.locator("main :is(h1,h2,h3,h4)").all_text_contents()
-        original_titles = {''.join(s.split()): ' '.join(s.split()) for s in heading_text}
-        options = dict(print_background=True, prefer_css_page_size=True, outline=True, tagged=True)
-        proof = Path(tmp, "proof.pdf")
-        page.pdf(path=proof, **options)
-        with fitz.open(proof) as pdf:
-            toc = {''.join(title.split()): number for _, title, number in pdf.get_toc()}
-            keys = [''.join(label.split()) for label in labels]
-            missing = set(keys) - toc.keys()
-            if missing:
-                raise RuntimeError("Missing Chromium PDF destinations: " + repr(missing))
-            pages = [toc[key] for key in keys]
-        page.evaluate("""numbers => document.querySelectorAll('.number').forEach(
-          (el, i) => el.textContent = numbers[i])""", pages)
-        page.pdf(path=proof, **options)
-        with fitz.open(proof) as pdf:
-            destinations = {''.join(title.split()): number for _, title, number in pdf.get_toc()}
-            if pages != [destinations[key] for key in keys]:
-                raise RuntimeError("Contents pagination changed when setting page numbers")
-            # Chromium can omit a space where a bookmark title wraps on the printed page.
-            outline_xrefs = pdf.get_outline_xrefs()
-            for index, (_, title, _) in enumerate(pdf.get_toc()):
-                original = original_titles.get(''.join(title.split()))
-                if original and original != title:
-                    pdf.xref_set_key(outline_xrefs[index], "Title", fitz.get_pdf_str(original))
-            metadata = pdf.metadata
-            metadata.update(title=edition["title"], author="Kim Phuc Tran", subject=edition["subject"])
-            pdf.set_metadata(metadata)
-            completed = Path(tmp, "completed.pdf")
-            pdf.save(completed, garbage=2, deflate=True)
-            page_count = len(pdf)
-        # Keep the first page at the front for readers that fetch one byte range at a time.
-        web_copy = Path(tmp, "web.pdf")
-        # Compress tagged structure objects for both editions, including the longer Vietnamese text.
-        pikepdf.settings.set_flate_compression_level(9)
-        with pikepdf.open(completed) as document:
-            document.save(web_copy, linearize=True, deterministic_id=True,
-                          recompress_flate=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
-        with pikepdf.open(web_copy) as document:
-            if len(document.pages) != page_count or not document.check_linearization():
-                raise RuntimeError("PDF page count or linearization check failed")
-        web_copy.replace(output)
+        page_count = build_monograph(language, sources, output)
         version = hashlib.sha256(output.read_bytes()).hexdigest()[:12]
         reader = page.evaluate(r"""args => {
           const root = document.documentElement.cloneNode(true);
