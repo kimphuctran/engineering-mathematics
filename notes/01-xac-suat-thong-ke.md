@@ -162,3 +162,7 @@ $$
 2. Tính giá trị dự đoán tại 4 V và phần dư của quan sát tương ứng. Vì sao cần thận trọng khi dùng đường thẳng để dự đoán tại 10 V?
 
 **Lời giải.** (1) Với ba lỗi, giá trị $p=0{,}075484>0{,}05$, nên mẫu chưa cho đủ bằng chứng để bác bỏ $H_0$. Lực kiểm định vừa tính cho thấy một tỷ lệ thật cao hơn ngưỡng vẫn có thể dẫn tới quyết định này. (2) Tại 4 V, $\hat y=8{,}7$ µm, phần dư $y-\hat y=8-8{,}7=-0{,}7$ µm. Mức 10 V nằm ngoài khoảng 1–5 V đã khảo sát. Chẳng hạn, sự bão hòa của đầu dò có thể làm thay đổi hệ số góc ở vùng này. Dùng `binomial_range` để khảo sát lực kiểm định và `fit_line` để kiểm tra các hệ số trong [mã thực hành](../labs/01_xac_suat_thong_ke.py).
+
+### Từ một xác suất đến thời điểm phát tín hiệu
+
+Xác suất chỉ báo bằng 1 ở mỗi lần đo là 10%. Nếu biểu đồ chỉ phát tín hiệu sau hai lần liên tiếp như vậy, trạng thái còn phụ thuộc vào lần đo trước. Hãy giải thích vì sao xác suất của một cặp bằng 0,01 dưới giả thiết độc lập, nhưng từ lúc khởi động phải đợi trung bình 110 lần đo. [Tính phân phối của thời điểm phát tín hiệu](vi/11-monitoring-and-feedback.md)

@@ -4,15 +4,21 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-**[Read the English textbook on GitHub, chapter by chapter](notes/en/README.md)** · [Open the 80-page PDF](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
+**[Read the English textbook on GitHub, chapter by chapter](notes/en/README.md)** · [Open the English PDF (98 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
 
-[Read the Vietnamese textbook (21 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Download the Vietnamese PDF](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+[Read the Vietnamese textbook (39 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Download the Vietnamese PDF](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
 
-[Download the teaching slides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
+[Download the teaching slides (84 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
 
-The expanded English edition has 26 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and a final inspection-planning problem. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
+The expanded English edition has 26 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and two inspection-planning problems. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
 
 To study vibration monitoring, work through sampling, filters, Fourier transforms and feature extraction in Lessons 22–26. The synthetic motor experiment compares a fixed 32 Hz feature with one that tracks twice the shaft frequency. For implementation and inference, use the computer science, matrix geometry and optimisation chapters alongside the signal practicals.
+
+## From statistical process monitoring to HCLM
+
+Kim Phuc Tran's research on measurement error in control charts and observable changes in learning systems anchors the 2026 revision. Start with repeated yarn measurements, derive a waiting-time distribution, and ask what a fixed predictor can actually observe. In the final weaving case, a rule that maximises expected benefit for the shift must also satisfy a finite-sample limit on missed faults in each operating regime. All case data are synthetic.
+
+[What changes when a control chart signals?](notes/en/11-monitoring-and-feedback.md) · [The mathematics of Human-Centered Learning Mechanics](notes/en/12-hclm-mathematical-foundations.md) · [From a vibration trace to an auditable inspection decision](notes/en/13-hclm-decision-lab.md)
 
 ## Course history
 
@@ -40,10 +46,13 @@ The foreword records the course history and includes further reading. [Read the 
 | 22–26 | Sampling and aliasing, FIR and IIR filters, DFT/FFT, spectral leakage and order tracking | Classify synthetic motor vibration under a change in shaft speed | [Notes](notes/en/08-digital-signal-processing.md) · [Python](labs/en/08_digital_signal_processing.py) |
 | Industrial signal processing | Matched filtering, time-delay estimation, anti-aliasing and decimation | Locate a textile registration mark and select a filter before reducing a sampling rate | [Notes](notes/en/10-signal-applications.md) · [Python](labs/en/10_signal_applications.py) |
 | Capstone | Bayesian updating and discrete resource allocation | Choose which of four batches to inspect in six minutes with one reagent vial | [Problem and solution](notes/en/04-inspection-capstone.md) · [Python](labs/en/04_inspection_capstone.py) |
+| Monitoring and feedback | Measurement error, Markov run lengths, Lyapunov and stochastic dynamics | Distinguish sensor noise from yarn variability and compute the value of a second inspection | [What changes when a control chart signals?](notes/en/11-monitoring-and-feedback.md) |
+| Mathematical foundations of HCLM | Information theory, readout geometry, feasible update directions, finite-sample risk | Find how much a representation can change at fixed predictions and which updates remain admissible | [The mathematics of Human-Centered Learning Mechanics](notes/en/12-hclm-mathematical-foundations.md) |
+| Weaving inspection case | Fourier analysis, Bayesian updating, discrete optimisation and exact binomial bounds | Allocate a twelve-minute stop and test whether the policy can be used in both speed regimes | [From a vibration trace to an auditable inspection decision](notes/en/13-hclm-decision-lab.md) · [Python](labs/en/13_hclm_decision_lab.py) |
 
 ## Run the labs
 
-Run the following commands from the repository root with Python 3.9 or later. All nine labs have been tested with Python 3.12 and 3.13. Each program uses the standard library and prints its worked examples. Numbers in the labs are teaching data.
+Run the following commands from the repository root with Python 3.9 or later. The labs require only the Python standard library. Each program prints its worked examples. Numbers in the labs are teaching data.
 
 ```sh
 python3 labs/en/01_probability_and_statistics.py
@@ -55,6 +64,7 @@ python3 labs/en/09_linear_algebra_for_learning.py
 python3 labs/en/08_digital_signal_processing.py
 python3 labs/en/10_signal_applications.py
 python3 labs/en/04_inspection_capstone.py
+python3 labs/en/13_hclm_decision_lab.py
 ```
 
 The slide deck includes classroom questions, worked answers and teaching notes. The [figure generator](typesetting/build_figures.py) recreates the book illustrations with Matplotlib. To rebuild the English PowerPoint, install `python-pptx` and run `python3 slides/build_slides_en.py`. To rebuild the book, run `python3 typesetting/build_book.py --language en` with the dependencies listed in the [build script](typesetting/build_book.py).

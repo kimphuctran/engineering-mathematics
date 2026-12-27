@@ -1,6 +1,7 @@
 """Rebuild the editable slides: install python-pptx then run this file."""
 from pathlib import Path
 
+from research_cases import VIETNAMESE
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -210,10 +211,17 @@ def data_table(slide, rows, accent, y=2.76):
 
 
 def lecture_pair(prs, n, data):
-    part, accent, source = PARTS[(n - 1) // 5]
-    source_note = f"notes/{source}, Bài {n}."
+    extended = "part" in data
+    if extended:
+        part, accent, source = data["part"]
+        section = part.upper()
+        source_note = f"notes/vi/{source}"
+    else:
+        part, accent, source = PARTS[(n - 1) // 5]
+        section = f"{part.upper()}     /     BÀI {n:02d}"
+        source_note = f"notes/{source}, Bài {n}."
     setup = base(prs, PAPER)
-    text(setup, "Section", f"{part.upper()}     /     BÀI {n:02d}", .78, .38, 12, .36, 14, accent, True)
+    text(setup, "Section", section, .78, .38, 12, .36, 14, accent, True)
     text(setup, "Title", data["title"], .76, .93, 12.0, .74, 32, INK, True)
     text(setup, "Subtitle", data["intro"], .78, 1.78, 11.8, .91, 20, MUTED)
     data_table(setup, data["rows"], accent)
@@ -222,14 +230,14 @@ def lecture_pair(prs, n, data):
     text(setup, "Question", data["question"], 1.02, 5.71, 11.35, 1.11, 23, INK)
     notes(setup, data["cue"], source_note)
     solve = base(prs, WHITE)
-    text(solve, "Section", f"{part.upper()}     /     BÀI {n:02d}     /     LỜI GIẢI", .78, .38, 12, .36, 14, accent, True)
+    text(solve, "Section", section + "     /     LỜI GIẢI", .78, .38, 12, .36, 14, accent, True)
     text(solve, "Title", data["answer"], .76, .93, 12.0, .74, 30, INK, True)
     for k, line in enumerate(data["lines"], 1):
-        y = 2.04 + (k - 1) * .88
+        y = 2.04 + (k - 1) * (1.03 if extended else .88)
         text(solve, f"Étape {k}", f"{k:02d}", .8, y + .04, .63, .49, 18, accent, True)
-        text(solve, f"Calcul {k}", line, 1.55, y, 10.97, .68, 23, INK)
-        bar(solve, .8, y + .64, 11.75, .012, "CBD4D1")
-    text(solve, "Interpretation", data["meaning"], .8, 5.22, 11.7, 1.36, 21, accent)
+        text(solve, f"Calcul {k}", line, 1.55, y, 10.97, .86 if extended else .68, 21 if extended else 23, INK)
+        bar(solve, .8, y + (.87 if extended else .64), 11.75, .012, "CBD4D1")
+    text(solve, "Interpretation", data["meaning"], .8, 5.58 if extended else 5.22, 11.7, 1.36, 21, accent)
     notes(solve, data["cue"], source_note)
 
 
@@ -259,6 +267,8 @@ def build():
     notes(contents, "Mỗi bài có một bài toán để thảo luận và một slide lời giải. Có thể chiếu riêng slide đầu trong khi sinh viên tính.", "Ba phần của bài giảng và lịch sử học phần do tác giả cung cấp.")
     for n, data in enumerate(LESSONS, 1):
         lecture_pair(prs, n, data)
+    for data in VIETNAMESE:
+        lecture_pair(prs, None, data)
     output = Path(__file__).with_name("Engineering_Mathematics_VI.pptx")
     prs.save(output)
     print(output)

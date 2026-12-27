@@ -167,3 +167,7 @@ If missing a positive costs five units and an unnecessary inspection costs one, 
 ### Further reading
 
 MIT OpenCourseWare, *Signals and Systems* (6.003), develops continuous- and discrete-time systems, sampling and Fourier representations. Steven W. Smith's *The Scientist and Engineer's Guide to Digital Signal Processing*, Chapters 8 and 9, provides additional illustrations of the discrete Fourier transform and its applications. [MIT course](https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/) · [DFT applications](https://www.dspguide.com/ch9.htm)
+
+### From frequency bins to inspection decisions
+
+The 32 Hz feature here becomes an observable in a second weaving example. A readout can preserve that amplitude exactly even after another feature has vanished. Trace how three equal binary flags can still lead to different inspection decisions under a shared time budget. [Solve the weaving inspection case](13-hclm-decision-lab.md)

@@ -160,3 +160,7 @@ Hàm `maintenance_plan` trong [mã thực hành](../labs/03_toi_uu_hoa.py) trả
 
 1. **Ngân sách tăng lên 8.** Chọn kế hoạch và chứng minh kết quả. **Lời giải.** Bỏ D cho $F_3(8)=11$ vì cả A, B, C cần 9 đơn vị. Nhận D cho $8+F_3(3)=8+4=12$. Vậy chọn B và D. Phần ngân sách tăng từ 7 lên 8 cải thiện một điểm, còn từ 8 lên 9 cho phép lấy C và D, đạt 15 điểm. Lợi ích của từng đơn vị ngân sách biến thiên theo tổ hợp.
 2. **Cho phép nhận một phần hạng mục như phép nới lỏng để tính chặn.** Hãy chứng nhận giá trị tối ưu cho $B=7$. **Lời giải.** Trong mô hình phân số, đổi một phần ngân sách từ hạng mục có tỉ số thấp sang hạng mục có tỉ số cao chưa dùng hết sẽ tăng lợi ích. Vì vậy, lấy hết C rồi dùng 3 đơn vị còn lại mua $3/5$ hạng mục D cho giá trị $7+24/5=11{,}8$. Mọi lựa chọn nguyên đều khả thi trong phép nới lỏng và cho điểm nguyên, nên lợi ích không vượt 11. Tổ hợp B và C đạt 11 và khép kín chứng nhận.
+
+### Ý nghĩa kỹ thuật của miền khả thi rỗng
+
+Hướng giảm hàm tổn thất huấn luyện có thể vi phạm một kết quả cần bảo vệ. Viết đạo hàm theo hướng của từng hàm tổn thất cần bảo vệ thành một bất đẳng thức tuyến tính theo bước cập nhật. Lấy giao các bất đẳng thức ấy với giới hạn độ dài bước. Nếu giao rỗng, kỹ sư có cơ sở sửa yêu cầu hoặc giữ mô hình hiện hành. [Tính khoảng khả thi của bước cập nhật HCLM](vi/12-hclm-mathematical-foundations.md)

@@ -6,7 +6,7 @@
 
 Deze cursus maakte deel uit van het onderwijs dat Kim Phuc Tran van 2009 tot en met augustus 2018 ontwikkelde. Hij gaf eerst toegepaste wiskunde aan ingenieursstudenten in Vietnam en later Python en machine learning aan de Université Bretagne Sud. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
-Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De uitgebreide Engelse editie bevat 26 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de afsluitende casus combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
+Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De uitgebreide Engelse editie bevat 26 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de casus over partijen combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
 
 | Onderdeel | Cursusmateriaal | Practicum |
 |---|---|---|
@@ -19,3 +19,9 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
 [Engels cursusboek (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Vietnamees cursusboek (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
+
+## Van statistische procesbewaking naar HCLM
+
+Drie hoofdstukken uit 2026 verbinden het onderzoek van Kim Phuc Tran naar meetfouten en regelkaarten met waarneembare veranderingen, begrensde modelupdates en inspectiebeslissingen op basis van eindige steekproeven.
+
+[Meting en terugkoppeling](notes/en/11-monitoring-and-feedback.md) · [Wiskundige grondslagen van HCLM](notes/en/12-hclm-mathematical-foundations.md) · [Weefinspectie](notes/en/13-hclm-decision-lab.md)

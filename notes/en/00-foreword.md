@@ -25,6 +25,23 @@ The prerequisites are school algebra, elementary differentiation and familiarity
 
 In each path, first solve a worked problem with its solution covered. Then change one quantity with physical meaning, such as a prior defect probability, a machine-hour budget or a shaft speed. Predict the direction of change before calculating. Finally, compare two methods on the same input. A primal and a dual value, a direct and a fast transform, or a hand calculation and an exact program make a stronger check than two displays of the same output.
 
+### From chart design to controlled learning
+
+Two of my research problems began with a measurement whose meaning was easy to overstate. In work on process monitoring, a larger coefficient of variation could indicate a more variable production process or a less repeatable measuring instrument. In Human-Centered Learning Mechanics (HCLM), a smaller covariance determinant can occur while every predicted score stays the same. In the first problem we can take two readings of the same specimen to separate two sources of variance. In the second we can hold the readout fixed and calculate which directions it cannot see. These are different models, but the habit of asking for a discriminating observation is the same. [Measurement-error study](https://doi.org/10.1007/s00170-019-03987-6) · [HCLM preprint, version 4](https://arxiv.org/abs/2605.22940v4)
+
+The final three chapters were written for the 2026 edition. They revisit ideas from the original course in the order an engineer might need them. Each tradition below answers a different question.
+
+| Mathematical tradition | A question to solve |
+|---|---|
+| Probability, statistical inference and statistical process monitoring | How does sensor noise enter the measured variability? What is the distribution of the first signal? |
+| Feedback control, Lyapunov analysis and stochastic dynamics | What quantity decays, what remains under persistent noise, and does the implemented step preserve the bound? |
+| Variational analysis and optimal transport | How can a probability density evolve under drift and diffusion? Which equilibrium variance can be derived a second way? |
+| Information theory and matrix geometry | How much feature variation can disappear while every declared prediction remains fixed? |
+| Constrained optimisation and statistical learning | Do task progress, compression and protected-risk limits allow a common update? What fresh evidence justifies using it? |
+| Statistical decision theory and discrete optimisation | How does a posterior probability become the value of an inspection when several jobs compete for the same twelve minutes? |
+
+On a first reading, work the [yarn measurement example](11-monitoring-and-feedback.md), then the [two-coordinate representation](12-hclm-mathematical-foundations.md), then the [weaving inspection problem](13-hclm-decision-lab.md). For each, change one assumption that the proof uses. Correlate the repeated measurements, rotate the readout, or reduce the evidence available in one operating regime. Identify the first conclusion that no longer follows.
+
 ### Further reading
 
 - *Introductory Statistics 2e* (OpenStax) offers additional exercises on random variables, confidence intervals, hypothesis tests and regression. [Book](https://openstax.org/details/books/introductory-statistics-2e)

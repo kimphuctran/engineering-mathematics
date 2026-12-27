@@ -6,7 +6,7 @@
 
 Ce cours fait partie des enseignements que Kim Phuc Tran a élaborés entre 2009 et août 2018, avant de rejoindre l’ENSAIT en septembre 2018. Il a d’abord enseigné les mathématiques appliquées à des élèves ingénieurs au Vietnam, puis Python et l’apprentissage automatique à l’Université Bretagne Sud. [Bilan des enseignements, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
-Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md) est également disponible. L’édition anglaise approfondie comprend 26 leçons numérotées ainsi que des chapitres spécialisés et des études de cas industrielles. Le cas final mobilise la formule de Bayes et un modèle de sélection discrète pour choisir les lots à inspecter en six minutes.
+Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md) est également disponible. L’édition anglaise approfondie comprend 26 leçons numérotées ainsi que des chapitres spécialisés et des études de cas industrielles. Le cas sur les lots mobilise la formule de Bayes et un modèle de sélection discrète pour choisir les lots à inspecter en six minutes.
 
 | Partie | Cours | Travaux pratiques |
 |---|---|---|
@@ -19,3 +19,9 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
 [Cours en anglais (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Cours en vietnamien (PDF)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
+
+## Du contrôle statistique des procédés à HCLM
+
+Les trois chapitres ajoutés en 2026 relient les travaux de Kim Phuc Tran sur les erreurs de mesure et les cartes de contrôle aux représentations observables, aux mises à jour sous contraintes et à la décision d’inspection en présence de données limitées.
+
+[Mesure et rétroaction](notes/en/11-monitoring-and-feedback.md) · [Fondements mathématiques de HCLM](notes/en/12-hclm-mathematical-foundations.md) · [Étude de cas en tissage](notes/en/13-hclm-decision-lab.md)

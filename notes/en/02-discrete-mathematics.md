@@ -289,3 +289,7 @@ In a graph built from distances between observations, keeping a minimum spanning
    *Solution.* In the tree B to C costs $1+2=3$ via A, while the direct link BC costs 2. Raising the cost of BC leaves the chosen tree's cost unchanged. Every competing tree has unchanged or increased cost, so the chosen tree remains optimal. The tied alternative using BC becomes more expensive.
 
 **Practical work.** The function `shortest_route` in the [practical code](../../labs/en/02_discrete_mathematics.py) returns a travel time and the vertex sequence of one route. Reverse the query to ask for a route from T to S and explain the result from the arc list. The function `minimum_spanning_tree` solves the separate cable installation problem. Count the components after each accepted edge, starting with four singleton stations. Repeat after exchanging the two equal edge weights in the tie order; the selected links may differ while their total cost remains six.
+
+### A discrete decision changes the risk
+
+An inspection plan is a subset of jobs. A monitoring flag belongs to one job, yet whether that job is inspected can depend on the flags of two *other* jobs. Construct two three-flag patterns with the same first flag for which the first job receives different decisions. [Use the twelve-minute weaving case](13-hclm-decision-lab.md)

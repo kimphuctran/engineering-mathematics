@@ -2,7 +2,7 @@
 
 **Kim Phuc Tran** · 2026 edition
 
-[Read the PDF (80 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1) · [Python practicals](../../labs/en/)
+[Read the English PDF (98 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1) · [Python practicals](../../labs/en/)
 
 ## Contents
 
@@ -19,3 +19,6 @@
 | [Digital signal processing for rotating machinery](08-digital-signal-processing.md) | [22. Sampling](08-digital-signal-processing.md#lesson-22-sampling-aliasing-and-quantisation) · [23. Filters and delay](08-digital-signal-processing.md#lesson-23-convolution-filters-and-delay) · [24. Fourier coefficients and FFT](08-digital-signal-processing.md#lesson-24-fourier-coefficients-and-the-fft) · [25. Leakage and windows](08-digital-signal-processing.md#lesson-25-spectral-leakage-windows-and-feature-design) · [26. Vibration classification](08-digital-signal-processing.md#lesson-26-a-run-level-vibration-classifier-under-speed-change) |
 | [Industrial signal processing: locating a web mark and reducing a sensor data rate](10-signal-applications.md) | [Locate a registration mark](10-signal-applications.md#case-a-locating-a-registration-mark-in-reflected-light) · [Reduce a sensor data rate](10-signal-applications.md#case-b-decimation-without-creating-a-false-process-vibration) |
 | [Capstone. Which batches should get the last six minutes of inspection?](04-inspection-capstone.md) | Use defect probabilities and expected loss to allocate six minutes of inspection time. |
+| [What changes when a control chart signals?](11-monitoring-and-feedback.md) | Separate measurement noise from process variability and calculate the distribution of a stopping time. |
+| [The mathematics of Human-Centered Learning Mechanics](12-hclm-mathematical-foundations.md) | Calculate a fixed-readout information floor, a constrained update and a finite-sample risk limit. |
+| [From a vibration trace to an auditable inspection decision](13-hclm-decision-lab.md) | Allocate limited inspection time and audit the frozen rule in each speed regime. [Python lab](../../labs/en/13_hclm_decision_lab.py) |

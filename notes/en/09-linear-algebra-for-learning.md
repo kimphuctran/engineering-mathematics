@@ -110,3 +110,7 @@ To see the effect of prevalence, consider sensitivity 0.9 and a false positive r
 3. **Unequal run lengths.** Run A provides 100 windows, of which 95 are correctly classified. Run B provides ten, with five correct. **Solution.** Window-weighted accuracy is $100/110=90.9\%$. If the next run is equally likely to come from either regime and each run is to count equally, average the two run rates to obtain $(0.95+0.5)/2=72.5\%$. The desired prediction unit decides which weighting is appropriate.
 
 For additional background, see Deisenroth, Faisal and Ong, *Mathematics for Machine Learning*, especially the treatments of matrix decompositions, linear regression and principal component analysis. [Authors’ book page](https://mml-book.github.io/)
+
+### What the readout can identify
+
+The null space in Lesson 19 reappears when the columns describe a learned representation. A fixed readout constrains only the features it can see. Calculate the covariance before and after a contraction in a null direction, and test which predictions change. [Work the fixed-readout example](12-hclm-mathematical-foundations.md)

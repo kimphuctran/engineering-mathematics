@@ -4,11 +4,17 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
 
-[Đọc giáo trình tiếng Việt (21 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+**[Đọc từng chương tiếng Việt trên GitHub](notes/vi/README.md)** · [Mở PDF tiếng Việt (39 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
 
-[Đọc giáo trình tiếng Anh (80 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
+[Đọc giáo trình tiếng Anh (98 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
 
-[Tải 32 slide PowerPoint](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+[Tải bài giảng PowerPoint (38 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+
+## Từ giám sát quá trình đến cơ sở toán học của HCLM
+
+Ba chương chuyên đề năm 2026 phát triển từ các nghiên cứu của Kim Phuc Tran về giám sát quá trình và Human-Centered Learning Mechanics. Bài toán đo sợi dẫn đến nhận dạng sai số và thời điểm phát tín hiệu. Từ đó, người học xét những hướng một mô hình thực sự quan sát được, rồi giải bài toán phân bổ mười hai phút kiểm tra vải và đánh giá rủi ro bỏ sót ở từng tốc độ vận hành.
+
+[Khi biểu đồ kiểm soát phát tín hiệu, điều gì đã thay đổi?](notes/vi/11-monitoring-and-feedback.md) · [Cơ sở toán học của Human-Centered Learning Mechanics](notes/vi/12-hclm-mathematical-foundations.md) · [Từ tín hiệu rung đến quyết định kiểm tra có thể kiểm chứng](notes/vi/13-hclm-decision-lab.md) · [Mã Python của tình huống dệt](labs/en/13_hclm_decision_lab.py)
 
 ## Lịch sử biên soạn, giảng dạy và biên tập
 
@@ -29,6 +35,6 @@ Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựn
 | Bài 11–15 | [Tối ưu hóa trong kỹ thuật](notes/03-toi-uu-hoa.md) | [Kế hoạch sản xuất, đối ngẫu, gradient, KKT và ba lô](labs/03_toi_uu_hoa.py) |
 | Cuối học phần | [Dành sáu phút kiểm tra cho lô nào?](notes/04-bai-tap-tong-hop.md) | [Đối chiếu phép liệt kê với quy hoạch động](labs/04_bai_tap_tong_hop.py) |
 
-Mỗi bài có hai bài tập kèm lời giải. Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình thực hành dùng Python 3.8 trở lên và thư viện chuẩn.
+Mỗi bài có hai bài tập kèm lời giải. Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình đi kèm phần cơ sở dùng Python 3.8 trở lên và thư viện chuẩn. Để tính lại toàn bộ tình huống dệt, chạy `python3 labs/en/13_hclm_decision_lab.py` với Python 3.9 trở lên.
 
 [Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)

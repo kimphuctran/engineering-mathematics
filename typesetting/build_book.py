@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the course book from notes/*.md with Pandoc, Chromium, PyMuPDF and pikepdf.
 
-Install Pandoc, then: pip install "playwright>=1.42" "pymupdf>=1.24" "pikepdf>=9"
+Install Pandoc, then: pip install "playwright>=1.42" "pymupdf>=1.24" "pikepdf==9.11.0"
 For the original typography, install Noto Serif, Noto Sans and Latin Modern Math.
 Install the browser: python -m playwright install chromium
 Optional: set BOOK_CHROMIUM to a system Chromium executable.
@@ -28,7 +28,7 @@ EDITIONS = {
     "vi": {
         "title": "Engineering Mathematics — Toán kỹ thuật",
         "kicker": "BÀI GIẢNG ĐẠI HỌC", "subtitle": "Toán kỹ thuật",
-        "topics": "Xác suất và thống kê<br>Toán rời rạc và tối ưu hóa",
+        "topics": "Xác suất, thống kê, toán rời rạc và tối ưu hóa<br>Từ giám sát quá trình đến cơ sở toán học của HCLM",
         "plot_alt": "Miền khả thi của bài toán sản xuất với nghiệm tối ưu x bằng 4 và y bằng 2.",
         "caption": "Miền khả thi và phương án sản xuất tối ưu trong Bài 11.",
         "history": "Biên soạn 2009 &nbsp;·&nbsp; Giảng dạy 2009–2012<br>Biên tập và hoàn thiện năm 2026",
@@ -38,7 +38,7 @@ EDITIONS = {
     "en": {
         "title": "Engineering Mathematics",
         "kicker": "UNDERGRADUATE ENGINEERING", "subtitle": "Lecture notes and worked problems",
-        "topics": "Probability, discrete mathematics and optimisation<br>Computer science, machine learning and digital signal processing",
+        "topics": "Probability, discrete mathematics and optimisation<br>Computing, learning and signals<br>From process monitoring to the mathematics of HCLM",
         "plot_alt": "Feasible production plans with optimum x = 4 and y = 2.",
         "caption": "The feasible region and optimal production plan from Lesson 11.",
         "history": "First prepared in 2009 &nbsp;·&nbsp; Taught from 2009 to 2012<br>Edited and completed in 2026",
@@ -151,10 +151,12 @@ def main():
                  "05-discrete-structures.md", "07-mathematics-for-computer-science.md",
                  "09-linear-algebra-for-learning.md", "06-optimisation-for-learning.md",
                  "08-digital-signal-processing.md", "10-signal-applications.md",
-                 "04-inspection-capstone.md"]
+                 "04-inspection-capstone.md", "11-monitoring-and-feedback.md",
+                 "12-hclm-mathematical-foundations.md", "13-hclm-decision-lab.md"]
         sources = [notes / name for name in order]
     else:
-        sources = sorted(notes.glob("*.md"))
+        sources = sorted(notes.glob("[0-9][0-9]-*.md"))
+        sources.extend(sorted((notes / "vi").glob("[0-9][0-9]-*.md")))
     chapters = "\n".join(convert_note(src) for src in sources)
     css = (ROOT / "typesetting" / "book.css").read_text()
     markup = (f'<!doctype html><html lang="{language}"><head><meta charset="UTF-8">'
@@ -203,16 +205,11 @@ def main():
             page_count = len(pdf)
         # Keep the first page at the front for readers that fetch one byte range at a time.
         web_copy = Path(tmp, "web.pdf")
-        # The English book has a large accessibility tree. Compress its structure
-        # objects so GitHub and mobile readers can fetch the full book quickly.
-        pack_structure = language == "en"
-        object_streams = pikepdf.ObjectStreamMode.disable
-        if pack_structure:
-            pikepdf.settings.set_flate_compression_level(9)
-            object_streams = pikepdf.ObjectStreamMode.generate
+        # Compress tagged structure objects for both editions, including the longer Vietnamese text.
+        pikepdf.settings.set_flate_compression_level(9)
         with pikepdf.open(completed) as document:
             document.save(web_copy, linearize=True, deterministic_id=True,
-                          recompress_flate=pack_structure, object_stream_mode=object_streams)
+                          recompress_flate=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
         with pikepdf.open(web_copy) as document:
             if len(document.pages) != page_count or not document.check_linearization():
                 raise RuntimeError("PDF page count or linearization check failed")

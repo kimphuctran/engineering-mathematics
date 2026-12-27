@@ -177,3 +177,7 @@ Dừng khi lần đầu *gán* nhãn cho T sẽ trả lời 11 phút. Chỉ khi 
    *Lời giải.* Có thể đi thẳng $S,A$ hoặc qua $S,B,A$ trong 3 phút, sau đó theo $A,C,D,T$ trong 6 phút. Hai tuyến đều có tổng 9. Khi có phép cập nhật bằng nhãn đang giữ, cần lưu thêm đỉnh trước thay vì chỉ lưu một đỉnh. Trong ví dụ trọng số dương, khoảng cách giảm nghiêm ngặt khi truy ngược nên việc lần vết không gặp chu trình.
 
 **Thực hành.** Hàm `duong_ngan_nhat` trong [mã thực hành](../labs/02_toan_roi_rac.py) trả về thời gian và dãy đỉnh của một tuyến. Thử đổi hướng truy vấn thành T đến S rồi giải thích kết quả bằng danh sách cung.
+
+### Quyết định rời rạc làm thay đổi rủi ro
+
+Phương án kiểm tra là một tập con các công việc. Mỗi lượt có một chỉ báo riêng, nhưng quyết định kiểm tra lượt đó còn phụ thuộc vào chỉ báo của hai lượt khác. Hãy tìm hai bộ ba chỉ báo có cùng giá trị đầu mà quyết định dành cho lượt đầu lại khác nhau. [Giải trên dữ liệu của xưởng dệt](vi/13-hclm-decision-lab.md)
