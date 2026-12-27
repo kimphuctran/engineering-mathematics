@@ -4,9 +4,9 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-**[Read the English textbook on GitHub, chapter by chapter](notes/en/README.md)** · [Open the English PDF (98 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
+**[Read the English textbook on GitHub, chapter by chapter](notes/en/README.md)** · [Open the English PDF (98 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=e6ddbd03) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
 
-[Read the Vietnamese textbook (39 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Download the Vietnamese PDF](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+[Read the Vietnamese textbook (39 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=e6ddbd03) · [Download the Vietnamese PDF](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
 
 [Download the teaching slides (84 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
 

@@ -4,9 +4,9 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
 
-**[Đọc từng chương tiếng Việt trên GitHub](notes/vi/README.md)** · [Mở PDF tiếng Việt (39 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
+**[Đọc từng chương tiếng Việt trên GitHub](notes/vi/README.md)** · [Mở PDF tiếng Việt (39 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=e6ddbd03) · [Tải PDF tiếng Việt](https://raw.githubusercontent.com/kimphuctran/engineering-mathematics/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf)
 
-[Đọc giáo trình tiếng Anh (98 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
+[Đọc giáo trình tiếng Anh (98 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=e6ddbd03) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf?download=1)
 
 [Tải bài giảng PowerPoint (38 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
 
