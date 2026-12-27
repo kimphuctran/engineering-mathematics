@@ -8,7 +8,7 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 [Read the Vietnamese PDF (113 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=3dcf7b9981cb) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
+[Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs/en)
 
 The parallel English and Vietnamese textbooks each have 39 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and two inspection-planning problems. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
 
@@ -84,4 +84,4 @@ python3 labs/en/18_quartic_networks.py
 
 The slide deck includes classroom questions, worked answers and teaching notes. The [figure generator](typesetting/build_figures.py) recreates the book illustrations with Matplotlib. To rebuild the English PowerPoint, install `python-pptx` and run `python3 slides/build_slides_en.py`. To rebuild the book, run `python3 typesetting/build_book.py --language en` with the dependencies listed in the [build script](typesetting/build_book.py).
 
-[Browse the Vietnamese edition](README.vi.md) · [Browse the English chapters on GitHub](notes/en/README.md)
+[Browse the Vietnamese edition](README.vi.md) · [Browse the English chapters on GitHub](https://github.com/kimphuctran/engineering-mathematics/blob/master/notes/en/README.md)

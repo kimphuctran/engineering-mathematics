@@ -8,7 +8,7 @@
 
 [Đọc PDF tiếng Anh (121 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=882a7efe507f) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+[Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs)
 
 Hai bản có cùng 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp. Mỗi chủ đề dùng cùng dữ liệu và quy ước ký hiệu để người đọc có thể đổi ngôn ngữ khi học.
 
@@ -51,4 +51,4 @@ Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựn
 
 Các bài có ví dụ tính tay và lời giải. [Bài 35](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#lesson-35) minh họa lượt tính xuôi, lan truyền ngược và cập nhật toàn bộ tham số. Có thể thay tốc độ học trong [thực hành hạ gradient](https://kimphuctran.github.io/engineering-mathematics/labs/gradient-descent.html?lang=vi). Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình đi kèm phần cơ sở dùng Python 3.8 trở lên và thư viện chuẩn. Để tính lại toàn bộ tình huống dệt, chạy `python3 labs/en/13_hclm_decision_lab.py` với Python 3.9 trở lên.
 
-[Mục lục tiếng Việt trên GitHub](notes/vi/README.md) · [Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)
+[Mục lục tiếng Việt trên GitHub](https://github.com/kimphuctran/engineering-mathematics/blob/master/notes/vi/README.md) · [Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)
