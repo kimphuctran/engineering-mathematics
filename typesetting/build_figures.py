@@ -1,4 +1,5 @@
-"""Rebuild the teaching figures for the English edition (requires matplotlib)."""
+"""Rebuild course figures using matplotlib. Use --language vi for Vietnamese."""
+import argparse
 from importlib.util import module_from_spec, spec_from_file_location
 from math import cos, pi
 from pathlib import Path
@@ -6,6 +7,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.text import Text
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'notes/en/figures'
@@ -20,7 +22,44 @@ plt.rcParams.update({'font.size':10,'font.family':'DejaVu Sans','axes.spines.top
                      'axes.spines.right':False,'axes.labelcolor':ink,'text.color':ink,
                      'xtick.color':ink,'ytick.color':ink,'axes.edgecolor':'#8c9ca2'})
 
+LABELS_VI = {
+    'Samples at 64 Hz': 'Mẫu lấy ở 64 Hz',
+    'Time (ms)': 'Thời gian (ms)',
+    'Acceleration (m/s²)': 'Gia tốc (m/s²)',
+    'Rectangular': 'Chữ nhật',
+    'Periodic Hann': 'Hann tuần hoàn',
+    'Actual tone at 10.5 Hz': 'Tần số thực 10,5 Hz',
+    'Frequency bin (Hz)': 'Tần số trên lưới DFT (Hz)',
+    'Amplitude (m/s², log scale)': 'Biên độ (m/s², thang log)',
+    'Fixed at 32 Hz': 'Tần số cố định 32 Hz',
+    'At twice shaft speed': 'Bậc quay thứ hai',
+    'Class 0': 'Lớp 0',
+    'Class 1': 'Lớp 1',
+    'Threshold': 'Ngưỡng',
+    'Run (1–40 training, 41–72 test)': 'Lượt chạy (1–40 học, 41–72 kiểm tra)',
+    'Peak amplitude (m/s²)': 'Biên độ đỉnh (m/s²)',
+    'Leading direction': 'Phương thành phần chính thứ nhất',
+    'Observation': 'Điểm quan sát',
+    'Projection': 'Hình chiếu',
+    'Sensor 1 (centred)': 'Cảm biến 1 (đã trừ trung bình)',
+    'Sensor 2 (centred)': 'Cảm biến 2 (đã trừ trung bình)',
+    'Optimum (4, 2)': 'Tối ưu (4, 2)',
+    'One shift: 10 machine-hours': 'Một ca có 10 giờ máy',
+    'Material A (tonnes)': 'Vật liệu A (tấn)',
+    'Material B (tonnes)': 'Vật liệu B (tấn)',
+    'Holding inspection at 8 hours': 'Giữ 8 giờ kiểm tra',
+    'Machine-hours available': 'Số giờ máy khả dụng',
+    'Best margin (million VND)': 'Lãi góp tối ưu (triệu đồng)',
+    'Inspectors': 'Nhân viên kiểm tra',
+    'Stations': 'Trạm làm việc',
+}
+
 def save(fig,name):
+    if OUT.parent.name == 'vi':
+        for text in fig.findobj(match=Text):
+            label = text.get_text()
+            if label in LABELS_VI:
+                text.set_text(LABELS_VI[label])
     fig.savefig(OUT/name,dpi=155,facecolor='white',bbox_inches='tight',pad_inches=.09)
     plt.close(fig)
 
@@ -122,6 +161,10 @@ def matching():
 
 
 if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--language', choices=['en', 'vi'], default='en')
+    OUT = ROOT / 'notes' / parser.parse_args().language / 'figures'
+    OUT.mkdir(parents=True, exist_ok=True)
     sampling()
     leakage()
     order()

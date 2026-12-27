@@ -4,11 +4,13 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, bản biên tập và hoàn thiện năm 2026.
 
-[Đọc PDF tiếng Việt (39 trang)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Đọc PDF tiếng Việt (108 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Đọc PDF tiếng Anh (98 trang)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Đọc PDF tiếng Anh (116 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
 [Tải bài giảng PowerPoint (38 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Mở mã Python](labs/)
+
+Hai bản có cùng 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp. Mỗi chủ đề dùng cùng dữ liệu và quy ước ký hiệu để người đọc có thể đổi ngôn ngữ khi học.
 
 ## Từ giám sát quá trình đến cơ sở toán học của HCLM
 
@@ -33,8 +35,15 @@ Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựn
 | Bài 1–5 | [Xác suất và thống kê kỹ thuật](notes/01-xac-suat-thong-ke.md) | [Kiểm tra lỗi, ước lượng, kiểm định và hồi quy](labs/01_xac_suat_thong_ke.py) |
 | Bài 6–10 | [Toán rời rạc](notes/02-toan-roi-rac.md) | [Logic, lịch công việc, đếm và đường đi ngắn nhất](labs/02_toan_roi_rac.py) |
 | Bài 11–15 | [Tối ưu hóa trong kỹ thuật](notes/03-toi-uu-hoa.md) | [Kế hoạch sản xuất, đối ngẫu, gradient, KKT và ba lô](labs/03_toi_uu_hoa.py) |
+| Bài 16–18 | [Toán cho khoa học máy tính](notes/vi/07-mathematics-for-computer-science.md) | [Python](labs/en/07_computer_science.py) |
+| Bài 19–21 | [Đại số tuyến tính cho học máy](notes/vi/09-linear-algebra-for-learning.md) | [Python](labs/en/09_linear_algebra_for_learning.py) |
+| Bài 22–26 | [Xử lý tín hiệu số](notes/vi/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
+| Bài 27–30 | [Quy hoạch tuyến tính và quy hoạch nguyên trong xưởng](notes/vi/14-linear-and-integer-programming.md) | [Python](labs/en/14_planning_methods.py) |
+| Bài 31–33 | [Tối ưu hóa khi có bất định](notes/vi/15-optimisation-under-uncertainty.md) | [Python](labs/en/14_planning_methods.py) |
+| Bài 34–36 | [Toán cơ sở cho học máy](notes/vi/16-mathematical-foundations-of-ml.md) | [Python](labs/en/16_ml_foundations.py) |
+| Bài 37–39 | [Xác suất và thống kê ứng dụng trên dây chuyền quấn sợi](notes/vi/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Cuối học phần | [Dành sáu phút kiểm tra cho lô nào?](notes/04-bai-tap-tong-hop.md) | [Đối chiếu phép liệt kê với quy hoạch động](labs/04_bai_tap_tong_hop.py) |
 
-Mỗi bài có hai bài tập kèm lời giải. Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình đi kèm phần cơ sở dùng Python 3.8 trở lên và thư viện chuẩn. Để tính lại toàn bộ tình huống dệt, chạy `python3 labs/en/13_hclm_decision_lab.py` với Python 3.9 trở lên.
+Các bài có ví dụ tính tay và lời giải. [Bài 35](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#lesson-35) minh họa lượt tính xuôi, lan truyền ngược và cập nhật toàn bộ tham số. Có thể thay tốc độ học trong [thực hành hạ gradient](https://kimphuctran.github.io/engineering-mathematics/labs/gradient-descent.html?lang=vi). Sinh viên có thể tự tính rồi chạy chương trình để đối chiếu. Ví dụ, mở thư mục gốc của kho và chạy `python3 labs/04_bai_tap_tong_hop.py` để xem phương án đổi thế nào khi ước tính xác suất lỗi của một lô thay đổi. Bốn chương trình đi kèm phần cơ sở dùng Python 3.8 trở lên và thư viện chuẩn. Để tính lại toàn bộ tình huống dệt, chạy `python3 labs/en/13_hclm_decision_lab.py` với Python 3.9 trở lên.
 
 [Mục lục tiếng Việt trên GitHub](notes/vi/README.md) · [Lời nói đầu và tài liệu đọc thêm](notes/00-loi-noi-dau.md)

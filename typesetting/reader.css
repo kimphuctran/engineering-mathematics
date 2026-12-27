@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  --ink: #1b323b; --accent: #136457; --rule: #a7c3bb;
+  font: 105%/1.65 "Noto Serif", Georgia, "DejaVu Serif", serif; color: var(--ink);
+  background: #fff;
+}
+* {box-sizing: border-box}
+body {max-width: 80ch; margin: auto; padding: 2rem clamp(1rem, 3vw, 2rem) 4rem}
+header {border-top: .22rem solid var(--accent); padding-top: 1.5rem}
+header h1 {margin: 0; font-size: clamp(2.1rem, 7vw, 3.2rem)}
+h1, h2, h3, h4, .toc-title {line-height: 1.25; color: #184744}
+h1, .toc-title {font-family: "Noto Serif", Georgia, serif}
+h2,h3,h4,header p,nav,th,.back {font-family: "Noto Sans", system-ui, sans-serif}
+h1 {font-size: 1.88rem}
+h2 {font-size: 1.45rem; margin-top: 2rem}
+h3 {font-size: 1.13rem; margin-top: 1.6rem}
+p,li,blockquote {overflow-wrap: anywhere}
+a {color: var(--accent); text-underline-offset: .15em}
+a:focus-visible {outline: .18rem solid #a34a15}
+nav {border-block: 1px solid var(--rule); padding: 1.3rem 0 1.7rem; margin: 2rem 0}
+.toc-title {font-size: 1.7rem; font-weight: bold}
+.toc-row {display: block; line-height: 1.5; margin: .25rem 0}
+.toc-major {font-weight: 680; margin-top: .9rem}
+.toc-minor {padding-left: 1.1rem; font-size: .96rem}
+article {border-bottom: 1px solid var(--rule); padding: 1rem 0}
+.table-scroll, pre {max-width: 100%; overflow-x: auto}
+table {border-collapse: collapse; width: 100%; font-size: .94rem}
+th,td {padding: .4rem .55rem; border-bottom: 1px solid #c8d6d3; vertical-align: top}
+th {text-align: left; background: #e7f0ed}
+figure {margin: 1.5rem 0; text-align: center}
+img {max-width: 100%; height: auto}
+figcaption {font-size: .92em}
+math {font-family: "Latin Modern Math", "Cambria Math", math}
+math[display=block] {display: block math; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .35rem}
+pre {padding: .75rem; background: #edf3f1}
+code {font-size: .9em}
+blockquote {margin-inline: 1rem; border-left: .2rem solid var(--rule); padding-left: 1rem}
+@media print {body {padding: 0; max-width: none} .back {display: none} article+article {break-before: page}}
+@media (max-width: 640px) {
+  math:not([display=block]) {vertical-align: middle; max-width: 100%; overflow-x: auto; overflow-y: hidden}
+}

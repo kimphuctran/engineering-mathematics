@@ -6,7 +6,7 @@
 
 Deze cursus maakte deel uit van het onderwijs dat Kim Phuc Tran van 2009 tot en met augustus 2018 ontwikkelde. Hij gaf eerst toegepaste wiskunde aan ingenieursstudenten in Vietnam en later Python en machine learning aan de Université Bretagne Sud. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
-Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De uitgebreide Engelse editie bevat 26 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de casus over partijen combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
+Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De Engelse en Vietnamese edities bevatten elk 39 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de casus over partijen combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
 
 | Onderdeel | Cursusmateriaal | Practicum |
 |---|---|---|
@@ -16,11 +16,15 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | 16–18 | [Wiskunde voor informatica](notes/en/07-mathematics-for-computer-science.md) | [Python](labs/en/07_computer_science.py) |
 | 19–21 | [Wiskunde voor machinaal leren](notes/en/09-linear-algebra-for-learning.md) | [Python](labs/en/09_linear_algebra_for_learning.py) |
 | 22–26 | [Digitale signaalverwerking](notes/en/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
+| 27–30 | [Lineaire en geheeltallige programmering](notes/en/14-linear-and-integer-programming.md) | [Python](labs/en/14_planning_methods.py) |
+| 31–33 | [Optimalisatie onder onzekerheid](notes/en/15-optimisation-under-uncertainty.md) | [Python](labs/en/14_planning_methods.py) |
+| 34–36 | [Wiskundige grondslagen van machinaal leren](notes/en/16-mathematical-foundations-of-ml.md) | [Python](labs/en/16_ml_foundations.py) |
+| 37–39 | [Toegepaste kansrekening en statistiek](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lees de Engelse pdf (98 pagina’s)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lees de Engelse pdf (116 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lees de Vietnamese pdf (39 pagina’s)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lees de Vietnamese pdf (108 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 

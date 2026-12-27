@@ -20,6 +20,16 @@ Không gian mô hình là $\Omega=\{0,1\}^4$. Đồng nhất mỗi mệnh đề 
 
 Giả sử lập trình viên viết $B=(R\land I\land D)\lor V$. Với bộ $(0,1,0,1)$, ta có $A=0$, $B=1$. Có thể đếm hết các sai khác bằng cách xét $V$. Nếu $V=0$, hai biểu thức trùng nhau. Nếu $V=1$, $B$ luôn đúng còn $A$ đòi hỏi $R=I=1$. Ba cặp $(R,I)$ vi phạm điều kiện ấy, và $D$ vẫn nhận hai giá trị. Biểu thức $B$ vì thế nhận thừa sáu trạng thái và không bỏ sót trạng thái nào phải nhận. Một phản ví dụ đủ bác bỏ tính tương đương, còn phép phân hoạch vừa rồi cho biết toàn bộ phạm vi sai.
 
+### Hai quy tắc nhận dạng ảnh khác nhau ở đâu?
+
+Với mệnh đề $P$, gọi $T(P)$ là tập các bộ giá trị làm $P$ đúng. Muốn chứng minh $P$ tương đương $Q$, ta chứng minh hai bao hàm giữa $T(P)$ và $T(Q)$. Muốn bác bỏ $P\Rightarrow Q$, chỉ cần tìm một điểm của $T(P)$ nằm ngoài $T(Q)$. Có lúc cảm biến chỉ sinh dữ liệu thuộc một miền $H$. Khi đó điều cần chứng minh cho cảm biến ấy là $T(P)\cap H=T(Q)\cap H$. Việc ghi rõ $H$ quyết định liệu người vận hành có được dùng lại kết luận khi đổi thiết bị hay không.
+
+Một bộ phân loại đưa ảnh linh kiện vào hàng chờ kiểm tra thủ công. Các cờ nhị phân $s,d,h$ lần lượt chỉ vết trên bề mặt, sai lệch kích thước và độ tin cậy của phép đo. Xét $P=(s\land h)\lor(d\land h)$. Mọi ảnh đi vào hàng chờ đều có $h=1$ và ít nhất một trong hai dấu hiệu $s,d$. Chiều ngược lại, nếu phép đo đáng tin và ít nhất một dấu hiệu xuất hiện thì ít nhất một hội trong biểu thức ban đầu đúng. Vì thế có thể viết $P=h\land(s\lor d)$ và chỉ kiểm tra độ tin cậy một lần.
+
+Một phiên bản phần mềm đổi điều kiện thành $Q=(s\land h)\lor d$. Mỗi ảnh mà $P$ chọn đều được $Q$ chọn. Muốn tìm trường hợp bổ sung, đặt $Q=1$ đồng thời $P=0$. Nếu $h=1$, hai công thức trùng nhau. Nếu $h=0$, công thức cũ luôn bằng 0 còn công thức mới bằng $d$. Toàn bộ tập bất đồng do đó là $\{d=1,h=0\}$, với $s$ tùy ý. Mệnh đề phản đảo $\neg Q\Rightarrow\neg P$ cho biết chỉ cần xem trong hàng chờ của phiên bản mới khi tìm quyết định bị thay đổi. Mệnh đề đảo $Q\Rightarrow P$ sai chính trên hai bộ vừa tìm.
+
+Giả sử kiểm tra 100 ảnh khác nhau. Trong 40 ảnh có phép đo thiếu tin cậy, sáu ảnh báo sai lệch kích thước. Trong 60 ảnh có phép đo đáng tin, 20 ảnh mang ít nhất một dấu hiệu. Hàng chờ tăng từ 20 lên 26. Tỷ lệ quyết định thay đổi trên tập đã kiểm tra là $6/100$, còn tỷ lệ ảnh bổ sung trong hàng chờ mới là $6/26$. Nếu muốn nói đến tỷ lệ phân loại sai, cần nhãn lỗi được xác nhận độc lập trên từng ảnh. Tám ô của bảng chân trị cho biết phần mềm có thể đổi quyết định ở đâu. Tần số ảnh tại từng ô mới cho biết ảnh hưởng tới khối lượng công việc thực tế.
+
 ### Bài tập và lời giải
 
 1. **Thiết kế thông báo từ chối.** Viết điều kiện từ chối và liệt kê các nguyên nhân có thể hiển thị. Nếu hai nguyên nhân cùng xuất hiện, công thức có quy định thông báo nào hiện trước không?
@@ -31,6 +41,18 @@ Giả sử lập trình viên viết $B=(R\land I\land D)\lor V$. Với bộ $(0
    *Lời giải.* Chỉ còn cặp $(R,I)=(0,1)$ với $V=1$. Hai lựa chọn của $D$ cho hai trạng thái. Ràng buộc của phiên thử che khuất bốn trạng thái sai khác còn lại.
 
 **Thực hành.** Hàm `chap_nhan` trong [mã thực hành](../labs/02_toan_roi_rac.py) hiện thực đặc tả. Vòng lặp ở `main` duyệt đủ 16 bộ. Thêm điều kiện $V\Rightarrow I$ khi đếm và đối chiếu kết quả với bài tập 2.
+
+### Bài tập mở rộng và lời giải
+
+3. **Rút gọn phụ thuộc vào quy ước mã hóa.** Thiết bị đảm bảo $d\Rightarrow h$. Chứng minh hai phiên bản tương đương trên dữ liệu thiết bị. Điều gì xảy ra nếu bản cập nhật dùng $d=1,h=0$ để mã hóa lỗi đo?
+
+   *Lời giải.* Trên miền cho phép, $d=d\land h$. Thế vế phải vào $Q$ thu được $P$. Quy ước mới mở rộng miền dữ liệu. Kiểm thử với $(s,d,h)=(0,1,0)$ cho $P=0,Q=1$, bác bỏ kết luận cũ trên miền mới.
+
+4. **Dựng bộ bỏ phiếu hai trên ba.** Khi ít nhất hai cờ đúng thì chuyển ảnh đến người kiểm tra. Viết quy tắc bằng phép hội và tuyển. So sánh với $P$.
+
+   *Lời giải.* Quy tắc là $(s\land d)\lor(s\land h)\lor(d\land h)$. Bất kỳ hai cờ đúng nào cũng tạo thành một trong ba cặp. Hai hội cuối hợp lại thành $P$. Cặp đầu bổ sung đúng một trường hợp $s=d=1,h=0$ vì bộ cả ba cờ đúng đã được $P$ chọn.
+
+**Thực hành.** Dùng hàm `accept_record` trong [mã thực hành mở rộng](../labs/en/02_discrete_mathematics.py) để duyệt 16 trạng thái của đặc tả hồ sơ đầu bài. Sau đó lập tám hàng cho ví dụ ảnh. Nhân tần số từng hàng với chỉ báo $P\ne Q$ rồi cộng, kiểm tra lại số sáu ở ví dụ trên.
 
 ## Bài 7. Quan hệ thứ tự và lịch công việc
 
@@ -59,6 +81,18 @@ $$
 
 Bất cứ lịch hợp lệ nào cũng phải chờ tiền nhiệm kết thúc muộn nhất. Ngược lại, do giả thiết đủ nguồn lực, bắt đầu ngay ở thời điểm cực đại đó tạo ra một lịch thực hiện được. Xử lý các việc theo một thứ tự tôpô, tức mọi tiền nhiệm đều được xử lý trước việc kế tiếp, cho ta bảng trên. Chẳng hạn $s_D=\max(7,5)=7$. Chuỗi $A,B,D,F$ có tổng thời lượng 12 giờ. Mọi lịch đều phải chứa đủ các việc trong chuỗi theo đúng thứ tự, nên 12 giờ là một cận dưới. Lịch đã dựng đạt đúng cận ấy. Đây là cách nhận diện một đường găng và đồng thời chứng minh thời gian hoàn thành tối thiểu của mô hình.
 
+### Từ chứng minh tồn tại đến thuật toán sắp xếp tôpô
+
+Một đồ thị có hướng hữu hạn không có chu trình phải có ít nhất một đỉnh với bậc vào bằng 0. Thật vậy, nếu mọi đỉnh đều có tiền nhiệm, xuất phát tại một đỉnh và lần ngược theo các cung đi vào. Số đỉnh hữu hạn nên cuối cùng sẽ gặp lại một đỉnh. Đoạn đi giữa hai lần gặp tạo thành chu trình có hướng, trái giả thiết. Xóa một đỉnh bậc vào 0 cùng các cung đi ra của nó. Đồ thị còn lại vẫn không có chu trình và ít hơn một đỉnh. Lặp lại đến hết, thứ tự xóa là một thứ tự tôpô. Ngược lại, nếu tồn tại thứ tự trong đó mỗi cung luôn đi từ vị trí nhỏ đến vị trí lớn, ta không thể đi theo các cung rồi quay lại vị trí xuất phát.
+
+Để biến chứng minh thành chương trình, lưu tại mỗi đỉnh số tiền nhiệm chưa xử lý và khởi tạo hàng đợi bằng các đỉnh có số đếm bằng 0. Khi lấy một đỉnh ra, giảm số đếm của từng đỉnh kế tiếp. Chỉ đưa đỉnh kế tiếp vào hàng đợi khi giá trị chuyển về 0. Nếu biểu diễn đồ thị bằng danh sách kề, khởi tạo và duyệt có tổng chi phí $O(|V|+|E|)$ vì mỗi đỉnh được lấy ra một lần, mỗi cung gây một phép giảm. Nếu hết đỉnh sẵn sàng mà vẫn còn việc, phần chưa xử lý chứa ít nhất một chu trình. Một việc bị mắc kẹt có thể chỉ nằm sau chu trình, do đó thông báo lỗi không đủ để kết luận mọi việc còn lại đều nằm trên chu trình.
+
+### Một giá trị dùng chung trong đồ thị tính toán của mô hình học
+
+Cho $x=3,w=2,b=-1,y=4$. Tính $u=wx$, $z=u+b$, $r=z-y$, mất mát $\ell=r^2/2$ và số đo giám sát $m=z^2$. Vẽ một cung từ toán hạng đến đại lượng sử dụng nó. Hai thứ tự $u,z,r,\ell,m$ và $u,z,m,r,\ell$ đều cho $u=6,z=5,r=1,\ell=1/2,m=25$. Điều kiện là mỗi phép tính đọc toán hạng mà không sửa giá trị dùng chung. Nhờ vậy chỉ cần tính $z$ một lần rồi chuyển kết quả cho cả hai nhánh.
+
+Xét đầu ra vô hướng $F=\ell+m$. Ký hiệu $\bar v=\partial F/\partial v$. Đi ngược thứ tự tôpô, nếu $a=g(v)$ thì đỉnh $a$ đóng góp $\bar a\,g'(v)$ vào $\bar v$. Cộng tất cả đóng góp tại một đỉnh trước khi truyền tiếp. Tại $z$, nhánh mất mát cho $r=1$ còn nhánh giám sát cho $2z=10$. Vậy $\bar z=11$, $\bar u=11$ và $\bar w=11x=33$. Đạo hàm trực tiếp của $(wx+b-y)^2/2+(wx+b)^2$ theo $w$ là $x[(wx+b-y)+2(wx+b)]$, khớp phép tính trên. Nếu đại lượng huấn luyện chỉ là $\ell$ còn $m$ chỉ được ghi nhật ký, đạo hàm cập nhật $w$ bằng $xr=3$. Lựa chọn đầu ra cần vi phân là một phần trong đặc tả huấn luyện.
+
 ### Bài tập và lời giải
 
 1. **Chậm gá mẫu.** Tăng thời lượng việc C lên 6 giờ. Thời gian nghiệm thu tăng bao nhiêu? Vì sao không tăng đủ 3 giờ?
@@ -70,6 +104,18 @@ Bất cứ lịch hợp lệ nào cũng phải chờ tiền nhiệm kết thúc 
    *Lời giải.* Với $B\to E$, E chạy từ 7 đến 9, F vẫn chờ D đến giờ 11, nên thời điểm cuối vẫn là 12. Cung $F\to A$ tạo chu trình qua A, B, D và F. Các thời lượng dương trên chu trình khiến điều kiện thời gian mâu thuẫn.
 
 **Thực hành.** Hàm `lich_som` trong [mã thực hành](../labs/02_toan_roi_rac.py) đếm số tiền nhiệm còn lại của từng việc. Khi số này về 0, thời điểm bắt đầu đã xác định. Nếu vẫn còn việc sau khi hết việc sẵn sàng, hàm báo chu trình.
+
+### Bài tập mở rộng và lời giải
+
+3. **Đếm số thứ tự tính.** Với bốn đầu vào đã biết, năm đại lượng dẫn xuất có bao nhiêu thứ tự hợp lệ? Tìm các cặp không so sánh được theo quan hệ phụ thuộc.
+
+   *Lời giải.* Hai vị trí đầu buộc là $u,z$. Sau đó chỉ còn ràng buộc $r$ đứng trước $\ell$. Có thể đặt $m$ trước $r$, giữa $r,\ell$, hoặc sau $\ell$. Có ba thứ tự, với hai cặp không so sánh được $(m,r)$ và $(m,\ell)$.
+
+4. **Đánh chỉ số thời gian.** Cho $a_{t+1}=2b_t$, $b_{t+1}=a_t+1$. Giải thích chu trình biểu kiến và tính hai bước từ $(0,1)$.
+
+   *Lời giải.* Nếu gộp mọi thời điểm vào hai đỉnh $a,b$ thì xuất hiện hai cung trái chiều. Tách thành từng lớp thời gian, mọi cung đều đi từ $t$ tới $t+1$. Hai trạng thái liên tiếp là $(2,1)$ và $(2,3)$. Nếu ghi đè $a$ trước khi tính $b$, toán hạng cũ bị mất và chương trình tính một hệ khác.
+
+**Thực hành.** Theo dấu bộ đếm trong hàm `earliest_schedule` của [mã thực hành mở rộng](../labs/en/02_discrete_mathematics.py). Thêm một nhánh dùng lại phần dư $r$ vào mô hình dự báo và chỉ ra tại đỉnh nào phải cộng các đạo hàm khi duyệt ngược.
 
 ## Bài 8. Phép đếm và nguyên lý bao hàm – loại trừ
 
@@ -89,6 +135,26 @@ Một phiếu có một cờ được cộng một lần ở tổng đầu. Phi�
 
 Trong 120 phiếu phân biệt, số phiếu mang từng cờ A, B, C là 26, 18, 14. Các giao đôi AB, AC, BC lần lượt có 8, 5, 4 phiếu. Có 2 phiếu mang đủ ba cờ. Vậy $26+18+14-8-5-4+2=43$ phiếu có ít nhất một cờ và $120-43=77$ phiếu không có cờ. Nếu muốn phân công kiểm tra theo số loại lỗi, nhóm có đúng hai cờ gồm $(8-2)+(5-2)+(4-2)=11$ phiếu. Nhóm đúng một cờ có $43-11-2=30$ phiếu. Phép kiểm tra chéo $30+2\cdot11+3\cdot2=58$ khớp tổng số lượt gắn cờ $26+18+14$.
 
+### Đếm tổ hợp đặc trưng và số cách chia một nút cây quyết định
+
+Một bảng dữ liệu có bốn loại máy, ba ca sản xuất và hai trạng thái dụng cụ. Nếu mọi tổ hợp đều khả thi thì bảng chéo có $4\cdot3\cdot2=24$ ô. Nếu một loại máy không chạy ca đêm thì phải bỏ hai ô, còn 22. Cần phân biệt một tổ hợp khả thi với một tổ hợp đã xuất hiện trong tập huấn luyện. Khi mã hóa mỗi nhóm bằng các cột chỉ báo với đúng một cột nhận giá trị 1, ta thu được $4+3+2=9$ cột. Duyệt $2^9$ chuỗi bit sẽ tạo ra cả nhiều bản ghi vô nghĩa, chẳng hạn một máy chạy đồng thời ba ca trên cùng một dòng quan sát.
+
+Tại một nút của cây, xét một biến định danh có $k\ge2$ giá trị xuất hiện. Chọn một tập con thực sự khác rỗng gửi sang con trái có $2^k-2$ cách. Một tập và phần bù của nó biểu diễn cùng một phép phân hoạch nếu đổi tên hai con. Mỗi phân hoạch sinh đúng hai mô tả nên có $2^{k-1}-1$ phép chia khác nhau. Có thể duyệt mà không lặp bằng cách bắt buộc loại thứ nhất nằm bên trái và loại bỏ trường hợp chọn hết. Nếu dữ liệu có thứ tự tự nhiên và chỉ cho phép ngưỡng giữa hai mức kề nhau, chỉ có $k-1$ phép cắt. Quy ước về họ mô hình quyết định trực tiếp không gian cần tìm kiếm.
+
+### Chọn một phép chia từ tần số lỗi của bốn loại máy
+
+Mỗi loại A, B, C, D có mười quan sát. Số dương tính tương ứng là 1, 2, 8, 9. Độ không thuần Gini ở tỷ lệ dương $p$ là $G(p)=1-p^2-(1-p)^2=2p(1-p)$. Trước khi tách, $p=20/40=1/2$, nên $G=1/2$. Khi tách AB và CD, tỷ lệ hai bên là $3/20,17/20$. Hai nhóm có cùng cỡ và cùng độ không thuần $2(3/20)(17/20)=51/200$. Mức giảm bằng $49/200=0{,}245$. Nguyên tắc lấy trung bình có trọng số theo số quan sát cũng áp dụng khi hai bên khác kích thước.
+
+| Phân hoạch, gộp các trường hợp đồng điểm | Độ không thuần sau chia |
+|---|---:|
+| A với BCD, hoặc D với ABC | $59/150$ |
+| B với ACD, hoặc C với ABD | $0{,}44$ |
+| AB với CD | $51/200$ |
+| AC với BD | $0{,}495$ |
+| AD với BC | $0{,}5$ |
+
+Chẳng hạn khi cô lập A, nhóm A đóng góp $(1/4)2(1/10)(9/10)=0{,}045$ và ba nhóm còn lại góp $(3/4)2(19/30)(11/30)=209/600$. Bảng đã xét cả bảy ứng viên. Phép chia AB với CD có giá trị nhỏ nhất. Bốn mươi nhãn đã được dùng để chọn phép chia nên điểm số trên cùng bốn mươi dòng là tiêu chí huấn luyện. Muốn đánh giá khả năng dự báo khi vận hành cần dữ liệu mới hoặc thiết kế kiểm định ngoài mẫu thích hợp.
+
 ### Bài tập và lời giải
 
 1. **Chọn dụng cụ.** Trong sáu cảm biến có hai chiếc đo nhiệt độ. Có bao nhiêu hộp hai chiếc chứa đúng một cảm biến nhiệt độ? Nếu chọn đều trong tất cả các hộp, xác suất là bao nhiêu?
@@ -100,6 +166,18 @@ Trong 120 phiếu phân biệt, số phiếu mang từng cờ A, B, C là 26, 18
    *Lời giải.* Các giao đôi bao hàm nay là 10, 7 và 6. Thế vào công thức cho $58-(10+7+6)+2=37$. Cũng có thể trừ một lượt thừa cho từng phiếu đúng hai cờ và hai lượt thừa cho từng phiếu đủ ba cờ: $58-17-4=37$.
 
 **Thực hành.** Hàm `thong_ke_co` trong [mã thực hành](../labs/02_toan_roi_rac.py) nhận ba tập mã phiếu, tính bao hàm – loại trừ rồi kiểm tra bằng cách duyệt từng mã trong hợp. Các mã trong ví dụ được tạo giả lập để có đúng các số đếm đã cho.
+
+### Bài tập mở rộng và lời giải
+
+3. **Loại tổ hợp không khả thi.** Trên bảng 24 ô, cấm máy A chạy ca đêm và cấm dụng cụ đã mòn trên mọi máy vào ban đêm. Còn bao nhiêu ô?
+
+   *Lời giải.* Ràng buộc đầu loại hai ô, ràng buộc sau loại bốn ô. Ô máy A, ca đêm, dụng cụ mòn bị trừ hai lần nên phải cộng lại một. Kết quả $24-(2+4-1)=19$.
+
+4. **Thay thứ tự mã hóa.** Liệt kê các ngưỡng khi thứ tự là A, B, C, D. Đổi thành A, C, B, D thì một ngưỡng còn tách được AB và CD không?
+
+   *Lời giải.* Thứ tự cũ cho A với BCD, AB với CD và ABC với D. Với thứ tự mới cả AB lẫn CD đều không phải tiền tố hay hậu tố. Một ngưỡng không biểu diễn được phép chia tốt nhất ở ví dụ trên. Việc gán số thứ tự tùy ý cho loại máy đã thay đổi họ mô hình.
+
+**Thực hành.** Trong [mã thực hành mở rộng](../labs/en/02_discrete_mathematics.py), đối chiếu phép hợp tường minh với hàm `count_flags`. Hàm `categorical_split_scores` tính cả bảy điểm bằng phân số, nhờ đó có thể xác nhận chính xác các trường hợp bằng điểm trong bảng.
 
 ## Bài 9. Quy nạp và hệ thức truy hồi
 
@@ -121,6 +199,26 @@ Từ trái sang phải, các giá trị $a_0,\dots,a_6$ là $1,2,3,5,8,13,21$. V
 
 Để kiểm tra vòng lặp, giữ một cặp $(p,q)$, khởi tạo $(1,2)$ và cập nhật đồng thời thành $(q,p+q)$. Bất biến là sau $j$ lần cập nhật, cặp bằng $(a_j,a_{j+1})$. Mệnh đề đúng khi $j=0$. Nếu đúng ở $j$, hệ thức truy hồi cho $p+q=a_{j+2}$, nên mệnh đề cũng đúng ở $j+1$. Theo quy nạp, thành phần đầu sau $n$ lần chính là kết quả. Gán lần lượt mà dùng luôn $p$ mới để tính $q$ sẽ phá vỡ bước suy ra này.
 
+### Quy nạp mạnh và chi phí của thuật toán chia để trị
+
+Quy nạp mạnh cho phép dùng kết quả tại mọi chỉ số nhỏ hơn $n$ khi chứng minh mệnh đề tại $n$. Nếu tồn tại chỉ số sai thì có một chỉ số sai nhỏ nhất. Tất cả trường hợp nhỏ hơn nó đều đúng, mâu thuẫn với bước quy nạp. Cách nhìn này giải thích hai yêu cầu khi phân tích một thuật toán đệ quy. Mọi lời gọi con phải giảm một độ đo nguyên không âm và các trường hợp dừng phải phủ kín mọi đầu vào mà thuật toán có thể đi tới.
+
+Khi trộn hai dãy đã sắp có tổng độ dài $n$, mỗi phép so sánh hai đầu dãy đặt được một phần tử vào đúng vị trí của nó. Sau nhiều nhất $n-1$ lần so sánh, một dãy đã hết và phần còn lại được chép nguyên. Với $n=2^k$ khóa phân biệt, số lần so sánh tệ nhất của sắp xếp trộn thỏa $C(1)=0$, $C(n)=2C(n/2)+n-1$. Cận trên đạt được bằng cách phân phối các hạng chẵn và lẻ vào hai nửa để phép trộn cuối phải đi đến phần tử áp chót. Trong mỗi nửa, tiếp tục sắp đầu vào theo cùng cách. Điều này khả thi vì số phép so sánh trong một nửa chỉ phụ thuộc vào thứ tự tương đối của các khóa thuộc nửa ấy.
+
+Tại tầng $j$ của cây đệ quy có $2^j$ bài toán, mỗi bài cỡ $n/2^j$. Tổng chi phí trộn trên tầng là $2^j(n/2^j-1)=n-2^j$. Cộng $k$ tầng không kể lá,
+
+$$
+C(n)=\sum_{j=0}^{k-1}(n-2^j)=kn-(2^k-1)=n\log_2 n-n+1.
+$$
+
+Với tám bản ghi, số phép so sánh từ gốc xuống dưới là $7+6+4=17$. Có thể kiểm tra công thức bằng cách thế vào truy hồi, kể cả tại $n=1$. Nếu $n$ lẻ cần dùng các kích thước con $\lfloor n/2\rfloor,\lceil n/2\rceil$ thay vì thế một nửa không nguyên vào công thức trên.
+
+### Số lịch lấy mẫu và số lần tính một lịch
+
+Đối với lịch không lấy hai mẫu liên tiếp, các nhánh tính $a_{n-1}$ và $a_{n-2}$ dùng lại nhiều trạng thái. Nếu chương trình tính lại đệ quy từ đầu và mỗi lời gọi kể cả ở cơ sở được tính một lần, đặt $K_0=K_1=1$ và $K_n=1+K_{n-1}+K_{n-2}$. Với $n=2,3,4,5,6$ ta lần lượt có $3,5,9,15,25$ lời gọi. Tại sáu khe có 21 lịch hợp lệ. Con số 25 đo lượng công việc của cách tính cụ thể, còn 21 đếm những đối tượng thỏa quy tắc.
+
+Nhớ kết quả theo chỉ số giúp mỗi trạng thái trong $0,\ldots,n$ chỉ phải tính một lần. Lặp từ nhỏ đến lớn còn cho phép giữ đúng hai giá trị trước đó khi chỉ cần số đếm cuối. Nếu yêu cầu in mọi lịch, riêng việc xuất $a_n$ kết quả đã tốn ít nhất $a_n$ lần ghi dù số đếm đã có sẵn. Nếu quy trình đòi lấy đúng ba mẫu, hai lịch có cùng số khe còn lại nhưng khác số mẫu đã lấy có thể có số cách hoàn tất khác nhau. Trạng thái khi ấy cần thêm hạn ngạch còn lại cùng thông tin cần thiết về lần lấy trước. Xác định đúng hai lịch sử nào có thể dùng chung kết quả phải đi trước bước tối ưu bộ nhớ.
+
 ### Bài tập và lời giải
 
 1. **Lịch vòng.** Bộ thu lặp nguyên một lịch năm khe nhiều lần. Trong 13 lịch tuyến tính, bao nhiêu lịch có thể lặp mà vẫn thỏa thời gian nghỉ?
@@ -132,6 +230,18 @@ Từ trái sang phải, các giá trị $a_0,\dots,a_6$ là $1,2,3,5,8,13,21$. V
    *Lời giải.* Gọi $1\le i_1<\cdots<i_k\le n$ là vị trí đo. Điều kiện $i_{r+1}\ge i_r+2$ tương đương dãy $j_r=i_r-(r-1)$ tăng nghiêm ngặt từ 1 đến nhiều nhất $n-k+1$. Đổi lại $i_r=j_r+(r-1)$ phục hồi lịch ban đầu. Có $\binom{n-k+1}{k}$ lịch khi $1\le k\le\lceil n/2\rceil$, một lịch nếu $k=0$, và không có lịch nếu $k>\lceil n/2\rceil$. Với sáu khe và hai lần đo, kết quả là $\binom52=10$.
 
 **Thực hành.** Hàm `dem_lich` trong [mã thực hành](../labs/02_toan_roi_rac.py) sử dụng bất biến trên. Phần chạy thử so sánh với liệt kê trực tiếp ở mọi độ dài từ 0 đến 8, kể cả lịch rỗng.
+
+### Bài tập mở rộng và lời giải
+
+3. **Chia thành các nửa khác kích thước.** Với năm khóa, tính chính xác chi phí so sánh tệ nhất.
+
+   *Lời giải.* $C(1)=0$, $C(2)=1$. Ba khóa tách thành một và hai nên $C(3)=0+1+2=3$. Năm khóa tách thành hai và ba, khi trộn cần tối đa bốn phép. Do đó $C(5)=1+3+4=8$. Chọn các hạng đan xen cho phép đạt từng cận.
+
+4. **Cận dưới cho đệ quy tính lịch.** Chứng minh $K_n\ge2^{\lfloor n/2\rfloor}$.
+
+   *Lời giải.* Bất đẳng thức đúng ở $0,1$. Truy hồi cho thấy dãy số lời gọi không giảm. Do đó $K_n\ge 2K_{n-2}\ge 2^{1+\lfloor(n-2)/2\rfloor}=2^{\lfloor n/2\rfloor}$ với $n\ge2$. Cận này đủ để chứng minh số lời gọi tăng ít nhất theo hàm mũ.
+
+**Thực hành.** Dùng [mã thực hành mở rộng](../labs/en/02_discrete_mathematics.py) đối chiếu hàm `count_schedules` với phép liệt kê cả lịch rỗng. Kiểm tra hàm `merge_comparison_bound` tại 7, 8, 9. Truy hồi cho $14,17,21$, và khi tăng từ tám lên chín chỉ một trong hai nửa cần thêm một tầng trước khi trộn về gốc.
 
 ## Bài 10. Đồ thị có trọng số và đường đi ngắn nhất
 
@@ -166,6 +276,20 @@ Giả sử nhãn các đỉnh đã chốt là tối ưu. Xét một đường b�
 
 Dừng khi lần đầu *gán* nhãn cho T sẽ trả lời 11 phút. Chỉ khi *chốt* T mới có chứng minh tối ưu. Truy ngược các đỉnh trước từ T về S rồi đảo thứ tự cho tuyến $S,B,A,C,D,T$ với tổng $2+1+2+1+3=9$ phút. Nếu hàng đợi hết trước khi chốt T, dữ liệu hiện có không cho phép đến T từ S.
 
+### Chứng nhận một đường đi ngắn nhất bằng thế đỉnh
+
+Gán một thế $\pi(v)$ cho mỗi đỉnh, với $\pi(S)=0$. Nếu mọi cung $(u,v)$ có $\pi(v)-\pi(u)\le w(u,v)$, cộng dọc một đường bất kỳ từ S tới T sẽ triệt tiêu mọi thế trung gian. Chi phí đường đó ít nhất bằng $\pi(T)$. Một đường cụ thể có chi phí đúng bằng $\pi(T)$ vì vậy tối ưu. Đây là hai chứng cứ kiểm tra độc lập được, một hệ bất đẳng thức đúng trên mọi cung và một hành trình khả thi đạt đúng cận.
+
+Trong mạng vận chuyển mẫu, lấy các thế $(0,3,2,5,6,9)$ theo thứ tự $(S,A,B,C,D,T)$. Trên cung $S\to A$, thế tăng 3 với trọng số 4. Trên $B\to D$ nó tăng 4 với trọng số 8, trên $C\to T$ tăng 4 với trọng số 6. Các cung của đường $S,B,A,C,D,T$ đều đạt dấu bằng, cho chi phí 9. Ngay cả khi có trọng số âm, tổng các bất đẳng thức thế vẫn tạo thành một cận hợp lệ nếu ta tìm được thế thỏa mãn. Riêng bước chốt đỉnh của Dijkstra cần giả thiết các trọng số không âm. Với các cung $S\to T$ giá 2, $S\to A$ giá 3 và $A\to T$ giá $-3$, chốt T ngay khi lấy ra lần đầu sẽ cho 2 dù đường qua A có giá 0. Phản ví dụ này không chứa chu trình. Trong toán vận chuyển, trọng số âm có thể biểu diễn khoản khấu trừ chi phí nhưng sẽ vô nghĩa nếu trọng số biểu diễn thời gian di chuyển.
+
+### Đấu nối trạm kiểm tra với tổng chi phí nhỏ nhất
+
+Bốn trạm A, B, C, D cần kết nối bằng cáp vô hướng. Chi phí mỗi liên kết AB, AC, BC, BD, CD, AD lần lượt là 1, 2, 2, 3, 4, 6 và mỗi dây chỉ phải trả tiền một lần. Từ một mạng liên thông chứa chu trình có thể bỏ một cạnh trên chu trình mà mạng vẫn liên thông. Vì mọi chi phí dương, một mạng tối ưu là cây khung. Cây trên bốn đỉnh có ba cạnh, thấy được bằng cách bỏ dần từng lá cùng một cạnh kề cho đến khi còn một đỉnh.
+
+Thuật toán Kruskal xét cạnh theo chi phí tăng dần, chỉ nhận cạnh nối hai thành phần khác nhau. Nhận AB, rồi AC hoặc BC tùy thứ tự hòa. Cạnh còn lại của tam giác ABC bị bỏ vì hai đầu đã liên thông. Nhận BD để nối D, tổng chi phí $1+2+3=6$. Để chứng minh, giả sử có cây khung tối ưu chứa mọi cạnh đã nhận. Nếu cạnh mới $e$ chưa nằm trong cây này, thêm nó vào sẽ tạo một chu trình duy nhất. Trên đường vòng từ đầu này đến đầu kia của $e$ phải có một cạnh $f$ ra khỏi thành phần hiện chứa đầu thứ nhất. Cạnh ấy chưa thuộc rừng đã chọn và có trọng số ít nhất bằng $e$, vì cạnh nhẹ hơn nối hai thành phần hiện tại cũng nối hai thành phần tách biệt ở lúc được xét và đã phải được nhận. Thay $f$ bằng $e$ bảo toàn liên thông, số cạnh và tính tối ưu. Bắt đầu từ rừng rỗng, phép đổi này chứng minh từng bước tham lam luôn tương thích với một lời giải tối ưu.
+
+Nếu trọng số là khoảng cách giữa các quan sát, bỏ các cạnh dài nhất trên cây khung nhỏ nhất là một cách tìm cụm theo liên kết đơn. Trong ví dụ, bỏ BD cho $\{A,B,C\}$ và $\{D\}$. Chỉ một liên kết ngắn giả tạo cũng có thể nối sớm hai nhóm, vì tiêu chí liên kết đơn phụ thuộc cặp gần nhất. Chi phí xây dựng toàn mạng và chi phí đi giữa một cặp trạm là hai đại lượng cần tối ưu khác nhau.
+
 ### Bài tập và lời giải
 
 1. **Cấm một chiều đường.** Nếu cung $C\to D$ đóng, cần bao nhiêu phút để tới T?
@@ -177,6 +301,18 @@ Dừng khi lần đầu *gán* nhãn cho T sẽ trả lời 11 phút. Chỉ khi 
    *Lời giải.* Có thể đi thẳng $S,A$ hoặc qua $S,B,A$ trong 3 phút, sau đó theo $A,C,D,T$ trong 6 phút. Hai tuyến đều có tổng 9. Khi có phép cập nhật bằng nhãn đang giữ, cần lưu thêm đỉnh trước thay vì chỉ lưu một đỉnh. Trong ví dụ trọng số dương, khoảng cách giảm nghiêm ngặt khi truy ngược nên việc lần vết không gặp chu trình.
 
 **Thực hành.** Hàm `duong_ngan_nhat` trong [mã thực hành](../labs/02_toan_roi_rac.py) trả về thời gian và dãy đỉnh của một tuyến. Thử đổi hướng truy vấn thành T đến S rồi giải thích kết quả bằng danh sách cung.
+
+### Bài tập mở rộng và lời giải
+
+3. **Chứng nhận sau khi đóng cung.** Đóng $C\to D$. Kiểm tra thế $(0,3,2,5,10,11)$ theo thứ tự đỉnh cũ.
+
+   *Lời giải.* Từ S các độ tăng là $3,2$, không vượt $4,2$. Từ B đến A, C, D chúng là $1,3,8$, không vượt $1,5,8$. Từ A đến C, D chúng là $2,7$, bằng hai trọng số. Từ C tới T thế tăng 6, từ D tới T thế tăng 1, lần lượt không vượt 6 và 3. Mọi đường có chi phí ít nhất 11. Đường $S,B,A,C,T$ có chi phí $2+1+2+6=11$, nên đạt tối ưu.
+
+4. **Cây khung và chi phí hành trình.** Trên cây AB, AC, BD, đường từ B tới C có ngắn nhất trong mạng đầy đủ không? Tăng giá BC từ 2 lên 5 có khiến cây đang chọn mất tối ưu không?
+
+   *Lời giải.* Đi qua A trên cây tốn 3 còn cạnh trực tiếp BC tốn 2. Khi tăng giá BC, tổng giá cây đang chọn giữ nguyên, mọi cây khác có giá giữ nguyên hoặc tăng. Cây đã chọn vẫn tối ưu, còn phương án đồng hạng trước đây dùng BC trở nên đắt hơn.
+
+**Thực hành.** Trong [mã thực hành mở rộng](../labs/en/02_discrete_mathematics.py), hàm `shortest_route` trả cả hành trình lẫn thời gian. Đổi chiều yêu cầu để hỏi đường từ T về S rồi kiểm tra danh sách cung đi ra. Với hàm `minimum_spanning_tree`, ghi số thành phần sau mỗi lần nhận cạnh. Dãy $4,3,2,1$ và tổng chi phí 6 được giữ nguyên khi đổi cách xử lý hai cạnh đồng giá.
 
 ### Quyết định rời rạc làm thay đổi rủi ro
 

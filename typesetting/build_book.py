@@ -10,6 +10,7 @@ English: python typesetting/build_book.py --language en
 """
 import argparse
 import base64
+import hashlib
 from html import escape
 import os
 from pathlib import Path
@@ -86,7 +87,7 @@ def convert_note(source):
         local = (source.parent / match.group(1)).resolve()
         local.relative_to(ROOT / "notes")
         encoded = base64.b64encode(local.read_bytes()).decode("ascii")
-        return f'src="data:image/png;base64,{encoded}"'
+        return f'data-source="{escape(local.relative_to(ROOT).as_posix())}" src="data:image/png;base64,{encoded}"'
 
     html = re.sub(r'src="([^":]+\.png)"', embed_figure, result.stdout)
     return '<article data-file="' + escape(source.relative_to(ROOT).as_posix()) + '">' + html + '</article>'
@@ -104,14 +105,14 @@ def add_navigation_and_links(page):
         const headings = [...section.querySelectorAll('h1,h2')].filter(
           h => h.tagName === 'H1' || /^(?:Bài|Lesson)\s+[0-9]+\./.test(h.textContent));
         headings.forEach((h, j) => {
-          if (j) h.id = 'unit-'+i+'-'+j;
+          if (j) h.id = 'lesson-' + h.textContent.match(/(?:Bài|Lesson)\s+(\d+)/)[1];
           const label = h.textContent.trim().replace(/\s+/g, ' ');
           const item = document.createElement('a');
           item.className = 'toc-row ' + (j ? 'toc-minor' : 'toc-major');
-          if (!j && section.dataset.file === 'notes/en/05-discrete-structures.md') {
+          if (!j && /\/(05|14)-/.test(section.dataset.file)) {
             const nextPage = document.createElement('div');
             nextPage.className = 'toc-continuation';
-            nextPage.textContent = 'Contents, continued';
+            nextPage.textContent = document.documentElement.lang === 'vi' ? 'Mục lục (tiếp)' : 'Contents, continued';
             nav.append(nextPage);
           }
           item.href = '#'+h.id;
@@ -125,8 +126,17 @@ def add_navigation_and_links(page):
           item.append(title, dots, num); nav.append(item);
           entries.push(label);
         });
+        // Pandoc assigns fragment IDs per source file. Namespace these in the combined book.
+        const aliases = new Map();
+        for (const el of section.querySelectorAll('[id]')) {
+          if (el === first || headings.includes(el)) continue;
+          const previous = el.id;
+          el.id = 'part-' + i + '-' + previous;
+          aliases.set('#' + previous, '#' + el.id);
+        }
         for (const a of section.querySelectorAll('a[href]')) {
           const value = a.getAttribute('href');
+          if (aliases.has(value)) { a.setAttribute('href', aliases.get(value)); continue; }
           if (value.startsWith('#') || /^[a-z]+:/i.test(value)) continue;
           const target = new URL(value, base+section.dataset.file);
           const name = decodeURIComponent(target.href.slice(base.length).split('#')[0]);
@@ -142,21 +152,23 @@ def main():
     parser.add_argument("--language", choices=EDITIONS, default="vi")
     language = parser.parse_args().language
     edition = EDITIONS[language]
-    notes = ROOT / "notes"
-    if language == "en":
-        notes = notes / "en"
-    if language == "en":
-        order = ["00-foreword.md", "01-probability-and-statistics.md",
-                 "02-discrete-mathematics.md", "03-optimisation.md",
-                 "05-discrete-structures.md", "07-mathematics-for-computer-science.md",
-                 "09-linear-algebra-for-learning.md", "06-optimisation-for-learning.md",
-                 "08-digital-signal-processing.md", "10-signal-applications.md",
-                 "04-inspection-capstone.md", "11-monitoring-and-feedback.md",
-                 "12-hclm-mathematical-foundations.md", "13-hclm-decision-lab.md"]
-        sources = [notes / name for name in order]
-    else:
-        sources = sorted(notes.glob("[0-9][0-9]-*.md"))
-        sources.extend(sorted((notes / "vi").glob("[0-9][0-9]-*.md")))
+    order = ["00-foreword", "01-probability-and-statistics", "02-discrete-mathematics",
+             "03-optimisation", "05-discrete-structures", "07-mathematics-for-computer-science",
+             "09-linear-algebra-for-learning", "06-optimisation-for-learning",
+             "08-digital-signal-processing", "10-signal-applications",
+             "14-linear-and-integer-programming", "15-optimisation-under-uncertainty",
+             "16-mathematical-foundations-of-ml", "17-applied-probability-and-statistics",
+             "04-inspection-capstone", "11-monitoring-and-feedback",
+             "12-hclm-mathematical-foundations", "13-hclm-decision-lab"]
+    vietnamese_core = {"00": "00-loi-noi-dau", "01": "01-xac-suat-thong-ke",
+                       "02": "02-toan-roi-rac", "03": "03-toi-uu-hoa",
+                       "04": "04-bai-tap-tong-hop"}
+    sources = []
+    for stem in order:
+        if language == "vi" and stem[:2] in vietnamese_core:
+            sources.append(ROOT / "notes" / (vietnamese_core[stem[:2]] + ".md"))
+        else:
+            sources.append(ROOT / "notes" / language / (stem + ".md"))
     chapters = "\n".join(convert_note(src) for src in sources)
     css = (ROOT / "typesetting" / "book.css").read_text()
     markup = (f'<!doctype html><html lang="{language}"><head><meta charset="UTF-8">'
@@ -201,7 +213,7 @@ def main():
             metadata.update(title=edition["title"], author="Kim Phuc Tran", subject=edition["subject"])
             pdf.set_metadata(metadata)
             completed = Path(tmp, "completed.pdf")
-            pdf.save(completed, garbage=4, deflate=True)
+            pdf.save(completed, garbage=2, deflate=True)
             page_count = len(pdf)
         # Keep the first page at the front for readers that fetch one byte range at a time.
         web_copy = Path(tmp, "web.pdf")
@@ -214,6 +226,46 @@ def main():
             if len(document.pages) != page_count or not document.check_linearization():
                 raise RuntimeError("PDF page count or linearization check failed")
         web_copy.replace(output)
+        version = hashlib.sha256(output.read_bytes()).hexdigest()[:12]
+        reader = page.evaluate(r"""args => {
+          const root = document.documentElement.cloneNode(true);
+          const vi = root.lang === 'vi';
+          const make = tag => document.createElement(tag);
+          const viewport = make('meta');
+          viewport.name = 'viewport'; viewport.content = 'width=device-width, initial-scale=1';
+          root.querySelector('head').append(viewport);
+          const css = make('link'); css.rel = 'stylesheet'; css.href = '../../typesetting/reader.css';
+          root.querySelector('style').replaceWith(css);
+          const header = make('header');
+          const h = make('h1'); h.textContent = vi ? 'Toán kỹ thuật' : 'Engineering Mathematics';
+          const author = make('p'); author.textContent = vi ? 'Kim Phuc Tran · Ấn bản 2026' : 'Kim Phuc Tran · 2026 edition';
+          const links = make('p');
+          const link = (url, name, lang) => {
+            const a = make('a'); a.setAttribute('href',url); a.textContent = name;
+            if (lang) a.hreflang = lang;
+            return a;
+          };
+          links.append(link('../../pdf/'+args[0]+'?rev='+args[1], vi ? 'Đọc bản PDF' : 'Read the PDF'), ' · ',
+                       link(vi ? '../en/' : '../vi/', vi ? 'English' : 'Tiếng Việt', vi ? 'en':'vi'), ' · ',
+                       link(args[2], 'GitHub'));
+          header.append(h,author,links); root.querySelector('.cover').replaceWith(header);
+          const nav = root.querySelector('nav'); nav.id = 'contents';
+          nav.setAttribute('aria-label', vi ? 'Mục lục' : 'Contents');
+          nav.querySelectorAll('.number,.leader,.toc-continuation').forEach(e => e.remove());
+          for (const img of root.querySelectorAll('img[data-source]')) {
+            img.setAttribute('src','../../'+img.dataset.source); delete img.dataset.source;
+            img.loading = 'lazy'; img.decoding = 'async';
+          }
+          for (const table of root.querySelectorAll('table')) {
+            const wrapper = make('div'); wrapper.className = 'table-scroll'; table.replaceWith(wrapper); wrapper.append(table);
+          }
+          for (const section of root.querySelectorAll('article')) {
+            const p = make('p'); p.className = 'back'; p.append(link('#contents', vi ? 'Về mục lục' : 'Back to contents'));
+            section.append(p);
+          }
+          return '<!doctype html>\n' + root.outerHTML;
+        }""", [output.name, version, REPO])
+        (ROOT / "notes" / language / "index.html").write_text(reader, encoding="utf-8")
         print(f"{output.name}: {page_count} pages, {len(labels)} contents entries")
         browser.close()
 

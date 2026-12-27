@@ -14,7 +14,19 @@ Một máy kiểm tra vừa báo lỗi. Xác suất sản phẩm thực sự h�
 
 Học phần dành cho sinh viên kỹ thuật đã biết đại số, đạo hàm và cách đọc một hàm số. Trước khi chạy một ví dụ, hãy viết xuống đại lượng cần tính, đơn vị và một khoảng giá trị hợp lý. Khi làm bài xác suất, chỉ rõ biến cố nào đã được quan sát. Với một lịch sản xuất, hãy vẽ các quan hệ trước–sau trước khi tính thời điểm hoàn thành. Với một phương án tối ưu, hãy tìm một lập luận giải thích vì sao không còn phương án khả thi nào tốt hơn.
 
-Mười lăm bài được sắp theo ba phần. Mỗi bài có ví dụ tính tay và bài tập kèm lời giải để sinh viên tự đối chiếu. Mã thực hành dùng dữ liệu minh họa và có thể chạy bằng thư viện chuẩn của Python. Bài tập tổng hợp cuối học phần yêu cầu đi từ tín hiệu kiểm tra tới một quyết định phân bổ nguồn lực, rồi xác định mức thay đổi của dữ liệu có thể đảo ngược lựa chọn đó.
+Hai bản tiếng Việt và tiếng Anh có 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp tương ứng. Mười lăm bài đầu đặt nền tảng. Phần mở rộng về tối ưu hóa, hệ học và thiết kế thực nghiệm thuộc lần biên tập năm 2026. Các thí nghiệm dùng dữ liệu minh họa và có thể chạy bằng thư viện chuẩn của Python.
+
+| Lộ trình | Bài nên đọc | Việc người học có thể làm |
+|---|---|---|
+| Suy luận và quyết định | Bài 1–5, 11–12 và 15 | Kết hợp kết quả sàng lọc, giới hạn thời gian và lượng thuốc thử để chọn lô cần kiểm tra. |
+| Cấu trúc rời rạc và khoa học máy tính | Bài 6–10, 16–18 và chuyên đề đồ thị | Kiểm chứng một cách phân công, chứng minh thuật toán tìm kiếm và tính chi phí thời gian, bộ nhớ, làm tròn. |
+| Học máy | Bài 3–5, 13–14, 19–21 và chuyên đề tối ưu cho học máy | Chẩn đoán hồi quy kém điều kiện, tính gradient và đánh giá mô hình trên lượt chạy mới. |
+| Xử lý tín hiệu số | Bài 17–20, 22–26 và hai ứng dụng tín hiệu công nghiệp | Chọn tần số lấy mẫu, giải thích trễ, nhận ra rò rỉ phổ và theo dõi rung khi tốc độ máy thay đổi. |
+| Lập kế hoạch sản xuất | Bài 11–15 và 27–33 | Đổi cơ sở đơn hình, định giá một giờ máy, so sánh phương án nguyên, phương án vững và kế hoạch hai giai đoạn. |
+| Toán cơ sở cho học máy | Bài 19–21 và 34–36 | Chọn bộ lọc phổ, lan truyền ngược qua mạng hai lớp, kiểm tra gradient và cập nhật tham số. |
+| Xác suất và thống kê ứng dụng | Bài 1–5 và 37–39 | Phân biệt phép đo lặp với lô độc lập, ước lượng mức cải thiện theo cặp và kiểm định bằng đúng cơ chế ngẫu nhiên hóa. |
+
+Ở mỗi lộ trình, hãy che lời giải, tính tay rồi thay đổi một đại lượng có nghĩa vật lý. Chẳng hạn, tăng xác suất lỗi ban đầu, giảm số giờ máy hoặc tăng tốc độ trục. Dự đoán chiều thay đổi trước khi chạy chương trình. Trong [thực hành tương tác về gradient descent](https://kimphuctran.github.io/engineering-mathematics/labs/gradient-descent.html?lang=vi), hãy dự đoán xem sai số có đổi dấu sau một bước không. Sang Bài 35, chính phép cập nhật này tác động lên toàn bộ trọng số và độ chệch sau lượt lan truyền ngược.
 
 ### Từ thiết kế biểu đồ kiểm soát đến điều khiển quá trình học
 

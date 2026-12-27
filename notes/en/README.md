@@ -2,7 +2,7 @@
 
 **Kim Phuc Tran** · 2026 edition
 
-[Read the English PDF (98 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
+[Read the English PDF (116 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
 
 ## Contents
 
@@ -18,6 +18,10 @@
 | [Optimisation for machine learning](06-optimisation-for-learning.md) | [Empirical risk](06-optimisation-for-learning.md#1-empirical-risk-gradients-and-curvature) · [Ridge regularisation](06-optimisation-for-learning.md#3-ridge-regularisation) · [Logistic loss](06-optimisation-for-learning.md#4-logistic-loss-and-cross-entropy) · [Proximal updates](06-optimisation-for-learning.md#6-nonsmooth-penalties-and-proximal-updates) |
 | [Digital signal processing for rotating machinery](08-digital-signal-processing.md) | [22. Sampling](08-digital-signal-processing.md#lesson-22-sampling-aliasing-and-quantisation) · [23. Filters and delay](08-digital-signal-processing.md#lesson-23-convolution-filters-and-delay) · [24. Fourier coefficients and FFT](08-digital-signal-processing.md#lesson-24-fourier-coefficients-and-the-fft) · [25. Leakage and windows](08-digital-signal-processing.md#lesson-25-spectral-leakage-windows-and-feature-design) · [26. Vibration classification](08-digital-signal-processing.md#lesson-26-a-run-level-vibration-classifier-under-speed-change) |
 | [Industrial signal processing: locating a web mark and reducing a sensor data rate](10-signal-applications.md) | [Locate a registration mark](10-signal-applications.md#case-a-locating-a-registration-mark-in-reflected-light) · [Reduce a sensor data rate](10-signal-applications.md#case-b-decimation-without-creating-a-false-process-vibration) |
+| [27–30. Linear and integer programming in the workshop](14-linear-and-integer-programming.md) | Simplex pivots, dual certificates, prices, transport and branch-and-bound. [Python](../../labs/en/14_planning_methods.py) |
+| [31–33. Optimisation under uncertainty](15-optimisation-under-uncertainty.md) | Weighted projection, SQP, robust budgets, two-stage recourse and tail risk. [Python](../../labs/en/14_planning_methods.py) |
+| [34–36. Mathematical foundations of machine learning](16-mathematical-foundations-of-ml.md) | SVD and ridge, backpropagation through a two-layer classifier, gradient descent, calibration and decision costs. [Python](../../labs/en/16_ml_foundations.py) |
+| [37–39. Applied probability and statistics for a winding line](17-applied-probability-and-statistics.md) | Sampling units, finite-lot inspection, paired estimation, randomisation tests and experimental design. [Python](../../labs/en/17_applied_statistics.py) |
 | [Capstone. Which batches should get the last six minutes of inspection?](04-inspection-capstone.md) | Use defect probabilities and expected loss to allocate six minutes of inspection time. |
 | [What changes when a control chart signals?](11-monitoring-and-feedback.md) | Separate measurement noise from process variability and calculate the distribution of a stopping time. |
 | [The mathematics of Human-Centered Learning Mechanics](12-hclm-mathematical-foundations.md) | Calculate a fixed-readout information floor, a constrained update and a finite-sample risk limit. |

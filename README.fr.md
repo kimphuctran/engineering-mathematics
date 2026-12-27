@@ -6,7 +6,7 @@
 
 Ce cours fait partie des enseignements que Kim Phuc Tran a élaborés entre 2009 et août 2018, avant de rejoindre l’ENSAIT en septembre 2018. Il a d’abord enseigné les mathématiques appliquées à des élèves ingénieurs au Vietnam, puis Python et l’apprentissage automatique à l’Université Bretagne Sud. [Bilan des enseignements, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
-Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md) est également disponible. L’édition anglaise approfondie comprend 26 leçons numérotées ainsi que des chapitres spécialisés et des études de cas industrielles. Le cas sur les lots mobilise la formule de Bayes et un modèle de sélection discrète pour choisir les lots à inspecter en six minutes.
+Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md) est également disponible. Les deux éditions comprennent chacune 39 leçons numérotées ainsi que des chapitres spécialisés et des études de cas industrielles. Le cas sur les lots mobilise la formule de Bayes et un modèle de sélection discrète pour choisir les lots à inspecter en six minutes.
 
 | Partie | Cours | Travaux pratiques |
 |---|---|---|
@@ -16,11 +16,15 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | 16–18 | [Mathématiques pour l’informatique](notes/en/07-mathematics-for-computer-science.md) | [Python](labs/en/07_computer_science.py) |
 | 19–21 | [Mathématiques pour l’apprentissage automatique](notes/en/09-linear-algebra-for-learning.md) | [Python](labs/en/09_linear_algebra_for_learning.py) |
 | 22–26 | [Traitement numérique du signal](notes/en/08-digital-signal-processing.md) | [Python](labs/en/08_digital_signal_processing.py) |
+| 27–30 | [Programmation linéaire et entière](notes/en/14-linear-and-integer-programming.md) | [Python](labs/en/14_planning_methods.py) |
+| 31–33 | [Optimisation dans l’incertitude](notes/en/15-optimisation-under-uncertainty.md) | [Python](labs/en/14_planning_methods.py) |
+| 34–36 | [Fondements mathématiques de l’apprentissage automatique](notes/en/16-mathematical-foundations-of-ml.md) | [Python](labs/en/16_ml_foundations.py) |
+| 37–39 | [Probabilités et statistique appliquées](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lire le PDF en anglais (98 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lire le PDF en anglais (116 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lire le PDF en vietnamien (39 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lire le PDF en vietnamien (108 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 

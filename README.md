@@ -4,13 +4,13 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-[Read the English PDF (98 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_EN.pdf) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Read the English PDF (116 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=3e0faeda6158) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Read the Vietnamese PDF (39 pages)](https://cdn.jsdelivr.net/gh/kimphuctran/engineering-mathematics@master/pdf/Engineering_Mathematics_VI.pdf) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Read the Vietnamese PDF (108 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=185225a36c07) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Download the teaching slides (84 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [Browse the English Python labs](labs/en/)
 
-The expanded English edition has 26 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and two inspection-planning problems. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
+The parallel English and Vietnamese textbooks each have 39 numbered lessons, specialist chapters on graph models and learning algorithms, two industrial signal-processing studies, and two inspection-planning problems. The original course brings together probability and statistics, discrete mathematics and optimisation. The 2026 edition develops their applications in computer science, machine learning and digital signal processing.
 
 To study vibration monitoring, work through sampling, filters, Fourier transforms and feature extraction in Lessons 22–26. The synthetic motor experiment compares a fixed 32 Hz feature with one that tracks twice the shaft frequency. For implementation and inference, use the computer science, matrix geometry and optimisation chapters alongside the signal practicals.
 
@@ -45,10 +45,16 @@ The foreword records the course history and includes further reading. [Read the 
 | Optimisation for learning | Conditioning, ridge, cross-entropy, stochastic gradients and proximal steps | Fit, regularise and diagnose calibration and classification models | [Notes](notes/en/06-optimisation-for-learning.md) · [Python](labs/en/06_optimisation_for_learning.py) |
 | 22–26 | Sampling and aliasing, FIR and IIR filters, DFT/FFT, spectral leakage and order tracking | Classify synthetic motor vibration under a change in shaft speed | [Notes](notes/en/08-digital-signal-processing.md) · [Python](labs/en/08_digital_signal_processing.py) |
 | Industrial signal processing | Matched filtering, time-delay estimation, anti-aliasing and decimation | Locate a textile registration mark and select a filter before reducing a sampling rate | [Notes](notes/en/10-signal-applications.md) · [Python](labs/en/10_signal_applications.py) |
+| 27–30 | [Linear and integer programming in the workshop](notes/en/14-linear-and-integer-programming.md) | Simplex pivots, dual certificates, prices, transport and branch-and-bound. | [Python](labs/en/14_planning_methods.py) |
+| 31–33 | [Optimisation under uncertainty](notes/en/15-optimisation-under-uncertainty.md) | Weighted projection, SQP, robust budgets, two-stage recourse and tail risk. | [Python](labs/en/14_planning_methods.py) |
+| 34–36 | [Mathematical foundations of machine learning](notes/en/16-mathematical-foundations-of-ml.md) | SVD and ridge, backpropagation through a two-layer classifier, gradient descent, calibration and decision costs. | [Python](labs/en/16_ml_foundations.py) |
+| 37–39 | [Applied probability and statistics for a winding line](notes/en/17-applied-probability-and-statistics.md) | Sampling units, finite-lot inspection, paired estimation, randomisation tests and experimental design. | [Python](labs/en/17_applied_statistics.py) |
 | Capstone | Bayesian updating and discrete resource allocation | Choose which of four batches to inspect in six minutes with one reagent vial | [Problem and solution](notes/en/04-inspection-capstone.md) · [Python](labs/en/04_inspection_capstone.py) |
 | Monitoring and feedback | Measurement error, Markov run lengths, Lyapunov and stochastic dynamics | Distinguish sensor noise from yarn variability and compute the value of a second inspection | [What changes when a control chart signals?](notes/en/11-monitoring-and-feedback.md) |
 | Mathematical foundations of HCLM | Information theory, readout geometry, feasible update directions, finite-sample risk | Find how much a representation can change at fixed predictions and which updates remain admissible | [The mathematics of Human-Centered Learning Mechanics](notes/en/12-hclm-mathematical-foundations.md) |
 | Weaving inspection case | Fourier analysis, Bayesian updating, discrete optimisation and exact binomial bounds | Allocate a twelve-minute stop and test whether the policy can be used in both speed regimes | [From a vibration trace to an auditable inspection decision](notes/en/13-hclm-decision-lab.md) · [Python](labs/en/13_hclm_decision_lab.py) |
+
+Follow the weights through a forward pass, a backward pass and one simultaneous update in [Lesson 35](https://kimphuctran.github.io/engineering-mathematics/notes/en/#lesson-35). Vary the learning rate in the [interactive gradient descent lab](https://kimphuctran.github.io/engineering-mathematics/labs/gradient-descent.html).
 
 ## Run the labs
 
@@ -65,6 +71,9 @@ python3 labs/en/08_digital_signal_processing.py
 python3 labs/en/10_signal_applications.py
 python3 labs/en/04_inspection_capstone.py
 python3 labs/en/13_hclm_decision_lab.py
+python3 labs/en/14_planning_methods.py
+python3 labs/en/16_ml_foundations.py
+python3 labs/en/17_applied_statistics.py
 ```
 
 The slide deck includes classroom questions, worked answers and teaching notes. The [figure generator](typesetting/build_figures.py) recreates the book illustrations with Matplotlib. To rebuild the English PowerPoint, install `python-pptx` and run `python3 slides/build_slides_en.py`. To rebuild the book, run `python3 typesetting/build_book.py --language en` with the dependencies listed in the [build script](typesetting/build_book.py).

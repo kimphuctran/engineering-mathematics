@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Gradient descent · Engineering Mathematics</title>
+  <style>
+    :root {
+      color: #172e35; background: #f5f7f5; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      --green: #08685a; --brick: #954321; --line: #cdd8d3; --muted: #465e60;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 76rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; }
+    header, .controls, .chain-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.5rem; }
+    header { justify-content: space-between; align-items: start; border-bottom: 1px solid var(--line); padding-bottom: 1.3rem; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -.045em; line-height: 1.14; }
+    h2 { font-size: clamp(1.25rem, 2.8vw, 1.7rem); line-height: 1.3; letter-spacing: -.025em; }
+    h3 { font-size: 1.05rem; line-height: 1.4; }
+    header p { color: var(--muted); margin-top: .55rem; }
+    label { display: block; font-size: .94rem; font-weight: 650; }
+    select, input, button { font: inherit; color: inherit; }
+    select { display: block; background: #fff; padding: .5rem 1.8rem .5rem .7rem; border: 1px solid #76908b; border-radius: .45rem; max-width: 100%; }
+    select:focus-visible, input:focus-visible, .scroll:focus-visible { outline: 3px solid #155cbb; outline-offset: 3px; }
+    input[type=range] { accent-color: var(--green); width: min(12rem, 68vw); min-height: 2.3rem; vertical-align: middle; }
+    output { font-variant-numeric: tabular-nums; }
+    .card { padding: clamp(1rem, 2.5vw, 1.6rem); background: white; border: 1px solid var(--line); border-radius: .85rem; min-width: 0; }
+    .controls { margin: 1.35rem 0 1rem; }
+    .rule { margin-top: .65rem; }
+    .model { font-variant-numeric: tabular-nums; }
+    .status { background: #e5f1ed; border-left: .25rem solid var(--green); padding: .8rem 1rem; margin: 1rem 0; }
+    .status strong { display: block; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+    canvas { width: 100%; height: 17rem; display: block; margin-top: .6rem; }
+    figcaption, .annotation { color: var(--muted); font-size: .94rem; margin-top: .55rem; }
+    .scroll { overflow-x: auto; overscroll-behavior-x: contain; margin-top: .75rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .34rem .45rem; text-align: right; white-space: nowrap; border-bottom: 1px solid #dfe6e2; }
+    th { font-size: .87rem; background: #edf3ef; }
+    tr:last-child td { border-bottom: none; }
+    .chain { margin-top: 1rem; }
+    .chain-controls { margin: .9rem 0; }
+    .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .methods section { border-top: 2px solid var(--line); padding-top: .7rem; min-width: 0; }
+    .formula { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; margin-top: .35rem; }
+    .formula strong { color: var(--green); }
+    @media (max-width: 52rem) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 38rem) { .methods { grid-template-columns: 1fr; } main { padding-top: 1.2rem; } canvas { height: 14rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1 data-text="title">Gradient descent</h1><p data-text="intro">Follow a quadratic optimisation step by step, then differentiate a shared weight in two directions.</p></div>
+      <div><label for="language" data-text="language">Language</label><select id="language"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></div>
+    </header>
+    <section aria-labelledby="iteration-title">
+      <div class="controls">
+        <div><h2 id="iteration-title" data-text="quadratic">Minimise a quadratic</h2><p class="model">f(x) = x², &nbsp; f′(x) = 2x, &nbsp; x₀ = 2</p></div>
+        <div><label for="rate" data-text="rate">Learning rate η</label>
+          <select id="rate">
+            <option value="0">0</option><option value="1" selected>1/4</option><option value="2">1/2</option>
+            <option value="3">3/4</option><option value="4">1</option><option value="5">5/4</option>
+          </select>
+        </div>
+        <div><label for="steps"><span data-text="steps">Updates</span> · <output id="step-value" for="steps">8</output></label>
+          <input type="range" min="0" max="12" value="8" id="steps" step="1">
+        </div>
+      </div>
+      <p class="rule" data-text="rule">Each update subtracts η times the current gradient. The multiplier 1 − 2η determines the whole trajectory.</p>
+      <div class="status" role="status" aria-atomic="true"><strong id="regime"></strong><span id="equation" class="model"></span></div>
+      <div class="layout">
+        <figure class="card">
+          <h3 data-text="trajectory">Iterate value by step</h3>
+          <canvas id="plot" role="img" aria-describedby="plot-caption"></canvas>
+          <figcaption id="plot-caption" data-text="caption">Points show x at each integer step. The dashed line marks the minimiser x = 0. Exact values appear in the table.</figcaption>
+        </figure>
+        <section class="card" aria-labelledby="table-title">
+          <h3 id="table-title" data-text="table">Exact iterations</h3>
+          <div class="scroll" tabindex="0" role="region" aria-labelledby="table-title"><table><thead><tr><th scope="col">k</th><th scope="col">xₖ</th><th scope="col">f′(xₖ)</th><th scope="col">f(xₖ)</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+      </div>
+    </section>
+    <section class="card chain" aria-labelledby="chain-title">
+      <h2 id="chain-title" data-text="chain">One weight used twice</h2>
+      <p class="rule" data-text="chain-intro">The same parameter w appears in two multiplications. Track both paths to obtain the derivative of the loss.</p>
+      <div class="chain-controls">
+        <div><label for="weight" data-text="weight">Shared weight w</label>
+          <select id="weight"><option value="-2">−1</option><option value="-1">−1/2</option><option value="0">0</option><option value="1" selected>1/2</option><option value="2">1</option><option value="3">3/2</option></select>
+        </div>
+        <p class="model">x = 2, &nbsp; t = 1, &nbsp; h = wx, &nbsp; y = wh, &nbsp; L = (y − t)²/2</p>
+      </div>
+      <p class="formula" id="values"></p>
+      <div class="methods" aria-live="polite">
+        <section><h3 data-text="forward">Forward differentiation</h3><p class="annotation" data-text="forward-note">Start with dw/dw = 1. The product rule combines both paths.</p><p class="formula" id="forward-1"></p><p class="formula" id="forward-2"></p><p class="formula"><strong id="forward-gradient"></strong></p></section>
+        <section><h3 data-text="reverse">Reverse differentiation</h3><p class="annotation" data-text="reverse-note">Send the output sensitivity back through each use of w, then add its two contributions.</p><p class="formula" id="reverse-1"></p><p class="formula" id="reverse-2"></p><p class="formula"><strong id="reverse-gradient"></strong></p></section>
+      </div>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const labels = {
+      en: {
+        title: "Gradient descent", intro: "Follow a quadratic optimisation step by step, then differentiate a shared weight in two directions.",
+        language: "Language", quadratic: "Minimise a quadratic", rate: "Learning rate η", steps: "Updates",
+        rule: "Each update subtracts η times the current gradient. The multiplier 1 − 2η determines the whole trajectory.",
+        trajectory: "Iterate value by step", caption: "Points show x at each integer step. The dashed line marks the minimiser x = 0. Exact values appear in the table.",
+        table: "Exact iterations", xAxis: "Step k", plotLabel: "Trajectory of the iterate x by step",
+        chain: "One weight used twice", "chain-intro": "The same parameter w appears in two multiplications. Track both paths to obtain the derivative of the loss.",
+        weight: "Shared weight w", forward: "Forward differentiation", reverse: "Reverse differentiation",
+        "forward-note": "Start with dw/dw = 1. The product rule combines both paths.",
+        "reverse-note": "Send the output sensitivity back through each use of w, then add its two contributions.",
+        regimes: ["No movement. The step size is zero.", "Convergence from one side. Each update halves the distance to zero.", "One-step convergence. The first update reaches the minimum.", "Oscillatory convergence. The sign alternates while the distance halves.", "Persistent oscillation. The sign alternates and the loss stays constant.", "Divergence. The sign alternates and the distance grows by a factor of 3/2."]
+      },
+      vi: {
+        title: "Phương pháp hạ gradient", intro: "Theo dõi từng bước tối ưu hàm bậc hai, rồi tính đạo hàm theo hai chiều khi dùng chung một trọng số.",
+        language: "Ngôn ngữ", quadratic: "Cực tiểu hóa hàm bậc hai", rate: "Tốc độ học η", steps: "Số bước cập nhật",
+        rule: "Mỗi bước lấy giá trị hiện tại trừ đi η lần gradient. Thừa số 1 − 2η quyết định toàn bộ dãy lặp.",
+        trajectory: "Giá trị của dãy lặp theo từng bước", caption: "Các điểm biểu diễn x tại mỗi bước nguyên. Đường nét đứt đánh dấu điểm cực tiểu x = 0. Bảng ghi các giá trị chính xác.",
+        table: "Bảng giá trị lặp chính xác", xAxis: "Bước k", plotLabel: "Đồ thị giá trị x theo từng bước lặp",
+        chain: "Một trọng số xuất hiện hai lần", "chain-intro": "Cùng tham số w xuất hiện trong hai phép nhân. Hãy lần theo cả hai đường tác động để tìm đạo hàm của tổn thất.",
+        weight: "Trọng số dùng chung w", forward: "Vi phân theo chiều thuận", reverse: "Vi phân theo chiều ngược",
+        "forward-note": "Bắt đầu từ dw/dw = 1. Quy tắc đạo hàm của tích kết hợp cả hai đường tác động.",
+        "reverse-note": "Truyền độ nhạy đầu ra ngược qua từng lần dùng w rồi cộng hai phần đóng góp.",
+        regimes: ["Đứng yên vì độ dài bước bằng không.", "Hội tụ từ một phía. Sau mỗi bước, khoảng cách đến không giảm một nửa.", "Hội tụ sau một bước. Lần cập nhật đầu tiên đạt cực tiểu.", "Hội tụ dao động. Dấu thay đổi xen kẽ và khoảng cách giảm một nửa.", "Dao động duy trì. Dấu thay đổi xen kẽ và tổn thất giữ nguyên.", "Phân kỳ. Dấu thay đổi xen kẽ và khoảng cách tăng gấp 3/2 sau mỗi bước."]
+      }
+    };
+    const byId = id => document.getElementById(id);
+    const language = byId("language");
+    const rate = byId("rate");
+    const steps = byId("steps");
+    const weight = byId("weight");
+    const plot = byId("plot");
+
+    // All iterates are dyadic rationals. Reduce by powers of two for an exact table.
+    function dyadic(numerator, denominator) {
+      if (numerator === 0n) return "0";
+      while (denominator > 1n && numerator % 2n === 0n) {
+        numerator /= 2n;
+        denominator /= 2n;
+      }
+      const sign = numerator < 0n ? "−" : "";
+      const magnitude = numerator < 0n ? -numerator : numerator;
+      return sign + magnitude.toString() + (denominator > 1n ? "/" + denominator.toString() : "");
+    }
+
+    function getIterates() {
+      const multiplier = BigInt(2 - Number(rate.value));
+      let numerator = 2n;
+      let denominator = 1n;
+      const records = [];
+      for (let k = 0; k <= Number(steps.value); k++) {
+        records.push({k, numerator, denominator, value: Number(numerator) / Number(denominator)});
+        numerator *= multiplier;
+        denominator *= 2n;
+      }
+      return records;
+    }
+
+    function drawPlot(records) {
+      const width = plot.clientWidth;
+      const height = plot.clientHeight;
+      if (!width || !height) return;
+      const ratio = window.devicePixelRatio || 1;
+      plot.width = Math.round(width * ratio);
+      plot.height = Math.round(height * ratio);
+      const ctx = plot.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const left = 51, top = 13, right = width - 12, bottom = height - 46;
+      const extent = Math.max(...records.map(row => Math.abs(row.value)));
+      const step = 10 ** Math.floor(Math.log10(extent));
+      const bound = Math.ceil(extent / step) * step;
+      const x = k => left + (right - left) * k / Math.max(1, records.length - 1);
+      const y = v => top + (bottom - top) * (1 - v / bound) / 2;
+      ctx.font = "13px system-ui, sans-serif";
+      ctx.textBaseline = "middle";
+      for (const value of [-bound, -bound / 2, 0, bound / 2, bound]) {
+        ctx.strokeStyle = value === 0 ? "#647b76" : "#dce4e0";
+        ctx.setLineDash(value === 0 ? [4, 4] : []);
+        ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
+        ctx.fillStyle = "#324d4c"; ctx.textAlign = "right";
+        ctx.fillText(value.toLocaleString(language.value, {maximumFractionDigits: 2}), left - 6, y(value));
+      }
+      ctx.setLineDash([]);
+      ctx.textAlign = "center";
+      const labelEvery = width < 380 && records.length > 9 ? 2 : 1;
+      for (const {k} of records) {
+        if (k % labelEvery === 0 || k === records.length - 1) ctx.fillText(String(k), x(k), bottom + 12);
+      }
+      ctx.fillText(labels[language.value].xAxis, (left + right) / 2, height - 9);
+      ctx.strokeStyle = "#08685a"; ctx.lineWidth = 2.5; ctx.beginPath();
+      records.forEach(({k, value}, index) => {
+        if (index === 0) ctx.moveTo(x(k), y(value)); else ctx.lineTo(x(k), y(value));
+      });
+      ctx.stroke();
+      ctx.fillStyle = "#08685a";
+      for (const {k, value} of records) {
+        ctx.beginPath(); ctx.arc(x(k), y(value), 3.7, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function renderIterations() {
+      const records = getIterates();
+      const last = records[records.length - 1];
+      byId("step-value").value = last.k;
+      byId("regime").textContent = labels[language.value].regimes[Number(rate.value)];
+      const factor = dyadic(BigInt(2 - Number(rate.value)), 2n);
+      byId("equation").textContent = "xₖ₊₁ = (" + factor + ") xₖ.   x(" + last.k + ") = " + dyadic(last.numerator, last.denominator) + ".";
+      const fragment = document.createDocumentFragment();
+      for (const {k, numerator, denominator} of records) {
+        const tr = document.createElement("tr");
+        const values = [k, dyadic(numerator, denominator), dyadic(2n * numerator, denominator), dyadic(numerator ** 2n, denominator ** 2n)];
+        for (const value of values) {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.append(td);
+        }
+        fragment.append(tr);
+      }
+      byId("rows").replaceChildren(fragment);
+      drawPlot(records);
+    }
+
+    function renderChain() {
+      const w = Number(weight.value) / 2, x = 2, t = 1;
+      const h = w * x, y = w * h, residual = y - t, loss = residual ** 2 / 2;
+      const slopeH = x, slopeY = h + w * slopeH, adjointH = residual * w;
+      const format = number => number.toLocaleString(language.value, {maximumFractionDigits: 6});
+      byId("values").textContent = "h = " + format(h) + ",   y = " + format(y) + ",   L = " + format(loss);
+      byId("forward-1").textContent = "dh/dw = x = " + format(slopeH);
+      byId("forward-2").textContent = "dy/dw = h + w(dh/dw) = " + format(slopeY);
+      byId("forward-gradient").textContent = "dL/dw = (y − t)(dy/dw) = " + format(residual * slopeY);
+      byId("reverse-1").textContent = "∂L/∂y = y − t = " + format(residual);
+      byId("reverse-2").textContent = "∂L/∂h = w(∂L/∂y) = " + format(adjointH);
+      byId("reverse-gradient").textContent = "dL/dw = h(∂L/∂y) + x(∂L/∂h) = " + format(h * residual + x * adjointH);
+    }
+
+    function renderLanguage() {
+      const lang = language.value;
+      document.documentElement.lang = lang;
+      document.title = labels[lang].title + " · " + (lang === "en" ? "Engineering Mathematics" : "Toán kỹ thuật");
+      document.querySelectorAll("[data-text]").forEach(node => {
+        node.textContent = labels[lang][node.dataset.text];
+      });
+      plot.setAttribute("aria-label", labels[lang].plotLabel);
+      renderIterations();
+      renderChain();
+    }
+
+    language.value = new URLSearchParams(location.search).get("lang") === "vi" ? "vi" : "en";
+    language.addEventListener("change", renderLanguage);
+    rate.addEventListener("change", renderIterations);
+    steps.addEventListener("input", renderIterations);
+    weight.addEventListener("change", renderChain);
+    new ResizeObserver(() => drawPlot(getIterates())).observe(plot);
+    renderLanguage();
+  </script>
+</body>
+</html>

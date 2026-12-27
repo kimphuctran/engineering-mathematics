@@ -10,7 +10,7 @@ This course follows that chain from measurement to inference, computation and de
 |---|---|
 | 2009 | Kim Phuc Tran first prepared the *Engineering Mathematics* lectures. |
 | 2009–2012 | Kim Phuc Tran taught the course. |
-| 2026 | Kim Phuc Tran revised and completed the teaching materials. This expanded English edition develops computer science, machine learning and digital signal processing with worked cases and reproducible practicals. |
+| 2026 | Kim Phuc Tran revised and completed the teaching materials. Both editions now share 39 numbered lessons and the same sequence of worked cases. The new treatments of optimisation, learning systems and statistical experiments belong to the 2026 revision. |
 
 ### How to study the book
 
@@ -22,8 +22,13 @@ The prerequisites are school algebra, elementary differentiation and familiarity
 | Discrete structures and computing | Lessons 6–10 and 16–18, plus the graph chapter | Certify an allocation, prove a search routine and account for time, memory and rounding. |
 | Machine learning | Lessons 3–5, 13–14 and 19–21, plus the chapter on optimisation for learning | Diagnose unstable regression, derive a gradient and evaluate performance on genuinely new runs. |
 | Digital signal processing | Lessons 17–20 and 22–26, plus the signal applications | Design a sampling scheme, explain filtering delay, detect spectral leakage and track a rotating machine across speeds. |
+| Workshop planning under uncertainty | Lessons 11–15 and 27–33 | Pivot a simplex basis, price one more machine-hour, then compare integer, robust and two-stage plans. |
+| Mathematical foundations of learning | Lessons 19–21 and 34–36 | Choose a spectral filter, backpropagate through a two-layer classifier, check the gradient and take a descent step. |
+| Applied probability and statistics | Lessons 1–5 and 37–39 | Distinguish repeated measurements from independent batches, compute a paired interval and test a change using the actual randomisation. |
 
 In each path, first solve a worked problem with its solution covered. Then change one quantity with physical meaning, such as a prior defect probability, a machine-hour budget or a shaft speed. Predict the direction of change before calculating. Finally, compare two methods on the same input. A primal and a dual value, a direct and a fast transform, or a hand calculation and an exact program make a stronger check than two displays of the same output.
+
+For a quick experiment, vary the learning rate in the [interactive gradient descent lab](https://kimphuctran.github.io/engineering-mathematics/labs/gradient-descent.html). Predict whether the error will change sign before displaying the next iterate. In Lesson 35 the same update is applied to an entire network after the backward pass.
 
 ### From chart design to controlled learning
 
