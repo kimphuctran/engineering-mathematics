@@ -4,6 +4,8 @@ An inspection station flags a component. How likely is it that the component is 
 
 This course follows that chain from measurement to inference, computation and decision. It starts with probability and statistics, discrete mathematics and optimisation. It then develops the mathematics of algorithms and machine learning and applies those ideas to digital signals. The worked examples are small enough to reproduce by hand. The accompanying Python programs extend the calculations to larger sets of inputs and show what changes when an assumption fails.
 
+The industrial application in the 2026 edition follows a coating roll from the first measurement to a release decision. Questions raised by my industrial partners led me to focus on SPC for nearly three years during my doctorate in Nantes. In the following two years I pursued quality control, predictive maintenance and industrial AI, first in Grenoble and then in Vannes. This experience also informed the technology portfolio I developed with my partners. [Industrial process monitoring and Six Sigma](20-spm-six-sigma.md)
+
 ### Course history
 
 | Period | Teaching and authorship |

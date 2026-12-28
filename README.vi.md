@@ -4,11 +4,11 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, ấn bản công bố năm 2026.
 
-[Đọc PDF tiếng Việt (140 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Đọc PDF tiếng Việt (148 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=dbc14dad0e43) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Đọc PDF tiếng Anh (152 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Đọc PDF tiếng Anh (159 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=8e1fc29628e0) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Xem slide (PDF)](slides/Engineering_Mathematics_VI.pdf) · [Mở mã Python](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs)
+[Tải bài giảng PowerPoint (47 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Xem slide (PDF)](slides/Engineering_Mathematics_VI.pdf) · [Mở mã Python](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs)
 
 [Mã nguồn LaTeX (tiếng Việt)](pdf/Engineering_Mathematics_VI_LaTeX.zip) · [Mã nguồn LaTeX (tiếng Anh)](pdf/Engineering_Mathematics_EN_LaTeX.zip)
 
@@ -23,6 +23,10 @@ Ba chương chuyên đề năm 2026 phát triển từ các nghiên cứu của 
 [Chuyên đề mạng bậc bốn ghép cặp](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#quartic-networks) trình bày một bài toán bốn biến có thể chứng minh cực tiểu toàn cục bằng tay. Kim Phuc Tran phát triển hướng nghiên cứu này trong giai đoạn 2009–2018, hoàn thiện bản thảo và [công bố trên arXiv](https://arxiv.org/abs/2612.26112v1) tháng 12 năm 2026.
 
 [Quá trình nghiên cứu tối ưu hóa từ năm 2009](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#optimisation-history) nối các công bố về thiết kế thống kê, vận hành công nghiệp và học có ràng buộc. [Bảng dữ liệu lịch sử (CSV)](data/optimisation-publications.csv)
+
+## SPM và Six Sigma trong công nghiệp
+
+Dùng trung bình và khoảng biến thiên của nhóm mẫu để phân biệt dịch chuyển tâm với thay đổi độ phân tán, ước lượng năng lực quá trình và đối chiếu tỷ lệ đạt ngay lần đầu với số lỗi trên từng cơ hội. Chuyên đề xuất phát từ công việc của tác giả với các đối tác công nghiệp. Chính những câu hỏi ấy đã khiến tác giả chọn đi sâu vào SPC trong gần ba năm làm tiến sĩ ở Nantes. Hai năm nghiên cứu tiếp theo tại Grenoble và Vannes được dành để phát triển các hướng kiểm soát chất lượng, bảo trì dự báo và AI công nghiệp. Những ứng dụng này là nền tảng cho đóng góp của tác giả trong việc tham gia thành lập một công ty và phát triển danh mục công nghệ riêng cùng các đối tác. [Giám sát quá trình bằng thống kê và Six Sigma](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#industrial-spm-six-sigma) · [Python](labs/en/20_spm_six_sigma.py) · [CSV](data/spm-thickness.csv)
 
 ## Các học phần đã giảng dạy tại Việt Nam
 

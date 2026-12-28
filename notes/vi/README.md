@@ -2,7 +2,7 @@
 
 **Kim Phuc Tran** · Biên soạn lần đầu năm 2009 và giảng dạy từ năm 2009 đến năm 2012. Biên tập và hoàn thiện trong giai đoạn 2014–2018. Hiệu đính, cập nhật và công bố năm 2026.
 
-[Đọc PDF tiếng Việt (140 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/) · [Mục lục tiếng Anh](../en/README.md)
+[Đọc PDF tiếng Việt (148 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=dbc14dad0e43) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/) · [Mục lục tiếng Anh](../en/README.md)
 
 | Phần | Nội dung |
 |---|---|
@@ -26,3 +26,4 @@
 | [Từ tín hiệu rung đến quyết định kiểm tra có thể kiểm chứng](13-hclm-decision-lab.md) | Trích biên độ 32 Hz, phân bổ mười hai phút kiểm tra và đánh giá rủi ro bỏ sót riêng theo tốc độ dệt. [Thực hành Python](../../labs/en/13_hclm_decision_lab.py) |
 | [Mạng bậc bốn ghép cặp](18-quartic-networks.md) | Chứng minh cực tiểu của hệ hai nút, so sánh bước Newton đầy đủ và bước giảm độ dài, chọn biến cho chứng chỉ tổng bình phương có hướng. [Python](../../labs/en/18_quartic_networks.py) |
 | [Quá trình nghiên cứu tối ưu hóa từ năm 2009](19-optimisation-research-record.md) | Các công trình, ngày công bố và câu hỏi nghiên cứu. [Dữ liệu lịch sử (CSV)](../../data/optimisation-publications.csv) |
+| [Giám sát quá trình bằng thống kê và Six Sigma](20-spm-six-sigma.md) | Dùng trung bình và khoảng biến thiên của nhóm mẫu để phân biệt dịch chuyển tâm với thay đổi độ phân tán, ước lượng năng lực quá trình và đối chiếu tỷ lệ đạt ngay lần đầu với số lỗi trên từng cơ hội. [Python](../../labs/en/20_spm_six_sigma.py) · [CSV](../../data/spm-thickness.csv) |

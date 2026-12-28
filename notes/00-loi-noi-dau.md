@@ -2,6 +2,8 @@
 
 Một máy kiểm tra vừa báo lỗi. Xác suất sản phẩm thực sự hỏng là bao nhiêu? Nếu tổ kiểm định chỉ còn sáu phút trong ca, nên kiểm tra lại những lô nào? Câu hỏi đầu đòi hỏi thông tin về tần suất lỗi và đặc tính của phép đo. Câu hỏi sau còn phụ thuộc vào thời gian, vật tư và tổn thất của từng lô. Học phần *Engineering Mathematics – Toán kỹ thuật* dùng các tình huống như vậy để nối ba nội dung thường được học riêng: xác suất và thống kê, toán rời rạc, và tối ưu hóa.
 
+Chuyên đề công nghiệp trong ấn bản 2026 theo dõi một cuộn vật liệu từ phép đo đầu tiên tới quyết định cho xuất xưởng. Những câu hỏi từ thực tiễn công nghiệp khiến tôi chọn đi sâu vào SPC trong gần ba năm làm tiến sĩ ở Nantes. Trong hai năm nghiên cứu tiếp theo, tại Grenoble rồi Vannes, tôi phát triển sâu hơn ba hướng: kiểm soát chất lượng, bảo trì dự báo và AI công nghiệp. Kinh nghiệm ấy cũng góp phần định hình danh mục công nghệ riêng mà tôi phát triển cùng các đối tác. [Giám sát quá trình bằng thống kê và Six Sigma](vi/20-spm-six-sigma.md)
+
 ### Lịch sử biên soạn và giảng dạy
 
 | Thời gian | Công việc |

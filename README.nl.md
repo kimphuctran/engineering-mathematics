@@ -34,9 +34,9 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | 37–39 | [Toegepaste kansrekening en statistiek](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lees de Engelse pdf (152 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lees de Engelse pdf (159 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=8e1fc29628e0) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lees de Vietnamese pdf (140 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lees de Vietnamese pdf (148 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=dbc14dad0e43) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 
@@ -47,3 +47,5 @@ Drie hoofdstukken uit 2026 verbinden het onderzoek van Kim Phuc Tran naar meetfo
 [Meting en terugkoppeling](notes/en/11-monitoring-and-feedback.md) · [Wiskundige grondslagen van HCLM](notes/en/12-hclm-mathematical-foundations.md) · [Weefinspectie](notes/en/13-hclm-decision-lab.md)
 
 Een [uitgewerkte studie van gekoppelde vierdegraadsnetwerken](https://kimphuctran.github.io/engineering-mathematics/notes/en/#quartic-networks) verbindt Newton-iteraties met certificaten van globale optimaliteit.
+
+De industriële casus verbindt regelkaarten voor het gemiddelde en de spreidingsbreedte met procescapabiliteit, het aandeel producten dat bij de eerste keuring slaagt en het aantal defecten per miljoen mogelijkheden. [SPM & Six Sigma (EN)](https://kimphuctran.github.io/engineering-mathematics/notes/en/#industrial-spm-six-sigma) · [Tiếng Việt](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#industrial-spm-six-sigma)

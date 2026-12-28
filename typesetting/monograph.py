@@ -68,9 +68,9 @@ def prepare(directory, language, sources):
         # Short running titles leave a clear gutter between the heading and the folio.
         heads = {
             "en": {9: "Industrial signal processing", 14: "Inspection planning",
-                   18: "Certifying paired quartic networks"},
+                   18: "Certifying paired quartic networks", 20: "Industrial process monitoring and Six Sigma"},
             "vi": {9: "Xử lý tín hiệu công nghiệp", 14: "Lập kế hoạch kiểm tra",
-                   18: "Chứng nhận cực tiểu của mạng bậc bốn"},
+                   18: "Chứng nhận cực tiểu của mạng bậc bốn", 20: "Giám sát quá trình và Six Sigma"},
         }
         if i in heads[language]:
             tex = tex.replace("\n", "\n\\chaptermark{" + heads[language][i] + "}\n", 1)

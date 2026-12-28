@@ -1,7 +1,7 @@
 """Rebuild the editable slides: install python-pptx then run this file."""
 from pathlib import Path
 
-from research_cases import VIETNAMESE
+from research_cases import VIETNAMESE, INDUSTRIAL_HISTORY, render_industrial_history
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -271,6 +271,8 @@ def build():
     for n, data in enumerate(LESSONS, 1):
         lecture_pair(prs, n, data)
     for data in VIETNAMESE:
+        if data.get("industrial_history"):
+            render_industrial_history(base(prs, WHITE), INDUSTRIAL_HISTORY["vi"], text, data_table, notes)
         lecture_pair(prs, None, data)
     output = Path(__file__).with_name("Engineering_Mathematics_VI.pptx")
     prs.save(output)

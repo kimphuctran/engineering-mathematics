@@ -2,7 +2,7 @@
 
 **Kim Phuc Tran** · First prepared in 2009 and taught from 2009 to 2012. Edited and completed in 2014–2018. Revised, updated and published in 2026.
 
-[Read the English PDF (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
+[Read the English PDF (159 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=8e1fc29628e0) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/) · [Python practicals](../../labs/en/)
 
 ## Contents
 
@@ -28,3 +28,4 @@
 | [From a vibration trace to an auditable inspection decision](13-hclm-decision-lab.md) | Allocate limited inspection time and audit the frozen rule in each speed regime. [Python lab](../../labs/en/13_hclm_decision_lab.py) |
 | [Paired quartic networks](18-quartic-networks.md) | Certify the minimum of a two-site system, compare full and damped Newton steps, and select the variables of a directed sum-of-squares block. [Python](../../labs/en/18_quartic_networks.py) |
 | [Optimisation research from 2009 onwards](19-optimisation-research-record.md) | Dated publications, research questions and methods. [Historical data (CSV)](../../data/optimisation-publications.csv) |
+| [Industrial process monitoring and Six Sigma](20-spm-six-sigma.md) | Use subgroup means and ranges to distinguish a shift from a change in spread, estimate capability, and reconcile first-pass yield with defect opportunities. [Python](../../labs/en/20_spm_six_sigma.py) · [CSV](../../data/spm-thickness.csv) |

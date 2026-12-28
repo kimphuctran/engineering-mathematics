@@ -98,7 +98,8 @@ def add_navigation_and_links(page):
       const entries = [];
       const sections = [...document.querySelectorAll('article')];
       const namedUnits = {'18-quartic-networks.md':'quartic-networks',
-                          '19-optimisation-research-record.md':'optimisation-history'};
+                          '19-optimisation-research-record.md':'optimisation-history',
+                          '20-spm-six-sigma.md':'industrial-spm-six-sigma'};
       const byFile = new Map(sections.map((s, i) => [s.dataset.file,
         namedUnits[s.dataset.file.split('/').pop()] || 'unit-'+i]));
       for (const [i, section] of sections.entries()) {
@@ -162,7 +163,7 @@ def main():
              "16-mathematical-foundations-of-ml", "17-applied-probability-and-statistics",
              "04-inspection-capstone", "11-monitoring-and-feedback",
              "12-hclm-mathematical-foundations", "13-hclm-decision-lab", "18-quartic-networks",
-             "19-optimisation-research-record"]
+             "19-optimisation-research-record", "20-spm-six-sigma"]
     vietnamese_core = {"00": "00-loi-noi-dau", "01": "01-xac-suat-thong-ke",
                        "02": "02-toan-roi-rac", "03": "03-toi-uu-hoa",
                        "04": "04-bai-tap-tong-hop"}

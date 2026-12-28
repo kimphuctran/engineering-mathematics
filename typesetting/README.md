@@ -1,6 +1,6 @@
 # Building Engineering Mathematics
 
-The English and Vietnamese books use the Springer Nature monograph class, SNmono, for the author's public teaching edition. Both use a 170 × 244 mm page, a 124 × 191 mm text area, Liberation Serif for prose and embedded mathematical fonts. The downloadable LaTeX projects include all 20 text units and seven figures for their respective editions.
+The English and Vietnamese books use the Springer Nature monograph class, SNmono, for the author's public teaching edition. Both use a 170 × 244 mm page, a 124 × 191 mm text area, Liberation Serif for prose and embedded mathematical fonts. The downloadable LaTeX projects include all 21 text units and eight figures for their respective editions.
 
 ## Compile a downloaded LaTeX project
 

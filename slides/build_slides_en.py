@@ -6,7 +6,7 @@ from pptx.dml.color import RGBColor
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
 from english_extensions import CASES
-from research_cases import ENGLISH
+from research_cases import ENGLISH, INDUSTRIAL_HISTORY, render_industrial_history
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
@@ -349,6 +349,8 @@ def build():
         if data["number"] in (25, 26):
             signal_chart(prs, data["number"])
     for data in ENGLISH:
+        if data.get("industrial_history"):
+            render_industrial_history(base(prs, WHITE), INDUSTRIAL_HISTORY["en"], text, data_table, notes)
         lecture_pair(prs, None, data)
     output = Path(__file__).with_name("Engineering_Mathematics_EN.pptx")
     prs.save(output)

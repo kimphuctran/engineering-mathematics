@@ -34,9 +34,9 @@ Les supports ci-dessous sont en anglais. La [version vietnamienne](README.vi.md)
 | 37–39 | [Probabilités et statistique appliquées](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Synthèse | [Planification des inspections](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lire le PDF en anglais (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lire le PDF en anglais (159 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=8e1fc29628e0) · [Télécharger le PDF en anglais](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lire les chapitres en anglais en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lire le PDF en vietnamien (140 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lire le PDF en vietnamien (148 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=dbc14dad0e43) · [Télécharger le PDF en vietnamien](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lire les chapitres en vietnamien en ligne](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Diaporama modifiable (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 
@@ -47,3 +47,5 @@ Les trois chapitres ajoutés en 2026 relient les travaux de Kim Phuc Tran sur le
 [Mesure et rétroaction](notes/en/11-monitoring-and-feedback.md) · [Fondements mathématiques de HCLM](notes/en/12-hclm-mathematical-foundations.md) · [Étude de cas en tissage](notes/en/13-hclm-decision-lab.md)
 
 Une [étude de réseaux quartiques](https://kimphuctran.github.io/engineering-mathematics/notes/en/#quartic-networks) relie les itérations de Newton aux certificats d’optimalité globale.
+
+Le cas industriel relie les cartes de contrôle de la moyenne et de l’étendue à la capabilité, au rendement au premier passage et au nombre de défauts par million d’opportunités. [SPM & Six Sigma (EN)](https://kimphuctran.github.io/engineering-mathematics/notes/en/#industrial-spm-six-sigma) · [Tiếng Việt](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#industrial-spm-six-sigma)

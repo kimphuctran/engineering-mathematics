@@ -4,11 +4,11 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-[Read the English PDF (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Read the English PDF (159 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=8e1fc29628e0) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Read the Vietnamese PDF (140 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Read the Vietnamese PDF (148 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=dbc14dad0e43) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [View the slides (PDF)](slides/Engineering_Mathematics_EN.pdf) · [Browse the English Python labs](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs/en)
+[Download the teaching slides (93 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [View the slides (PDF)](slides/Engineering_Mathematics_EN.pdf) · [Browse the English Python labs](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs/en)
 
 [LaTeX source (English)](pdf/Engineering_Mathematics_EN_LaTeX.zip) · [LaTeX source (Tiếng Việt)](pdf/Engineering_Mathematics_VI_LaTeX.zip)
 
@@ -25,6 +25,10 @@ Kim Phuc Tran's research on measurement error in control charts and observable c
 The [paired quartic network study](https://kimphuctran.github.io/engineering-mathematics/notes/en/#quartic-networks) gives a four-variable energy whose global minimum students can prove by hand. Tran developed this research direction in 2009–2018 and completed the [research manuscript](https://arxiv.org/abs/2612.26112v1) for its December 2026 release.
 
 [Optimisation research from 2009 onwards](https://kimphuctran.github.io/engineering-mathematics/notes/en/#optimisation-history) connects published research on statistical design, industrial optimisation and constrained learning. [Publication data (CSV)](data/optimisation-publications.csv)
+
+## Industrial SPM and Six Sigma
+
+Use subgroup means and ranges to distinguish a shift from a change in spread, estimate capability, and reconcile first-pass yield with defect opportunities. This worked case draws on the author's collaborations with industrial partners. These questions led him to focus on SPC for nearly three years during his PhD in Nantes. He pursued quality control, predictive maintenance and industrial AI over the following two years at Grenoble and Vannes. These applications informed his contribution to founding a company and the technology portfolio he has developed with his partners. [Industrial process monitoring and Six Sigma](https://kimphuctran.github.io/engineering-mathematics/notes/en/#industrial-spm-six-sigma) · [Python](labs/en/20_spm_six_sigma.py) · [CSV](data/spm-thickness.csv)
 
 ## Courses taught in Vietnam
 
