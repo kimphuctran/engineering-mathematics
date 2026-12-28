@@ -4,9 +4,9 @@
 
 **Kim Phuc Tran** · Bài giảng tiếng Việt, ấn bản công bố năm 2026.
 
-[Đọc PDF tiếng Việt (140 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Đọc PDF tiếng Việt (140 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Tải PDF tiếng Việt](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Đọc từng chương tiếng Việt trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
-[Đọc PDF tiếng Anh (152 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Đọc PDF tiếng Anh (152 trang)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Tải PDF tiếng Anh](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Đọc từng chương tiếng Anh trực tuyến](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
 [Tải bài giảng PowerPoint (40 trang chiếu)](slides/Engineering_Mathematics_VI.pptx) · [Xem slide (PDF)](slides/Engineering_Mathematics_VI.pdf) · [Mở mã Python](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs)
 
@@ -24,15 +24,25 @@ Ba chương chuyên đề năm 2026 phát triển từ các nghiên cứu của 
 
 [Quá trình nghiên cứu tối ưu hóa từ năm 2009](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#optimisation-history) nối các công bố về thiết kế thống kê, vận hành công nghiệp và học có ràng buộc. [Bảng dữ liệu lịch sử (CSV)](data/optimisation-publications.csv)
 
-## Lịch sử biên soạn, giảng dạy và biên tập
+## Các học phần đã giảng dạy tại Việt Nam
 
-Toán kỹ thuật là một trong những học phần Kim Phuc Tran xây dựng từ năm 2009 đến hết tháng 8 năm 2018, trước khi bắt đầu công tác tại ENSAIT vào tháng 9 năm 2018. Ông dạy toán ứng dụng cho sinh viên kỹ thuật tại Việt Nam, sau đó dạy Python và học máy tại Université Bretagne Sud. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+Từ năm 2009 đến năm 2018, tôi giảng dạy các học phần sau tại Trường Đại học Phan Châu Trinh (PCT) và Trường Đại học Đông Á (UDA).
+
+- [Toán kỹ thuật](https://github.com/kimphuctran/engineering-mathematics)
+- [Lý thuyết mạch](https://github.com/kimphuctran/automatic-control-theory/tree/master/circuit-theory)
+- [Lý thuyết điều khiển tự động](https://github.com/kimphuctran/automatic-control-theory)
+- [Thiết bị điều khiển tự động công nghiệp](https://github.com/kimphuctran/industrial-automatic-control-devices)
+- [Xử lý tín hiệu số và ứng dụng trong viễn thông (bao gồm lý thuyết thông tin)](https://github.com/kimphuctran/digital-signal-processing-telecommunications)
+
+[Quá trình giảng dạy, mục 1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
+## Lịch sử biên soạn, giảng dạy và biên tập
 
 | Thời gian | Công việc |
 |---|---|
 | 2009 | Kim Phuc Tran biên soạn bài giảng *Engineering Mathematics* lần đầu. |
 | 2009–2012 | Kim Phuc Tran giảng dạy học phần. |
-| 2014–2018 | Kim Phuc Tran biên tập và hoàn thiện giáo trình trước khi gia nhập ENSAIT. |
+| 2014–2018 | Kim Phuc Tran biên tập và hoàn thiện giáo trình. |
 | 2026 | Kim Phuc Tran trau chuốt bản thảo, cập nhật một số nội dung theo thực tiễn đương thời và công bố giáo trình bằng tiếng Anh và tiếng Việt. |
 
 ## Chọn nội dung học

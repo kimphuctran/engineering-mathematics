@@ -8,7 +8,7 @@ Một máy kiểm tra vừa báo lỗi. Xác suất sản phẩm thực sự h�
 |---|---|
 | 2009 | Kim Phuc Tran biên soạn bài giảng *Engineering Mathematics* lần đầu. |
 | 2009–2012 | Kim Phuc Tran giảng dạy học phần. |
-| 2014–2018 | Kim Phuc Tran biên tập và hoàn thiện giáo trình trước khi gia nhập ENSAIT. |
+| 2014–2018 | Kim Phuc Tran biên tập và hoàn thiện giáo trình. |
 | 2026 | Kim Phuc Tran trau chuốt bản thảo, cập nhật một số nội dung theo thực tiễn đương thời và công bố giáo trình bằng tiếng Anh và tiếng Việt. |
 
 ### Cách học với bộ tài liệu

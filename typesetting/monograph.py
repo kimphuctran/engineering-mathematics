@@ -15,10 +15,10 @@ GITHUB = "https://github.com/kimphuctran/engineering-mathematics/blob/master/"
 LOCAL = {
     "en": ("Engineering Mathematics", "Probability, statistics, discrete mathematics and optimisation",
            "English edition, December 2026",
-           r"First prepared in 2009\\Taught at Dong A University, 2009--2012\\Edited and completed in 2014--2018\\Final editorial polish, selected updates and public release in 2026"),
+           r"First prepared in 2009\\Taught from 2009 to 2012\\Edited and completed in 2014--2018\\Final editorial polish, selected updates and public release in 2026"),
     "vi": ("Toán kỹ thuật", "Xác suất, thống kê, toán rời rạc và tối ưu hóa",
            "Ấn bản tiếng Việt, tháng 12 năm 2026",
-           r"Biên soạn năm 2009\\Giảng dạy tại Đại học Đông Á, 2009--2012\\Biên tập và hoàn thiện trong giai đoạn 2014--2018\\Trau chuốt, cập nhật một số nội dung và công bố năm 2026"),
+           r"Biên soạn năm 2009\\Giảng dạy từ năm 2009 đến năm 2012\\Biên tập và hoàn thiện trong giai đoạn 2014--2018\\Trau chuốt, cập nhật một số nội dung và công bố năm 2026"),
 }
 
 

@@ -4,9 +4,9 @@ English · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · [Neder
 
 **Kim Phuc Tran** · Probability and Statistics, Discrete Mathematics and Optimisation
 
-[Read the English PDF (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Read the English PDF (152 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Download the English PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Read the English chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Read the Vietnamese PDF (140 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Read the Vietnamese PDF (140 pages)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Download the Vietnamese PDF](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Read the Vietnamese chapters online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Download the teaching slides (86 slides, PowerPoint)](slides/Engineering_Mathematics_EN.pptx) · [View the slides (PDF)](slides/Engineering_Mathematics_EN.pdf) · [Browse the English Python labs](https://github.com/kimphuctran/engineering-mathematics/tree/master/labs/en)
 
@@ -26,15 +26,25 @@ The [paired quartic network study](https://kimphuctran.github.io/engineering-mat
 
 [Optimisation research from 2009 onwards](https://kimphuctran.github.io/engineering-mathematics/notes/en/#optimisation-history) connects published research on statistical design, industrial optimisation and constrained learning. [Publication data (CSV)](data/optimisation-publications.csv)
 
-## Course history
+## Courses taught in Vietnam
 
-Engineering Mathematics was part of the teaching material Kim Phuc Tran developed from 2009 to August 2018, before joining ENSAIT in September 2018. He first taught applied mathematics to engineering students in Vietnam and later taught Python and machine learning at Université Bretagne Sud. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+From 2009 to 2018, I taught the following courses at Phan Chau Trinh University (PCT) and Dong A University (UDA).
+
+- [Engineering Mathematics](https://github.com/kimphuctran/engineering-mathematics)
+- [Circuit Theory](https://github.com/kimphuctran/automatic-control-theory/tree/master/circuit-theory)
+- [Automatic Control Theory](https://github.com/kimphuctran/automatic-control-theory)
+- [Industrial Automatic Control Devices](https://github.com/kimphuctran/industrial-automatic-control-devices)
+- [Digital Signal Processing and Telecommunications (including information theory)](https://github.com/kimphuctran/digital-signal-processing-telecommunications)
+
+[Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
+## Course history
 
 | Period | Contribution by Kim Phuc Tran |
 |---|---|
 | 2009 | First prepared the Engineering Mathematics lectures. |
 | 2009–2012 | Taught the course. |
-| 2014–2018 | Kim Phuc Tran edited the manuscript and brought the textbook to completion before joining ENSAIT. |
+| 2014–2018 | Kim Phuc Tran edited the manuscript and brought the textbook to completion. |
 | 2026 | Kim Phuc Tran polished the text, updated selected topics to reflect current practice and published the English and Vietnamese editions. |
 
 The foreword records the course history and includes further reading. [Read the foreword](notes/en/00-foreword.md)

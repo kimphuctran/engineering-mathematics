@@ -2,9 +2,21 @@
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Français](README.fr.md) · Nederlands
 
-**Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide het leerboek tussen **2014 en 2018**, voordat hij bij ENSAIT in dienst trad. In **2026** verfijnde hij de tekst, actualiseerde hij enkele onderwerpen in het licht van de huidige praktijk en publiceerde hij de Engelse en Vietnamese edities.
+**Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide het leerboek tussen **2014 en 2018**. In **2026** verfijnde hij de tekst, actualiseerde hij enkele onderwerpen in het licht van de huidige praktijk en publiceerde hij de Engelse en Vietnamese edities.
 
-Deze cursus maakte deel uit van het onderwijs dat Kim Phuc Tran van 2009 tot en met augustus 2018 ontwikkelde. Hij gaf eerst toegepaste wiskunde aan ingenieursstudenten in Vietnam en later Python en machine learning aan de Université Bretagne Sud. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+## Vakken in Vietnam
+
+Van 2009 tot 2018 gaf ik aan Phan Chau Trinh University (PCT) en Dong A University (UDA) de volgende vakken.
+
+- [Technische wiskunde](https://github.com/kimphuctran/engineering-mathematics)
+- [Schakelingstheorie](https://github.com/kimphuctran/automatic-control-theory/tree/master/circuit-theory)
+- [Regeltechniek](https://github.com/kimphuctran/automatic-control-theory)
+- [Industriële regelapparatuur](https://github.com/kimphuctran/industrial-automatic-control-devices)
+- [Digitale signaalverwerking en telecommunicatie (inclusief informatietheorie)](https://github.com/kimphuctran/digital-signal-processing-telecommunications)
+
+[Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
+## Lesmateriaal
 
 Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md) is ook beschikbaar. De Engelse en Vietnamese edities bevatten elk 39 genummerde lessen, verdiepende hoofdstukken en industriële casussen. In de casus over partijen combineren studenten de regel van Bayes met discrete optimalisatie om te bepalen welke partijen ze binnen zes minuten kunnen inspecteren.
 
@@ -22,9 +34,9 @@ Het lesmateriaal hieronder is in het Engels. De [Vietnamese editie](README.vi.md
 | 37–39 | [Toegepaste kansrekening en statistiek](notes/en/17-applied-probability-and-statistics.md) | [Python](labs/en/17_applied_statistics.py) |
 | Casus | [Inspecties plannen](notes/en/04-inspection-capstone.md) | [Python](labs/en/04_inspection_capstone.py) |
 
-[Lees de Engelse pdf (152 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=f417da05069d) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
+[Lees de Engelse pdf (152 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_EN.pdf?rev=1594379b475a) · [Download de Engelse pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_EN.pdf) · [Lees de Engelse hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/en/)
 
-[Lees de Vietnamese pdf (140 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=cd149e472a1b) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
+[Lees de Vietnamese pdf (140 pagina’s)](https://kimphuctran.github.io/engineering-mathematics/pdf/Engineering_Mathematics_VI.pdf?rev=2fea964f212b) · [Download de Vietnamese pdf](https://github.com/kimphuctran/engineering-mathematics/raw/refs/heads/master/pdf/Engineering_Mathematics_VI.pdf) · [Lees de Vietnamese hoofdstukken online](https://kimphuctran.github.io/engineering-mathematics/notes/vi/)
 
 [Bewerkbare collegeslides (PowerPoint)](slides/Engineering_Mathematics_EN.pptx)
 

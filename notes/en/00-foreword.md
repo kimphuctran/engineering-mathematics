@@ -10,7 +10,7 @@ This course follows that chain from measurement to inference, computation and de
 |---|---|
 | 2009 | Kim Phuc Tran first prepared the *Engineering Mathematics* lectures. |
 | 2009–2012 | Kim Phuc Tran taught the course. |
-| 2014–2018 | Kim Phuc Tran edited the manuscript and brought the textbook to completion before joining ENSAIT. |
+| 2014–2018 | Kim Phuc Tran edited the manuscript and brought the textbook to completion. |
 | 2026 | Kim Phuc Tran polished the text, updated selected topics to reflect current practice and published the English and Vietnamese editions. |
 
 ### How to study the book

@@ -7,7 +7,7 @@
 * {box-sizing: border-box}
 body {max-width: 80ch; margin: auto; padding: 2rem clamp(1rem, 3vw, 2rem) 4rem}
 header {border-top: .22rem solid var(--accent); padding-top: 1.5rem}
-header h1 {margin: 0; font-size: clamp(2.1rem, 7vw, 3.2rem)}
+header h1 {color: #226E93; margin: 0; font-size: clamp(2.1rem, 7vw, 3.2rem)}
 h1, h2, h3, h4, .toc-title {line-height: 1.25; color: #232b2e}
 h1, h2, h3, h4, .toc-title {font-family: "Liberation Serif", Georgia, serif}
 header p,nav,th,.back {font-family: "Liberation Sans", Arial, sans-serif}
