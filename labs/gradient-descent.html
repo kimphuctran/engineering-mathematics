@@ -66,8 +66,8 @@
     </header>
     
 <div class="lab-brief">
-<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Choose a step size that reduces the loss even when the iterate crosses zero.</div><div class="lab-step"><span class="lab-label">Try it</span>Compare η = 3/4, 1 and 5/4 over eight steps. Track both the sign of x and its squared value.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A sign change alone does not imply divergence. The magnitude of 1 − 2η determines whether the error shrinks.</div></div>
-<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Chọn bước học làm giảm hàm mất mát ngay cả khi giá trị lặp đi qua điểm 0.</div><div class="lab-step"><span class="lab-label">Thử làm</span>So sánh η = 3/4, 1 và 5/4 qua tám bước. Theo dõi cả dấu của x và giá trị x².</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Đổi dấu chưa đủ để kết luận phân kỳ. Độ lớn của 1 − 2η quyết định sai lệch có giảm dần hay không.</div></div>
+<div lang="en"><div class="lab-step"><span class="lab-label">Purpose</span>Choose a step size that reduces the loss even when the iterate crosses zero.</div><div class="lab-step"><span class="lab-label">Practical objective</span>Compare η = 3/4, 1 and 5/4 over eight steps. Track both the sign of x and its squared value.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A sign change alone does not imply divergence. The magnitude of 1 − 2η determines whether the error shrinks.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục đích</span>Chọn bước học làm giảm hàm mất mát ngay cả khi giá trị lặp đi qua điểm 0.</div><div class="lab-step"><span class="lab-label">Mục tiêu thực hành</span>So sánh η = 3/4, 1 và 5/4 qua tám bước. Theo dõi cả dấu của x và giá trị x².</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Đổi dấu chưa đủ để kết luận phân kỳ. Độ lớn của 1 − 2η quyết định sai lệch có giảm dần hay không.</div></div>
 </div>
 <section aria-labelledby="iteration-title">
       <div class="controls">
@@ -101,8 +101,8 @@
       <p class="rule" data-text="chain-intro">The same parameter w appears in two multiplications. Track both paths to obtain the derivative of the loss.</p>
       
 <div class="lab-brief">
-<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Check the derivative of a weight shared across two operations.</div><div class="lab-step"><span class="lab-label">Try it</span>Compare w = 1/2 and −1/2. Verify that both methods agree and identify both contributions.</div><div class="lab-step"><span class="lab-label">Why it matters</span>The loss can be identical while the gradient changes sign. Omitting either path gives the wrong update.</div></div>
-<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Kiểm tra đạo hàm theo trọng số dùng chung trong hai phép nhân.</div><div class="lab-step"><span class="lab-label">Thử làm</span>So sánh w = 1/2 và −1/2. Đối chiếu kết quả hai phương pháp và xác định đóng góp của từng nhánh.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Hàm mất mát có thể giữ nguyên trong khi gradient đổi dấu. Bỏ sót một nhánh sẽ làm sai bước cập nhật.</div></div>
+<div lang="en"><div class="lab-step"><span class="lab-label">Purpose</span>Check the derivative of a weight shared across two operations.</div><div class="lab-step"><span class="lab-label">Practical objective</span>Compare w = 1/2 and −1/2. Verify that both methods agree and identify both contributions.</div><div class="lab-step"><span class="lab-label">Why it matters</span>The loss can be identical while the gradient changes sign. Omitting either path gives the wrong update.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục đích</span>Kiểm tra đạo hàm theo trọng số dùng chung trong hai phép nhân.</div><div class="lab-step"><span class="lab-label">Mục tiêu thực hành</span>So sánh w = 1/2 và −1/2. Đối chiếu kết quả hai phương pháp và xác định đóng góp của từng nhánh.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Hàm mất mát có thể giữ nguyên trong khi gradient đổi dấu. Bỏ sót một nhánh sẽ làm sai bước cập nhật.</div></div>
 </div>
 <div class="chain-controls">
         <div><label for="weight" data-text="weight">Shared weight w</label>
