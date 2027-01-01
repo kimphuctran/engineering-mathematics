@@ -4,6 +4,16 @@
 
 **Kim Phuc Tran** schreef de eerste versie van deze cursus in **2009**, doceerde het vak van **2009 tot 2012** en redigeerde en voltooide het leerboek tussen **2014 en 2018**. In **2026** verfijnde hij de tekst, actualiseerde hij enkele onderwerpen in het licht van de huidige praktijk en publiceerde hij de Engelse en Vietnamese edities.
 
+## Drie waarschuwingen, twaalf minuten. Welke stof controleer je?
+
+Tijdens een productiestop kost de controle van partij A 7 minuten en levert die naar verwachting 7 punten op. Voor B en C kost de controle elk 6 minuten en levert ze elk 5 punten op.
+
+[![Met A blijven 5 van de 12 minuten over en is de verwachte opbrengst 7 punten. B en C samen kosten 12 minuten en leveren naar verwachting 10 punten op.](teaching-figures/inspect-time.nl.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=nl#inspect-time)
+
+Vergelijk A met B en C samen. Welke combinaties kun je kiezen als je één minuut extra krijgt?
+
+[Bekijk de figuur](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=nl#inspect-time) · [Probeer de oefening in het Engels](https://kimphuctran.github.io/engineering-mathematics/notes/en/#unit-17)
+
 ## Vakken in Vietnam
 
 Van 2009 tot 2018 gaf ik aan Phan Chau Trinh University (PCT) en Dong A University (UDA) de volgende vakken.

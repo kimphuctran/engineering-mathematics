@@ -16,6 +16,16 @@ The parallel English and Vietnamese textbooks each have 39 numbered lessons, spe
 
 To study vibration monitoring, work through sampling, filters, Fourier transforms and feature extraction in Lessons 22–26. The synthetic motor experiment compares a fixed 32 Hz feature with one that tracks twice the shaft frequency. For implementation and inference, use the computer science, matrix geometry and optimisation chapters alongside the signal practicals.
 
+## Three alarms, twelve minutes. Which fabric should you inspect?
+
+A mill has a short production break. Checking batch A takes 7 minutes for an expected gain of 7 units. B and C each take 6 minutes for a gain of 5.
+
+[![In 12 minutes, inspecting A earns 7 expected units and leaves 5 minutes unused. Inspecting B and C takes all 12 minutes and earns 10 units.](teaching-figures/inspect-time.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=en#inspect-time)
+
+Compare A with B and C together. Then allow one extra minute and see which combinations become possible.
+
+[View the figure](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=en#inspect-time) · [Try the exercise](https://kimphuctran.github.io/engineering-mathematics/notes/en/#unit-17)
+
 ## From statistical process monitoring to HCLM
 
 Kim Phuc Tran's research on measurement error in control charts and observable changes in learning systems anchors the 2026 revision. Start with repeated yarn measurements, derive a waiting-time distribution, and ask what a fixed predictor can actually observe. In the final weaving case, a rule that maximises expected benefit for the shift must also satisfy a finite-sample limit on missed faults in each operating regime. All case data are synthetic.

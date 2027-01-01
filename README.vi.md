@@ -14,6 +14,16 @@
 
 Hai bản có cùng 39 bài đánh số cùng các chuyên đề và bài tập tổng hợp. Mỗi chủ đề dùng cùng dữ liệu và quy ước ký hiệu để người đọc có thể đổi ngôn ngữ khi học.
 
+## Ba cảnh báo, chỉ có 12 phút. Bạn sẽ kiểm tra lô vải nào?
+
+Trong lúc máy dệt tạm dừng, kiểm tra lô A mất 7 phút và dự kiến mang lại 7 điểm lợi ích. Mỗi lô B và C cần 6 phút và mang lại 5 điểm.
+
+[![Kiểm tra A cho 7 điểm kỳ vọng và còn dư 5 phút. Kiểm tra B và C vừa đủ 12 phút và cho tổng cộng 10 điểm kỳ vọng.](teaching-figures/inspect-time.vi.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=vi#inspect-time)
+
+So sánh phương án chỉ kiểm tra A với phương án kiểm tra cả B và C. Nếu có thêm một phút, bạn có thêm những lựa chọn nào?
+
+[Xem hình](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=vi#inspect-time) · [Thử làm bài](https://kimphuctran.github.io/engineering-mathematics/notes/vi/#unit-17)
+
 ## Từ giám sát quá trình đến cơ sở toán học của HCLM
 
 Ba chương chuyên đề năm 2026 phát triển từ các nghiên cứu của Kim Phuc Tran về giám sát quá trình và Human-Centered Learning Mechanics. Bài toán đo sợi dẫn đến nhận dạng sai số và thời điểm phát tín hiệu. Từ đó, người học xét những hướng một mô hình thực sự quan sát được, rồi giải bài toán phân bổ mười hai phút kiểm tra vải và đánh giá rủi ro bỏ sót ở từng tốc độ vận hành.

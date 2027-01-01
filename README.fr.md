@@ -4,6 +4,16 @@
 
 **Kim Phuc Tran** a rédigé la première version du cours en **2009**, l’a enseigné de **2009 à 2012**, puis a remanié et achevé le manuscrit entre **2014 et 2018**. En **2026**, il en a affiné la rédaction, actualisé certains enseignements au regard des pratiques contemporaines et publié les éditions anglaise et vietnamienne.
 
+## Trois alertes et douze minutes pour agir. Quel tissu contrôler ?
+
+Pendant un arrêt de production, le contrôle du lot A prend 7 minutes pour un gain attendu de 7 unités. Les lots B et C demandent chacun 6 minutes pour un gain de 5 unités.
+
+[![Sur les 12 minutes, le contrôle de A laisse 5 minutes inutilisées pour un gain attendu de 7 unités. Contrôler B et C prend les 12 minutes et rapporte 10 unités en moyenne.](teaching-figures/inspect-time.fr.svg)](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=fr#inspect-time)
+
+Comparez le contrôle de A à celui de B et C ensemble. Quelles combinaisons deviennent possibles avec une minute de plus ?
+
+[Voir la figure](https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/figures/?lang=fr#inspect-time) · [Faire l’exercice en anglais](https://kimphuctran.github.io/engineering-mathematics/notes/en/#unit-17)
+
 ## Enseignements au Vietnam
 
 De 2009 à 2018, j’ai enseigné les matières suivantes à l’université Phan Chau Trinh (PCT) et à l’université Dong A (UDA).
