@@ -63,6 +63,12 @@ From 2009 to 2018, I taught the following courses at Phan Chau Trinh University 
 
 The foreword records the course history and includes further reading. [Read the foreword](notes/en/00-foreword.md)
 
+## Project history
+
+My research on measurement error in 2016–2023 helped me connect probability and optimisation in the classroom. In the 2026 edition and its accompanying labs, I ask students to decide which fabric to inspect first when several alarms sound and time is short.
+
+— Kim Phuc Tran
+
 ## Lectures and labs
 
 | Lessons | Mathematical topics | Worked engineering application | Materials in English |
